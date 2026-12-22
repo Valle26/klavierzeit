@@ -65,6 +65,7 @@ export function createSession({ song, from = 0, to = song.length, hands = 'b', m
     if (beat === 1.5 && 1.5 / speed(base) > 1100) beat = 0.5;
     return { start, end, len, beat };
   }
+  let gate = null;
   function makeBeats() {
     const out = [], bar = barAt(from);
     let phase = from - bar.start, lead = phase > 1e-6 ? phase : bar.len;
@@ -160,7 +161,7 @@ export function createSession({ song, from = 0, to = song.length, hands = 'b', m
     vel += (speed() - vel) * (1 - Math.exp(-dt / 60));
     pos = Math.min(to, pos + vel * dt);
     while (beatAt < beats.length && beats[beatAt].t <= pos + 1e-9) { const b = beats[beatAt++]; emit({ type: 'beat', t: b.t, strong: b.strong, n: b.n, count: b.count }); }
-    if (state === 'count' && pos >= from - 1e-9) state = 'run';
+    if (state === 'count' && pos >= (gate ?? from) - 1e-9) state = 'run';
     flushPlays(pos + 1e-9);
     while (stepIdx < steps.length && steps[stepIdx].t <= pos + 1e-9) emit({ type: 'step', t: steps[stepIdx++].t });
     if (steady) {
@@ -366,7 +367,7 @@ export function createSession({ song, from = 0, to = song.length, hands = 'b', m
     const perNote = {};
     for (const s of judged) for (const i of s.items) {
       if (i.st === HIT) { hits++; if (i.assumed) assumed++; } else if (i.st === MISS) missed++; else if (i.st === SKIP) skipped++;
-      if (i.st !== PENDING || i.wrong) perNote[i.n] = { wrong: i.wrong, delay: Math.round(i.delay), ...(i.st === MISS || i.st === SKIP ? { missed: 1 } : {}) };
+      if (i.st !== PENDING || i.wrong) perNote[i.n] = { wrong: i.wrong, delay: Math.round(i.delay), ...(i.st === MISS || i.st === SKIP ? { missed: 1 } : {}), ...(i.assumed ? { assumed: 1 } : {}) };
     }
     const all = hits + missed + skipped + wrongCount * (lastSource === 'mic' ? 0.4 : 1);
     const f = [...flowScores.values()].filter((x) => x != null);
@@ -402,6 +403,7 @@ export function createSession({ song, from = 0, to = song.length, hands = 'b', m
 
   const api = {
     start(nowMs) {
+      gate = null;
       started = true; offset = nowMs; lastNow = nowMs; clk = 0; ran = 0;
       rate = wait ? clamp(base, RATE_MIN, RATE_MAX) : base;
       const b = makeBeats(); beats = b.out;
@@ -453,6 +455,12 @@ export function createSession({ song, from = 0, to = song.length, hands = 'b', m
     resume(nowMs) {
       if (!started || state !== 'paused') return;
       offset = nowMs - clk; lastNow = nowMs; state = before;
+      // Wer im festen Takt unterbrochen hat, bekommt den angefangenen Takt neu und davor einen zum Einzählen
+      if (steady && state === 'run' && pos < to - 1e-6) {
+        const b = barAt(Math.max(from, pos)), t0 = Math.max(from, b.start), extra = [];
+        place(t0); for (let k = 0, t = t0 - b.len; t < t0 - 1e-6; k++, t = t0 - b.len + k * b.beat) extra.push({ t, strong: k === 0, n: k + 1, count: true });
+        beats = [...extra, ...beats.slice(beatAt).filter((x) => !x.count)]; beatAt = 0; gate = t0; pos = anchorPos = t0 - b.len; vel = speed(); state = 'count';
+      }
     },
     seek(t, nowMs) {
       if (!started) return;

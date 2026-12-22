@@ -6,7 +6,7 @@ export const $ = (q, r = document) => r.querySelector(q);
 export const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 // Doppeltippen: Hat der erste Tipp etwas Neues unter den Finger geholt, zählt der zweite nicht
 let tap = null;
-addEventListener('click', (e) => { if (!e.detail) return; const was = tap, t = performance.now(); tap = { t, x: e.clientX, y: e.clientY, el: e.target }; if (was && t - was.t < 400 && was.el !== e.target && Math.hypot(e.clientX - was.x, e.clientY - was.y) < 40) { e.preventDefault(); e.stopPropagation(); } }, true);
+addEventListener('click', (e) => { if (!e.detail) return; const was = tap, t = performance.now(), hit = e.target.closest?.('button,a,input') || e.target; tap = { t, x: e.clientX, y: e.clientY, el: hit }; if (was && t - was.t < 400 && was.el !== hit && Math.hypot(e.clientX - was.x, e.clientY - was.y) < 40) { e.preventDefault(); e.stopPropagation(); } }, true);
 // Ist die Seite großgezogen, muss man sie auch auf der Bühne wieder kleinziehen können
 window.visualViewport?.addEventListener('resize', () => document.documentElement.classList.toggle('zoom', visualViewport.scale > 1.05));
 let shut = null;

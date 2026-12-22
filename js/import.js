@@ -319,7 +319,7 @@ export function parseMidi(buf, opts = {}) {
   const guess = guessKey(notes), given = keySigs.sort((a, c) => a.t - c.t)[0], key = given && (given.fifths !== 0 || guess.score(0) > guess.best - 0.08) ? { fifths: given.fifths, minor: given.minor } : guess;
   for (const n of notes) n.s = spellIn(n.m, key.fifths);
   // Über Taktstriche und krumme Dauern binden
-  const out = []; for (const n of notes) { let t = n.t; const stop = n.t + n.d; while (t < stop - EPS) { const bar = bars.findLast((x) => x.t <= t + EPS), room = Math.min(stop, bar.t + bar.len) - t, d = noteLength(room); const more = t + d < stop - EPS; out.push({ t, d, m: n.m, h: n.h, f: 0, s: n.s, ...(more ? { tie: 1 } : {}) }); t += d; } }
+  const out = []; for (const n of notes) { let t = n.t; const stop = n.t + n.d; while (t < stop - EPS) { const bar = bars.findLast((x) => x.t <= t + EPS), room = Math.min(stop, bar.t + bar.len) - t, d = noteLength(room); if (!(room > EPS) || !(d > 0)) break; const more = t + d < stop - EPS; out.push({ t, d, m: n.m, h: n.h, f: 0, s: n.s, ...(more ? { tie: 1 } : {}) }); t += d; } }
   for (const l of lyrics) { const n = out.filter((x) => x.h === 'r' && Math.abs(x.t - (l.t - off)) < 0.15).pop(); if (n && !n.w) n.w = l.s; }
   // Tempo: das am längsten gültige
   tempos.sort((a, c) => a.t - c.t); let bpm = 0, best = -1; const held = new Map(); tempos.forEach((x, i) => { const len = Math.max(0, Math.min(last, tempos[i + 1] ? tempos[i + 1].t : last) - x.t), k = Math.round(x.bpm); held.set(k, (held.get(k) || 0) + len); }); for (const [k, l] of held) if (l > best) { best = l; bpm = k; }
@@ -336,7 +336,7 @@ function readTrack(b, p, end, ppq, g) {
     if (st === 0xff) {
       const ty = b[p++], len = vlq(), d = b.subarray(p, p + len); p += len; const str = () => { try { return new TextDecoder('utf-8', { fatal: true }).decode(d).trim(); } catch { return new TextDecoder('latin1').decode(d).trim(); } };
       if (ty === 0x51 && len >= 3) { const us = (d[0] << 16) | (d[1] << 8) | d[2]; if (us) g.tempos.push({ t: q, bpm: 6e7 / us }); }
-      else if (ty === 0x58 && d[0]) g.sigs.push({ t: q, n: d[0], d: 2 ** d[1] });
+      else if (ty === 0x58 && d[0]) g.sigs.push({ t: q, n: d[0], d: 2 ** Math.min(5, d[1]) });
       else if (ty === 0x59) { const f = d[0] > 127 ? d[0] - 256 : d[0]; if (Math.abs(f) <= 7) g.keySigs.push({ t: q, fifths: f, minor: d[1] === 1 }); }
       else if (ty === 3 && !name) name = str(); else if (ty === 5) { const s = str().replace(/[\\/\r\n]/g, ''); if (s) g.lyrics.push({ t: q, s }); } else if (ty === 0x2f) break;
     } else if (st === 0xf0 || st === 0xf7) p += vlq();

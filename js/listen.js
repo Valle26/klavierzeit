@@ -315,13 +315,18 @@ export function createListener({ onNote = () => {}, onLevel = () => {}, onState 
       session('play-and-record');
       // Kontext sofort im Klick anlegen, sonst bleibt er auf dem iPad stumm
       const AC = globalThis.AudioContext || globalThis.webkitAudioContext, c = new AC({ latencyHint: 'interactive' }); ctx = c; c.resume().catch(() => {});
-      const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }, video: false });
+      const ask = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 }, video: false });
+      // Beim ersten Mal wartet hier die Frage nach der Erlaubnis, beim Wiederöffnen darf es nicht ewig hängen
+      const s = again ? await Promise.race([ask, new Promise((_, no) => setTimeout(() => { ask.then((q) => { if (stream !== q) q.getTracks().forEach((t) => t.stop()); }, () => {}); no(new Error('timeout')); }, 6000))]) : await ask;
       if (mine !== run) { for (const t of s.getTracks()) t.stop(); return; }
       stream = s; const track = s.getAudioTracks()[0]; det = new Detector({ sampleRate: c.sampleRate }); det.setExpected(expected, chord); det.setMasked(masked);
       if (c.state !== 'running') await Promise.race([c.resume().catch(() => {}), new Promise((r) => setTimeout(r, 800))]);
       const src = c.createMediaStreamSource(s), t = await tap(src, c); if (mine !== run) return; nodes = [src, ...t];
       track.onended = () => { if (mine === run) recover(); }; c.onstatechange = () => { if (mine === run && c.state !== 'running' && c.state !== 'closed' && !hidden()) c.resume().catch(() => {}); };
-      lastData = performance.now(); watch = setInterval(() => { if (mine === run && !hidden() && performance.now() - lastData > 3000) recover(); }, 1000); set('on');
+      // Siri oder ein Anruf nehmen das Mikrofon weg, ohne es zu beenden: dann ehrlich „pausiert“ zeigen und neu öffnen
+      const quiet = () => { setTimeout(() => { if (mine !== run || !track.muted || track.readyState !== 'live') return; set('muted'); setTimeout(() => { if (mine === run && track.muted && !hidden()) recover(); }, 2000); }, 500); };
+      track.onmute = quiet; track.onunmute = () => { if (mine === run && state === 'muted') { lastData = performance.now(); set('on'); } }; if (track.muted) quiet();
+      lastData = performance.now(); watch = setInterval(() => { if (mine === run && !hidden() && performance.now() - lastData > 3000) { set('muted'); recover(); } }, 1000); set('on');
     } catch (e) {
       if (mine !== run) return; free(); session('playback'); const n = e?.name;
       set(n === 'NotAllowedError' || n === 'SecurityError' || n === 'PermissionDeniedError' ? 'denied' : n === 'NotFoundError' || n === 'DevicesNotFoundError' || n === 'OverconstrainedError' ? 'unavailable' : 'error');
@@ -330,7 +335,7 @@ export function createListener({ onNote = () => {}, onLevel = () => {}, onState 
   const hidden = () => typeof document !== 'undefined' && document.hidden;
   // Anruf, Siri oder App-Wechsel haben das Mikrofon beendet: ein paar Mal neu öffnen, danach ehrlich "error"
   function recover() { if (!want || busy) return; if (++tries > 4) { want = false; run++; free(); session('playback'); set('error'); return; } go(true); }
-  function go(again) { return (busy = open(again).finally(() => { busy = null; if (state !== 'on') want = false; })); }
+  function go(again) { return (busy = open(again).finally(() => { busy = null; if (state !== 'on' && state !== 'muted') want = false; })); }
   if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (want && !document.hidden) setTimeout(() => { if (!want || busy || hidden()) return; if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {}); if (!stream || stream.getAudioTracks()[0]?.readyState !== 'live') recover(); else lastData = performance.now(); }, 300); });
 
   return {

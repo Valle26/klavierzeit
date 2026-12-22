@@ -64,3 +64,25 @@ export const norm = (s) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, '
 export function preview(song, count = 24) {
   return struck(song).filter((n) => n.h === 'r').slice(0, count).map((n) => [Math.round(n.t * 1e3) / 1e3, Math.round(n.d * 1e3) / 1e3, n.m]);
 }
+
+// ---------- Suche: erst genau, dann mit Nachsicht bei Tippfehlern
+const near = (a, b) => { // Abstand von a zum besten Wortanfang von b
+  let p = [...Array(b.length + 1).keys()], pp;
+  for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], pp[j - 2] + 1); } pp = p; p = c; }
+  return Math.min(...p);
+};
+const GRAD = ['', 'sehr leicht einfach', 'leicht einfach', 'mittel', 'anspruchsvoll', 'schwer'];
+export function search(list, text) {
+  const q = norm(text), words = q.split(' ').filter(Boolean); if (!words.length) return { list, exact: true };
+  const rows = list.map((s) => ({ s, t: norm(s.title), h: norm([s.title, s.composer, s.search, s.lyricist, s.category, GRAD[s.level]].filter(Boolean).join(' ')) }));
+  const sort = (a) => a.sort((x, y) => y.z - x.z || x.s.level - y.s.level).map((x) => x.s);
+  const hit = rows.filter((r) => words.every((w) => r.h.includes(w))).map((r) => ({ ...r, z: r.t.startsWith(q) ? 3 : r.t.includes(q) ? 2 : 1 }));
+  if (hit.length) return { list: sort(hit), exact: true };
+  const tight = q.replace(/ /g, ''), fuzzy = [];
+  for (const r of rows) {
+    if (tight.length > 5 && r.h.replace(/ /g, '').includes(tight)) { fuzzy.push({ ...r, z: 0 }); continue; }
+    let c = 0; for (const w of words) { const max = w.length < 4 ? 0 : w.length < 8 ? 1 : 2; let d = 9; for (const t of r.h.split(' ')) { if (t.includes(w)) { d = 0; break; } if (max) d = Math.min(d, near(w, t) + (t[0] === w[0] ? 0 : 0.5)); } if (d > max + (max > 1 ? 0.5 : 0)) { c = 99; break; } c += d; }
+    if (c < 99) fuzzy.push({ ...r, z: -c });
+  }
+  return { list: sort(fuzzy), exact: false };
+}

@@ -144,8 +144,8 @@ function doneMap(steps, sp) {
 
 const mean = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
 
-export function plan(song, songProgress) {
-  const sp = cleanSong(songProgress), steps = skeleton(song), done = doneMap(steps, sp), out = [];
+export function plan(song, songProgress, dateISO) {
+  const sp = cleanSong(songProgress), day = dayOf(dateISO), rest = day != null && dayOf(sp.last) != null ? day - dayOf(sp.last) : 0, steps = skeleton(song), done = doneMap(steps, sp), out = [];
   const sure = sp.recent.length >= 5 && mean(sp.recent) >= GREAT;      // läuft gerade richtig gut
   for (const s of steps) {
     const r = sp.steps[s.id], step = { ...s, state: done.has(s.id) ? 'done' : 'open' };
@@ -162,6 +162,8 @@ export function plan(song, songProgress) {
       } else if (sure) step.help = Math.max(1, step.help - 1);
       if (s.kind === 'flow') step.tempo = clamp(step.tempo, 0.6, 0.8);
       if (big && r && r.last < WEAK && !done.has(s.id)) { step.help = 3; if (s.kind === 'join') step.mode = 'wait'; }
+      // Nach langer Pause sanft wieder hinein: etwas langsamer und mit mehr Hilfe
+      if (r && rest >= 14) { step.help = Math.min(3, step.help + (rest >= 60 ? 2 : 1)); step.tempo = Math.max(0.5, step.tempo - (rest >= 60 ? 0.2 : 0.1)); }
       step.tempo = Math.round(step.tempo * 100) / 100;
     }
     out.push(step);
@@ -190,7 +192,7 @@ export function record(songProgress, step, stats, dateISO, song) {
   if (!listen) {
     out.recent = [...old.recent, q].slice(-6);
     if (isObj(stats.perNote)) for (const [i, p] of Object.entries(stats.perNote)) {
-      if (!/^\d+$/.test(i) || !isObj(p)) continue;
+      if (!/^\d+$/.test(i) || !isObj(p) || p.assumed) continue;         // nur angenommen: sagt nichts darüber, ob der Ton sitzt
       const bad = Math.min(2, num(p.wrong, 0, 0)) + (p.missed ? 1 : 0) + (num(p.delay, 0) > 1500 ? 0.6 : num(p.delay, 0) > 900 ? 0.3 : 0);
       const w = bad ? Math.min(5, (old.notes[i] || 0) * 0.8 + bad) : (old.notes[i] || 0) * 0.5;
       if (w >= 0.2) out.notes[i] = r3(w); else delete out.notes[i];
@@ -201,7 +203,7 @@ export function record(songProgress, step, stats, dateISO, song) {
     const concert = step.kind === 'concert' && (q >= WEAK || out.steps[id].n >= MAX_TRIES);
     if (!old.due) {
       if (concert) { out.stage = 0; out.due = isoOf(day + INTERVALS[0]); }
-    } else if (day >= dayOf(old.due)) {
+    } else if (day >= dayOf(old.due) && step.kind === 'concert') {   // aufgefrischt ist ein Lied erst, wenn es wieder ganz erklang
       out.stage = q >= 0.7 ? Math.min(INTERVALS.length - 1, old.stage + 1) : q < WEAK ? Math.max(0, old.stage - 1) : old.stage;
       out.due = isoOf(day + INTERVALS[out.stage]);
     }
@@ -211,6 +213,20 @@ export function record(songProgress, step, stats, dateISO, song) {
 }
 
 // ---------- Schwache Stellen ----------
+// Wo hat es in diesem Durchgang gehakt? Der Takt mit dem längsten Suchen; null, wenn alles lief.
+export function snag(song, stats, from = 0) {
+  const bars = song.bars && song.bars.length ? song.bars : [0], score = new Map(); let first = null;
+  for (const [i, p] of Object.entries(isObj(stats) && isObj(stats.perNote) ? stats.perNote : {})) { const n = song.notes[i]; if (!n || !isObj(p)) continue; if (first === null || n.t < first) first = n.t; }
+  for (const [i, p] of Object.entries(isObj(stats) && isObj(stats.perNote) ? stats.perNote : {})) {
+    const n = song.notes[i]; if (!n || !isObj(p) || p.assumed || n.t <= first + 1e-6) continue; // vor dem ersten Ton sucht jeder erst seinen Platz
+    const w = p.missed ? 1.5 : num(p.delay, 0) > 3000 ? 2 : num(p.delay, 0) > 1400 ? 1 : 0; if (!w) continue;
+    let b = 0; while (b + 1 < bars.length && bars[b + 1] <= n.t + 1e-6) b++;
+    score.set(b, Math.max(score.get(b) || 0, w) + 0.1);
+  }
+  const best = [...score].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0]; if (!best) return null;
+  const b = best[0]; return { from: Math.max(from, bars[b]), to: b + 1 < bars.length ? bars[b + 1] : song.length };
+}
+
 export function weakSpots(song, songProgress) {
   const sp = cleanSong(songProgress), info = look(song), bars = song.bars && song.bars.length ? song.bars : [0];
   const score = bars.map(() => 0);
@@ -269,12 +285,13 @@ export function today(index, progress, dateISO) {
   const sp = (s) => p.songs[s.id], level = (s) => num(s.level, 3, 1, 5);
   const last = (s) => dayOf(sp(s).last) ?? 0;
   const byId = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
-  const going = list.filter((s) => began(s) && !sp(s).due).sort((a, b) => last(b) - last(a) || byId(a, b));
-  const due = list.filter((s) => began(s) && sp(s).due && dayOf(sp(s).due) <= day)
+  const md = new Date(day * 864e5).toISOString().slice(5, 10), xmas = md >= '11-20' || md <= '01-06', fits = (s) => xmas || s.category !== 'Weihnachten';
+  const recent = (s) => (s.id === p.last ? 1 : 0);
+  const going = list.filter((s) => began(s) && fits(s) && !sp(s).due).sort((a, b) => last(b) - last(a) || recent(b) - recent(a) || byId(a, b));
+  const due = list.filter((s) => began(s) && fits(s) && sp(s).due && dayOf(sp(s).due) <= day)
     .sort((a, b) => (day - dayOf(sp(b).due)) / INTERVALS[sp(b).stage] - (day - dayOf(sp(a).due)) / INTERVALS[sp(a).stage] || byId(a, b));
   // Neues: knapp über dem, was sie schon kann; Weihnachtslieder nur in der Zeit
   const able = Math.max(1, ...list.filter((s) => began(s) && sp(s).due).map(level));
-  const md = new Date(day * 864e5).toISOString().slice(5, 10), xmas = md >= '11-20' || md <= '01-06';
   const played = new Map();
   for (const s of list) if (began(s)) played.set(s.category, (played.get(s.category) || 0) + 1);
   const rank = (s) => (level(s) <= able ? able - level(s) : (level(s) - able) * 1.5 - 0.6)

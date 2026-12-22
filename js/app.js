@@ -1,17 +1,21 @@
-import { unpack, norm, struck, preview } from './music.js';
+import { unpack, norm, search, struck, preview } from './music.js';
 import { melodyArt } from './stage.js';
 import { cleanProgress, plan, today, percent, review } from './coach.js';
-import { read, write, connect, settings, saveSettings } from './store.js';
+import { read, write, disk, drop, mergeProgress, connect, settings, saveSettings } from './store.js';
 import { board, stageStep, finaleStep, BAND } from './spiel.js';
 import { $, $$, icon, esc, dialog, closeDialog, seg, onSeg } from './ui.js';
 import { openPractice, leavePractice } from './practice.js';
 
 const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer'];
-const app = { index: [], songs: new Map(), own: read('own', {}), progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Alle', q: '' };
+const app = { index: [], songs: new Map(), own: read('own', null) || {}, progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Alle', q: '' };
 const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const ownMeta = () => Object.values(app.own).map((s) => { const { notes, bars, ...m } = s; return { ...m, category: 'Eigene', bars: bars.length, preview: preview(unpack(s)) }; });
+const ownMeta = () => Object.values(app.own).flatMap((s) => { try { const { notes, bars, ...m } = s; return [{ ...m, category: 'Eigene', bars: bars.length, preview: preview(unpack(s)) }]; } catch { return []; } });
 const prog = (id) => app.progress.songs?.[id];
-const save = (id, p) => { app.progress = { ...app.progress, songs: { ...app.progress.songs, [id]: p }, last: id }; write('progress', app.progress); };
+const save = (id, p) => {
+  const now = mergeProgress(app.progress, disk('progress')); app.progress = { ...now, songs: { ...now.songs, [id]: p }, last: id };
+  if (!write('progress', app.progress) && !app.warned) { app.warned = true; addEventListener('hashchange', () => setTimeout(() => dialog('<h2>Dein Fortschritt bleibt gerade nicht erhalten</h2><p>Dieses Gerät erlaubt im Moment kein Speichern, vielleicht ist der Speicher voll oder das Fenster ist privat. Üben kannst du trotzdem.</p><div class="acts"><button class="btn">Verstanden</button></div>').querySelector('.btn').onclick = closeDialog, 50), { once: true }); }
+};
+addEventListener('storage', (e) => { if (e.key !== 'klavierzeit:progress') return; app.progress = mergeProgress(app.progress, disk('progress')); if (!$('#start').hidden) start(); });
 
 async function song(id) {
   if (app.songs.has(id)) return app.songs.get(id);
@@ -30,21 +34,25 @@ function start() {
   $('#filter').innerHTML = cats.map((k) => `<button data-k="${k}" aria-pressed="${k === app.filter}">${NAME[k] || k}</button>`).join('') + `<button class="add" id="plus">${icon('plus')}Noten importieren</button>`;
   $('#plus').onclick = () => $('#datei').click();
   $$('#filter [data-k]').forEach((b) => (b.onclick = () => { app.filter = b.dataset.k; start(); }));
-  const day0 = today(all, app.progress, day()).find((x) => all.some((s) => s.id === x.songId)), hero = all.find((s) => s.id === (day0?.songId || app.progress.last || 'stille-nacht')) || all[0];
-  const q = norm(app.q); $('#leeren').hidden = !app.q; $('#weiter').hidden = !!q; $('#filter').hidden = !!q;
+  app.tag = day(); const ideas = today(all, app.progress, app.tag).filter((x) => all.some((s) => s.id === x.songId)), day0 = ideas[0], hero = all.find((s) => s.id === (day0?.songId || app.progress.last || 'stille-nacht')) || all[0];
+  const q = norm(app.q) || app.q.trim(); $('#leeren').hidden = !app.q; $('#weiter').hidden = !!q; $('#filter').hidden = !!q;
+  $('#heute').hidden = !!q || ideas.length < 2;
   if (hero && !q) {
-    const k = pct(hero), said = { weiter: 'Weiter geht’s', auffrischen: 'Kurz auffrischen', neu: 'Für heute' }[day0?.reason] || (prog(hero.id) ? 'Weiter geht’s' : 'Für heute');
+    const k = pct(hero), SAID = { weiter: 'Weiter geht’s', auffrischen: 'Kurz auffrischen', neu: 'Neu für dich' }, said = SAID[day0?.reason] || (prog(hero.id) ? 'Weiter geht’s' : 'Für heute');
     $('#weiter').innerHTML = `<button class="next"><span class="words"><span class="mute">${said}</span><h2>${esc(hero.title)}</h2><span class="mute">${esc(hero.composer)}</span><span class="btn">${icon('play')}${prog(hero.id) ? 'Weiterspielen' : 'Anfangen'}</span></span><span class="art">${known(melodyArt(hero.preview, { w: 620, h: 210, pad: 14 }), k)}</span></button>`;
     $('#weiter button').onclick = () => go('lied-' + hero.id);
+    $('#heute').innerHTML = ideas.slice(1, 3).map((x) => { const s = all.find((o) => o.id === x.songId); return `<button class="auch" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><span><span class="mute">${SAID[x.reason]}</span><b>${esc(s.title)}</b></span></button>`; }).join('');
   }
   let list = all.filter((s) => (q ? true : app.filter === 'Alle' || s.category === app.filter));
-  if (q) { const words = q.split(' '); list = list.map((s) => { const t = norm(s.title), h = `${t} ${norm(s.composer)} ${norm(s.search || '')} ${norm(s.lyricist || '')} ${norm(s.category)}`; return { s, z: words.every((w) => h.includes(w)) ? (t.startsWith(q) ? 3 : t.includes(q) ? 2 : 1) : 0 }; }).filter((x) => x.z).sort((a, b) => b.z - a.z || a.s.level - b.s.level).map((x) => x.s); }
+  let exact = true; if (app.q.trim()) { const r = norm(app.q) ? search(all, app.q) : { list: [], exact: true }; list = r.list; exact = r.exact; }
   const el = $('#liste');
-  if (!list.length) { el.className = ''; el.innerHTML = `<div class="none"><h2>Dazu sind hier noch keine Noten.</h2><p class="mute">Wenn du das Stück als MusicXML- oder MIDI-Datei hast, kannst du es importieren. Die App macht daraus einen Lernweg.</p><button class="btn">${icon('plus')}Noten importieren</button></div>`; $('button', el).onclick = () => $('#datei').click(); return; }
+  if (!list.length) { el.className = ''; el.innerHTML = `<div class="none"><h2>Dazu habe ich noch keine Noten.</h2><p class="mute">Neuere Lieder sind geschützt, deshalb findest du hier vor allem alte Weisen, Weihnachtslieder und Klassik. Wenn du das Stück als MusicXML- oder MIDI-Datei hast, kannst du es importieren. Die App macht daraus einen Lernweg wie bei jedem anderen Lied.</p><button class="btn">${icon('plus')}Noten importieren</button></div>`; $('button', el).onclick = () => $('#datei').click(); return; }
   const lib = (s) => s.id.startsWith('lib-') ? 1 : 0, heads = !q && app.filter !== 'Eigene'; let level = 0;
   if (heads) list = [...list].sort((a, b) => a.level - b.level || lib(a) - lib(b)); // nach Schwierigkeit gegliedert, einfache Fassungen zuerst
-  el.className = 'grid'; el.innerHTML = list.map((s) => (heads && s.level !== level ? `<h2 class="stufe">${LEVEL[level = s.level]}</h2>` : '') + `<button class="song" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><b>${esc(s.title)}</b><span class="by">${esc(s.composer)}</span>${heads ? '' : `<span class="by">${LEVEL[s.level] || ''}</span>`}</button>`).join('');
+  el.className = 'grid'; el.innerHTML = (exact ? '' : '<p class="stufe mute">Meintest du das hier?</p>') + list.map((s) => (heads && s.level !== level ? `<h2 class="stufe">${LEVEL[level = s.level]}</h2>` : '') + `<button class="song" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><b>${esc(s.title)}</b><span class="by">${esc(s.composer)}</span>${heads ? '' : `<span class="by">${LEVEL[s.level] || ''}</span>`}</button>`).join('');
 }
+$('#heute').addEventListener('click', (e) => { const b = e.target.closest('.auch'); if (b) go('lied-' + b.dataset.id); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#start').hidden && app.tag && app.tag !== day()) start(); }); // über Nacht offen geblieben
 $('#liste').addEventListener('click', (e) => { const b = e.target.closest('.song'); if (b) go('lied-' + b.dataset.id); });
 $('#suche').addEventListener('input', (e) => { app.q = e.target.value; clearTimeout(app.tippt); app.tippt = setTimeout(start, 90); });
 $('#suche').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
@@ -93,20 +101,23 @@ async function lied(id) {
 }
 
 // ---------- Import
+// Auf dem iPad graut die Dateiauswahl unbekannte Endungen aus, dort darf man alles antippen
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) $('#datei').removeAttribute('accept');
 $('#datei').addEventListener('change', async (e) => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
     const { importFile } = await import('./import.js'); const { pack } = await import('./music.js');
     const s = await importFile(f.name, await f.arrayBuffer()); let id = 'eigen-' + (norm(s.title || f.name).replace(/ /g, '-').slice(0, 40) || 'lied'); while (app.own[id]) id += '-2';
-    s.id = id; s.category = 'Eigene'; app.own[id] = pack(s); const kept = write('own', app.own); start(); go('lied-' + id);
-    if (!kept) dialog('<h2>Nur für jetzt gespeichert</h2><p>Dieses Gerät erlaubt gerade kein dauerhaftes Speichern. Das Lied bleibt da, bis du die App schließt.</p>');
+    s.id = id; s.category = 'Eigene'; app.own[id] = pack(s); const kept = write('own', app.own); start();
+    if (!kept) addEventListener('hashchange', () => setTimeout(() => dialog('<h2>Nur für jetzt gespeichert</h2><p>Dieses Gerät erlaubt gerade kein dauerhaftes Speichern. Das Lied bleibt da, bis du die App schließt.</p><div class="acts"><button class="btn">Verstanden</button></div>').querySelector('.btn').onclick = closeDialog, 50), { once: true });
+    go('lied-' + id);
   } catch (err) { dialog(`<h2>Das hat nicht geklappt</h2><p>${esc(err.message || 'Die Datei konnte nicht gelesen werden.')}</p><div class="acts"><button class="btn">Verstanden</button></div>`).querySelector('.btn').onclick = closeDialog; }
 });
 
 // ---------- Wege
 export const go = (h) => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
 async function route() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'start', [, where, id] = /^(lied|ueben)-(.+)$/.exec(h) || [null, 'start'];
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { h = ''; } const [, where, id] = /^(lied|ueben)-(.+)$/.exec(h ||= 'start') || [null, 'start'];
   closeDialog(); if (where !== 'ueben') leavePractice(); write('ort', { h, t: Date.now() });
   $$('.screen').forEach((x) => (x.hidden = x.id !== where));
   if (where === 'lied') return lied(id);
