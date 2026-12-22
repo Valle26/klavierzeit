@@ -18,6 +18,11 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
   };
   let col = {}, geo = {}, head = null, last = 0;
   const active = (h) => S.hands === 'b' || S.hands === h;
+  const lit = (t) => inside(t) && t >= (S.span?.[0] ?? -1) - 0.01 && t < (S.span?.[1] ?? Infinity) - 0.01;
+  // Übt nur eine Hand, steht nur ihr System da, dafür deutlich größer. Liedtext bleibt immer.
+  const solo = () => S.hands !== 'b', shown = (o) => !solo() || !o.h || o.h === S.hands;
+  const staves = () => (S.hands === 'r' ? [0] : S.hands === 'l' ? [S.layout.bass] : [0, S.layout.bass]);
+  const mine = (y) => !solo() || (y > (4 + S.layout.bass) / 2) === (S.hands === 'l'); // Schlüssel, Vorzeichen, Taktart
   const inside = (t) => t >= S.from - 0.01 && t < S.to - 0.01;
 
   function theme() {
@@ -53,25 +58,26 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     geo = { first: lo, final: hi, n, w, kh, strip, top, key, ppb: clamp((low ? 32 : 44) / short, top / beats, top / Math.min(beats, low ? 2.4 : 3.3)) };
     if (L) {
       [geo.lo, geo.hi] = extent(L); const tall = geo.hi - geo.lo;
-      geo.paged = S.H > S.W * 1.05; S.rows = null;
+      geo.paged = S.H > S.W * 1.05; S.rows = null; geo.per = 2; S.band = undefined;
       if (geo.paged) pages(L, top, tall);
-      else { geo.sp = Math.min(clamp((top - (low ? 14 : 26)) / tall, 9, 27), Math.max(9, S.W / 43)); geo.base = geo.sy = (top - tall * geo.sp) / 2 - geo.lo * geo.sp + 2; }
+      else { geo.sp = Math.min(clamp((top - (low ? 14 : 26)) / tall, low ? 7 : 9, solo() ? 32 : 27), Math.max(9, S.W / (solo() ? 38 : 43))); geo.base = geo.sy = (top - tall * geo.sp) / 2 - geo.lo * geo.sp + 2; }
     }
     head = null; S.cam = null; S.scroll = null;
   }
 
   // Wie viel Höhe das geübte Stück im Notensystem braucht (Töne weit außerhalb des Abschnitts zählen nicht)
   function extent(L) {
-    let a = -2.2, b = L.bass + 6.2; const y = (t, u, v) => { if (!inside(t)) return; a = Math.min(a, u); b = Math.max(b, v); };
-    L.heads.forEach((h) => y(S.song.notes[h.n].t, h.y - 0.8, h.y + 0.8)); L.lines.forEach((l) => l.role !== 'bar' && l.role !== 'barthick' && y(l.t, Math.min(l.y1, l.y2) - 0.3, Math.max(l.y1, l.y2) + 0.3));
-    L.beams.forEach((q) => q.pts.forEach((p) => y(q.t, p[1] - 0.2, p[1] + 0.2))); L.texts.forEach((x) => y(x.t, x.y - 1.1, x.y + 0.4));
+    let a = S.hands === 'l' ? L.bass - 1.4 : -2.2, b = S.hands === 'r' ? 6.2 : L.bass + 6.2; const y = (t, u, v) => { if (!inside(t)) return; a = Math.min(a, u); b = Math.max(b, v); };
+    L.heads.forEach((h) => shown(h) && y(S.song.notes[h.n].t, h.y - 0.8, h.y + 0.8)); L.lines.forEach((l) => l.role !== 'bar' && l.role !== 'barthick' && shown(l) && y(l.t, Math.min(l.y1, l.y2) - 0.3, Math.max(l.y1, l.y2) + 0.3));
+    L.beams.forEach((q) => shown(q) && q.pts.forEach((p) => y(q.t, p[1] - 0.2, p[1] + 0.2))); L.texts.forEach((x) => shown(x) && y(x.t, x.y - 1.1, x.y + 0.4));
     return [Math.max(a - 0.4, L.top), Math.min(b + 0.4, L.bottom)];
   }
 
   // Hochformat: Notenheft mit zwei großen Zeilen, gebrochen an Taktstrichen (sehr lange Takte notfalls zwischen zwei Tönen)
   function pages(L, top, tall) {
     const gap = 1.6; geo.sp = clamp((top - 16) / (2 * (tall + gap)), 9, 23); geo.rowH = Math.min((tall + gap) * geo.sp, top / 2); if ((tall + gap) * geo.sp > top / 2) geo.rowH = (tall + gap) * geo.sp;
-    geo.base = Math.max(0, (top - 2 * geo.rowH) / 2) - geo.lo * geo.sp + gap * geo.sp / 2;
+    if (solo()) { geo.sp = clamp(Math.min((top - 16) / (2 * (tall + gap)), S.W / 26), 9, 30); geo.per = Math.max(2, Math.floor(top / ((tall + gap) * geo.sp))); geo.rowH = top / geo.per; } // schmale Zeilen: es passen mehr davon aufs Blatt
+    geo.base = Math.max(0, (top - geo.per * geo.rowH) / 2) - geo.lo * geo.sp + (geo.rowH - tall * geo.sp) / 2;
     const m0 = L.measures.find((m) => S.from < m.t1 - 0.01) || L.measures[0], stops = L.anchors.filter(([t]) => t > S.from + 0.01).map(([t, x]) => [x - 1.7, t]);
     let x = S.from > m0.t0 + 0.01 ? xOf(S.from) - 1.9 : m0.x, t = S.from; const rows = S.rows = [];
     while (x < L.width - 0.5 && rows.length < 400) {
@@ -107,7 +113,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
   function camera(dt) {
     const L = S.layout, at = clamp(S.pos, S.from, S.to - 0.06) + 0.02; let i = L.measures.findIndex((m) => at < m.t1); if (i < 0) i = L.measures.length - 1;
     if (S.rows) { // Heft: die gespielte Zeile steht oben, die nächste darunter
-      let k = S.rows.findIndex((q) => at < q.t1); if (k < 0) k = S.rows.length - 1; S.row = k; const goal = clamp(k, 0, Math.max(0, S.last - 2));
+      let k = S.rows.findIndex((q) => at < q.t1); if (k < 0) k = S.rows.length - 1; S.row = k; const goal = clamp(k, 0, Math.max(0, S.last - geo.per));
       if (S.scroll === null || calm.matches) { S.scroll = goal; S.camV = 0; return; }
       const k2 = 46, h = Math.min(dt, 0.05); S.camV += (-k2 * (S.scroll - goal) - 2 * Math.sqrt(k2) * S.camV) * h; S.scroll += S.camV * h; if (Math.abs(S.scroll - goal) < 0.002 && Math.abs(S.camV) < 0.01) { S.scroll = goal; S.camV = 0; }
       return;
@@ -162,42 +168,42 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
   // --- Notenheft: alles außer den Notenköpfen
   const sx = (x) => (x - S.cam + head.width + 1.2) * geo.sp;
   const sy = (y) => geo.sy + y * geo.sp;
-  const fade = (t, n) => { const x = n !== undefined ? S.song.notes[n] : null; return (inside(t) ? 1 : 0.28) * (x && !active(x.h) ? 0.32 : 1); };
+  const fade = (t, n) => { const x = n !== undefined ? S.song.notes[n] : null; return (lit(t) ? 1 : 0.28) * (x && !active(x.h) ? 0.32 : 1); };
 
   function paper(a, row, k) {
     const L = S.layout, { sp, top } = geo, { W } = S;
     const x0 = 0, x1 = Math.min(W, sx(row ? row.x1 : L.width)), reach = lerp(0, x1, clamp(a * 1.25, 0, 1));
     // Textmarker auf der aktuellen Spalte
-    const ex = S.expected.length ? S.song.notes[S.expected[0].n].t : clamp(S.pos, S.from, S.lastT ?? S.to), ax = xOf(Math.max(ex, S.from)), bx = sx(ax), mine = !row || (ax >= row.x0 && ax < row.x1);
-    if (mine) {
-    const t = S.band === undefined || S.bandRow !== k || Math.abs(S.band - bx) > sp * 30 ? bx : lerp(S.band, bx, calm.matches ? 1 : 0.28); S.band = t; S.bandRow = k;
+    const ex = S.expected.length ? S.song.notes[S.expected[0].n].t : clamp(S.pos, S.from, S.lastT ?? S.to), ax = xOf(Math.max(ex, S.from)), here = !row || (ax >= row.x0 && ax < row.x1);
+    if (here) {
+    S.band = S.band === undefined || S.bandRow !== k || Math.abs(S.band - ax) > 30 ? ax : lerp(S.band, ax, calm.matches ? 1 : 0.28); S.bandRow = k; const t = sx(S.band);
     c.globalAlpha = a; c.fillStyle = S.hands === 'l' ? col.ls : col.rs; c.beginPath(); c.roundRect(t - sp * 1.35, sy(geo.lo) - 2, sp * 2.7, (geo.hi - geo.lo) * sp + 4, sp * 0.7); c.fill();
     }
     c.globalAlpha = a;
     c.fillStyle = col.faint;
     const lw = Math.max(1, sp * 0.075);
-    for (const s of [0, L.bass]) for (let i = 0; i < 5; i++) c.fillRect(x0, sy(s + i) - lw / 2, reach - x0, lw);
+    for (const s of staves()) for (let i = 0; i < 5; i++) c.fillRect(x0, sy(s + i) - lw / 2, reach - x0, lw);
     const vis = (x, m = 3) => { const p = sx(x); return p > -m * sp && p < W + m * sp; };
     const off = (t) => row && t !== undefined && (t < row.t0 - 0.01 || t >= row.t1 - 0.01); // gehört in eine andere Zeile
     c.lineCap = 'butt';
-    L.lines.forEach((l) => { if (sx(l.x2) < -40 || sx(l.x1) > W + 40) return; const bar = l.role === 'bar' || l.role === 'barthick'; if ((l.role === 'stem' || l.role === 'ledger') && off(l.t)) return; c.globalAlpha = a * (bar ? 1 : fade(l.t, l.n)); c.strokeStyle = bar ? col.faint : col.ink; c.lineWidth = Math.max(1, l.w * sp); c.beginPath(); c.moveTo(sx(l.x1), sy(l.y1)); c.lineTo(sx(l.x2), sy(l.y2)); c.stroke(); });
+    L.lines.forEach((l) => { if (!shown(l)) return; if (sx(l.x2) < -40 || sx(l.x1) > W + 40) return; const bar = l.role === 'bar' || l.role === 'barthick'; if ((l.role === 'stem' || l.role === 'ledger') && off(l.t)) return; if (bar && solo() && l.y1 > 0) return; c.globalAlpha = a * (bar ? 1 : fade(l.t, l.n)); c.strokeStyle = bar ? col.faint : col.ink; c.lineWidth = Math.max(1, l.w * sp); c.beginPath(); const [u, v] = bar && solo() ? [staves()[0], staves()[0] + 4] : [l.y1, l.y2]; c.moveTo(sx(l.x1), sy(u)); c.lineTo(sx(l.x2), sy(v)); c.stroke(); });
     c.fillStyle = col.ink;
-    L.beams.forEach((b) => { if (!vis(b.pts[0][0], 14)) return; c.globalAlpha = a * fade(b.t, b.ns && b.ns[0]); c.beginPath(); b.pts.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](sx(x), sy(y))); c.closePath(); c.fill(); });
-    L.curves.forEach((q) => { if (!vis(q.x1, 24)) return; c.globalAlpha = a * fade(q.t, q.ns && q.ns[0]); const dir = q.cy > q.y1 ? 1 : -1, mx = (sx(q.x1) + sx(q.x2)) / 2, top2 = 2 * sy(q.cy) - (sy(q.y1) + sy(q.y2)) / 2; c.beginPath(); c.moveTo(sx(q.x1), sy(q.y1)); c.quadraticCurveTo(mx, top2, sx(q.x2), sy(q.y2)); c.quadraticCurveTo(mx, top2 - dir * sp * 0.3, sx(q.x1), sy(q.y1)); c.fill(); });
+    L.beams.forEach((b) => { if (!shown(b) || !vis(b.pts[0][0], 14)) return; c.globalAlpha = a * fade(b.t, b.ns && b.ns[0]); c.beginPath(); b.pts.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](sx(x), sy(y))); c.closePath(); c.fill(); });
+    L.curves.forEach((q) => { if (!shown(q) || !vis(q.x1, 24)) return; c.globalAlpha = a * fade(q.t, q.ns && q.ns[0]); const dir = q.cy > q.y1 ? 1 : -1, mx = (sx(q.x1) + sx(q.x2)) / 2, top2 = 2 * sy(q.cy) - (sy(q.y1) + sy(q.y2)) / 2; c.beginPath(); c.moveTo(sx(q.x1), sy(q.y1)); c.quadraticCurveTo(mx, top2, sx(q.x2), sy(q.y2)); c.quadraticCurveTo(mx, top2 - dir * sp * 0.3, sx(q.x1), sy(q.y1)); c.fill(); });
     glyphs(L.glyphs, a, sx, vis, off);
-    L.texts.forEach((x) => { if (!vis(x.x) || (!x.hyphen && off(x.t))) return; const now = S.expected.some((e) => Math.abs(S.song.notes[e.n].t - x.t) < 0.01); const finger = x.role === 'finger', hand = finger && S.song.notes[x.n]?.h; if (finger && !S.fingers) return; c.globalAlpha = a * fade(x.t, x.n); c.fillStyle = finger ? (hand === 'l' ? col.l : col.r) : col.ink; c.textBaseline = 'alphabetic'; c.font = `${now || finger ? 700 : 500} ${sp * (x.role === 'finger' ? (L.fingerSize || 1) * 1.08 : (L.lyricSize || 1.2) * 0.98)}px Figtree, sans-serif`; c.fillText(x.str, sx(x.x), sy(x.y)); });
+    L.texts.forEach((x) => { if (!shown(x) || !vis(x.x) || (!x.hyphen && off(x.t))) return; const now = S.expected.some((e) => Math.abs(S.song.notes[e.n].t - x.t) < 0.01); const finger = x.role === 'finger', hand = finger && S.song.notes[x.n]?.h; if (finger && !S.fingers) return; c.globalAlpha = a * (finger || !solo() ? fade(x.t, x.n) : inside(x.t) ? (S.hands === 'r' ? 1 : 0.62) : 0.28); c.fillStyle = finger ? (hand === 'l' ? col.l : col.r) : col.ink; c.textBaseline = 'alphabetic'; c.font = `${now || finger ? 700 : 500} ${sp * (x.role === 'finger' ? (L.fingerSize || 1) * 1.08 : (L.lyricSize || 1.2) * 0.98)}px Figtree, sans-serif`; c.fillText(x.str, sx(x.x), sy(x.y)); });
     c.globalAlpha = 1; c.textBaseline = 'middle';
   }
   function glyphs(list, a, fx, vis, off) {
     c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillStyle = col.ink; let size = 0;
-    list.forEach((g) => { if (vis && (!vis(g.x) || off(g.t))) return; const z = geo.sp * 4 * (g.s || 1); if (z !== size) { c.font = `${z}px Bravura`; size = z; } c.globalAlpha = vis ? a * fade(g.t ?? S.pos, g.n) : a; c.fillText(g.c, fx(g.x), sy(g.y)); });
+    list.forEach((g) => { if (g.h ? !shown(g) : !mine(g.y)) return; if (vis && (!vis(g.x) || off(g.t))) return; const z = geo.sp * 4 * (g.s || 1); if (z !== size) { c.font = `${z}px Bravura`; size = z; } c.globalAlpha = vis ? a * fade(g.t ?? S.pos, g.n) : a; c.fillText(g.c, fx(g.x), sy(g.y)); });
     c.textBaseline = 'middle'; c.textAlign = 'center';
   }
   // Schlüssel bleiben links stehen, die Noten verschwinden sanft dahinter
   function front(a) {
     const L = S.layout, w = (head.width + 0.2) * geo.sp, g = c.createLinearGradient(w, 0, w + geo.sp * 1.1, 0);
     g.addColorStop(0, col.bg); g.addColorStop(1, col.bg + '00'); c.globalAlpha = a; c.fillStyle = g; c.fillRect(0, 0, w + geo.sp * 1.1, geo.top);
-    c.fillStyle = col.faint; const lw = Math.max(1, geo.sp * 0.075); for (const s of [0, L.bass]) for (let i = 0; i < 5; i++) c.fillRect(0, sy(s + i) - lw / 2, w + geo.sp * 1.1, lw);
+    c.fillStyle = col.faint; const lw = Math.max(1, geo.sp * 0.075); for (const s of staves()) for (let i = 0; i < 5; i++) c.fillRect(0, sy(s + i) - lw / 2, w + geo.sp * 1.1, lw);
     glyphs(head.glyphs, a, (x) => x * geo.sp); c.globalAlpha = 1;
   }
 
@@ -216,22 +222,23 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
       if (!h && m > 0.5) continue;
       const names = S.help > 0;
       const w = lerp(rw, L.headRx * 2 * sp, m), H = lerp(rh, L.headRy * 2 * sp, m), x = lerp(k.cx, hx, m), y = lerp(rb - rh / 2, hy, m);
+      if (solo() && !active(n.h) && m === 1) continue;
       const on = active(n.h), isNow = want.has(n.n), done = (n.t < S.pos - 0.04 || S.marks.get(n.n) === 'hit') && !isNow, base = n.h === 'r' ? col.r : col.l;
       const mark = S.marks.get(n.n);
-      let a = (on ? 1 : lerp(0.2, 0.32, m)) * (inside(n.t) ? 1 : 0.28); if (done && on) a *= lerp(0.45, mark === 'miss' ? 0.35 : 0.55, m);
+      let a = (on ? 1 : 0.2 * (1 - m)) * (lit(n.t) ? 1 : 0.28); if (done && on) a *= lerp(0.45, mark === 'miss' ? 0.35 : 0.55, m);
       const fill = m === 0 ? base : isNow || (done && mark !== 'miss' && on) ? base : mix(base, col.ink, m);
       c.save(); c.translate(x, y); c.rotate(-0.24 * m); c.globalAlpha = a;
       const rad = Math.min(14, w * 0.3, H / 2), rx = lerp(rad, w / 2, m), ry = lerp(rad, H / 2, m);
       c.fillStyle = fill; c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, { x: rx, y: ry }); c.fill();
       const hollow = h && h.kind !== 'quarter';
-      if (hollow && m > 0) { const p = Math.max(1.8, sp * 0.13); c.globalAlpha = a * m; c.fillStyle = isNow ? (n.h === 'r' ? col.rs : col.ls) : col.bg; c.beginPath(); c.ellipse(0, 0, w / 2 - p, H / 2 - p * 0.8, 0, 0, 7); c.fill(); }
+      if (hollow && m > 0) { const p = Math.max(1.8, sp * 0.13); c.globalAlpha = a * m; c.fillStyle = isNow ? (n.h === 'r' ? col.rs : col.ls) : col.bg; c.beginPath(); c.ellipse(0, 0, Math.max(0, w / 2 - p), Math.max(0, H / 2 - p * 0.8), 0, 0, 7); c.fill(); }
       c.restore();
-      if (S.pulses.length) for (const p of S.pulses) if (p.n === n.n && m > 0) { const q = (now - p.t0) / 620; if (q < 1) { c.globalAlpha = (1 - q) * 0.7 * m; c.strokeStyle = base; c.lineWidth = 3 * (1 - q) + 0.5; c.beginPath(); c.ellipse(x, y, w / 2 + q * 24, H / 2 + q * 24, 0, 0, 7); c.stroke(); } }
-      if (names && w > (m < 0.35 ? 8 : 15.5) && (on || m > 0.5)) {
-        const name = S.named.get(n.n), z = lerp(clamp(w * 0.44, 13, 32), L.headRy * 2 * sp * 0.8, m) * (name.length > 1 ? 0.8 : 1);
+      if (S.pulses.length && !calm.matches) for (const p of S.pulses) if (p.n === n.n && m > 0) { const q = Math.max(0, (now - p.t0) / 620); if (q < 1) { c.globalAlpha = (1 - q) * 0.7 * m; c.strokeStyle = base; c.lineWidth = 3 * (1 - q) + 0.5; c.beginPath(); c.ellipse(x, y, w / 2 + q * 24, H / 2 + q * 24, 0, 0, 7); c.stroke(); } }
+      if (names && w > (m < 0.35 ? 8 : 13) && (on || m > 0.5)) {
+        const name = S.named.get(n.n), z = lerp(Math.min(clamp(w * 0.58, 13, 34), Math.max(12, (H - 2) * 0.88)), L.headRy * 2 * sp * 0.8, m) * (name.length > 1 ? 0.8 : 1); // groß genug für den Blick vom Notenpult
         if (m > 0.5 || H > z) {
           c.globalAlpha = a; c.fillStyle = hollow && m > 0.5 ? (isNow ? base : col.ink) : col.on; c.font = `700 ${z}px Figtree, sans-serif`;
-          const off = lerp(rh / 2 - Math.min(z * 0.95, rh / 2), 0, m), f = m < 0.35 && S.fingers && S.song.notes[n.n].f, tight = m < 0.35 && name.length > 1 && w < 18, ring = w >= 26, q = ring ? clamp(w * 0.3, 9, 17) : 7;
+          const off = lerp(rh / 2 - Math.min(z * 0.82, rh / 2), 0, m), f = m < 0.35 && S.fingers && S.song.notes[n.n].f, tight = m < 0.35 && name.length > 1 && w < 18, ring = w >= 26, q = ring ? clamp(w * 0.34, 9, 20) : 7;
           const over = f && H > z * 1.45 + q * 2 + 4, beside = f && !over && w >= 30, fa = a * (1 - m / 0.35); if (!tight) c.fillText(name, x - (beside ? w * 0.2 : 0), y + off + z * 0.04); // „Dis“ passt nicht in schmale Balken: dann zählt der Finger
           // Der Finger steht gleich im Balken, bei sehr kurzen Tönen daneben
           if (f) {
@@ -240,11 +247,11 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
             c.fillStyle = plate || !(over || beside) ? base : col.on; c.font = `700 ${plate ? q * 1.3 : beside ? Math.min(z * 0.86, H * 0.8) : 13}px Figtree, sans-serif`; c.fillText(f, fx, fy + 1); c.fillStyle = col.on;
           }
           const lift = over ? q * 2 + 4 : 0;
-          const word = S.song.notes[n.n].w; if (word && m < 0.35 && H > z * 2.3 + lift) { c.globalAlpha = a * (1 - m / 0.35); c.font = `500 ${clamp(w * 0.24, 13, 19)}px Figtree, sans-serif`; if (c.measureText(word).width < (w - 6) * 1.25) c.fillText(word, x, y + off - z * 0.98 - lift, w - 6); }
+          const word = S.song.notes[n.n].w; if (word && m < 0.35 && H > z * 1.8 + lift + 7) { c.globalAlpha = a * (1 - m / 0.35); c.font = `500 ${clamp(w * 0.24, 13, 19)}px Figtree, sans-serif`; if (c.measureText(word).width < (w - 6) * 1.25) c.fillText(word, x, y + off - z * 0.98 - lift, w - 6); }
         }
       }
     }
-    if (M > 0) S.extra.forEach((h) => { if (S.rows) { const z = S.rowOf.get(h); if (z === undefined) return; line(z); } const x = sx(h.x); if (x < -40 || x > W + 40 || sy(h.y) < -40 || sy(h.y) > top + 40) return; const s = S.song.notes[h.n]; c.save(); c.translate(x, sy(h.y)); c.rotate(-0.24); c.globalAlpha = ease(M) * fade(s.t, h.n); c.beginPath(); c.ellipse(0, 0, L.headRx * sp, L.headRy * sp, 0, 0, 7); if (h.kind === 'quarter') { c.fillStyle = col.ink; c.fill(); } else { c.fillStyle = col.bg; c.fill(); c.lineWidth = Math.max(1.8, sp * 0.13); c.strokeStyle = col.ink; c.stroke(); } c.restore(); });
+    if (M > 0) S.extra.forEach((h) => { if (!shown(h)) return; if (S.rows) { const z = S.rowOf.get(h); if (z === undefined) return; line(z); } const x = sx(h.x); if (x < -40 || x > W + 40 || sy(h.y) < -40 || sy(h.y) > top + 40) return; const s = S.song.notes[h.n]; c.save(); c.translate(x, sy(h.y)); c.rotate(-0.24); c.globalAlpha = ease(M) * fade(s.t, h.n); c.beginPath(); c.ellipse(0, 0, L.headRx * sp, L.headRy * sp, 0, 0, 7); if (h.kind === 'quarter') { c.fillStyle = col.ink; c.fill(); } else { c.fillStyle = col.bg; c.fill(); c.lineWidth = Math.max(1.8, sp * 0.13); c.strokeStyle = col.ink; c.stroke(); } c.restore(); });
     c.globalAlpha = 1;
     S.pulses = S.pulses.filter((p) => now - p.t0 < 620);
   }
@@ -263,12 +270,15 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
       if (down && !lit) { c.globalAlpha = p.held ? 0.9 : 0.9 * (1 - age / 0.22); c.fillStyle = p.good ? (p.h === 'l' ? col.l : col.r) : col.faint; c.fill(); c.globalAlpha = 1; }
       const nm = lit ? S.named.get(e.n) : germanName(k.m);
       if (lit) {
-        const z = Math.min(k.w * (nm.length > 1 ? 0.42 : 0.54), 40, h * 0.37); c.globalAlpha = S.glow; c.fillStyle = col.on;
-        const foot = y + h - z * 0.8;
-        if (S.help > 0) { c.font = `700 ${z}px Figtree, sans-serif`; c.fillText(nm, k.cx, foot); }
-        if (S.fingers && e.f) { const q = Math.min(k.w * 0.3, 21, h * 0.2); c.beginPath(); c.arc(k.cx, foot - z * 0.75 - q, q, 0, 7); c.fillStyle = col.on; c.fill(); c.fillStyle = base; c.font = `700 ${q * 1.25}px Figtree, sans-serif`; c.fillText(e.f, k.cx, foot - z * 0.75 - q + 1); }
+        const room = k.black ? h : h - kh * 0.6, q = Math.min(k.w * 0.34, 21, h * 0.2), both = S.help > 0 && S.fingers && e.f; let z = Math.min(k.w * (nm.length > 1 ? 0.42 : 0.6), 40, h * 0.37); c.globalAlpha = S.glow; c.fillStyle = col.on;
+        // Der freie Teil einer weißen Taste liegt unter den schwarzen: Reicht er nicht für beides übereinander, stehen Name und Finger nebeneinander
+        const side = both && !k.black && z * 1.55 + 2 * q > room; if (side) z = Math.min(z, room * 0.8, k.w * (nm.length > 1 ? 0.34 : 0.54));
+        const foot = side ? y + h - room / 2 : y + h - z * 0.8;
+        if (S.help > 0) { c.font = `700 ${z}px Figtree, sans-serif`; c.fillText(nm, k.cx - (side ? k.w * 0.2 : 0), foot + (side ? 1 : 0)); }
+        if (side) { c.font = `700 ${z * 0.86}px Figtree, sans-serif`; c.fillText(e.f, k.cx + k.w * 0.24, foot + 1); }
+        else if (S.fingers && e.f) { c.beginPath(); c.arc(k.cx, foot - z * 0.75 - q, q, 0, 7); c.fillStyle = col.on; c.fill(); c.fillStyle = base; c.font = `700 ${q * 1.25}px Figtree, sans-serif`; c.fillText(e.f, k.cx, foot - z * 0.75 - q + 1); }
         c.globalAlpha = 1;
-      } else if (!k.black && (S.help >= 2 || k.m % 12 === 0 || (down && !p?.good)) && w > 15) { c.fillStyle = col.name; c.font = `${k.m % 12 === 0 ? 700 : 500} ${clamp(w * 0.26, w > 20 ? 12 : 10.5, 19)}px Figtree, sans-serif`; c.fillText(nm, k.cx, y + h - 19); }
+      } else if (!k.black && (S.help >= 2 || k.m % 12 === 0 || (down && !p?.good)) && w > 15) { c.fillStyle = col.name; c.font = `${k.m % 12 === 0 ? 700 : 550} ${clamp(w * 0.38, w > 20 ? 12 : 10.5, 22)}px Figtree, sans-serif`; c.fillText(nm, k.cx, y + h - 19); }
     };
     for (const k of key.values()) if (!k.black) paint(k);
     for (const k of key.values()) if (k.black) paint(k);
@@ -308,8 +318,10 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     // Beim Vorspielen gilt als „jetzt“, was gerade klingt
     sounding(pos) { return S.tones.filter((n) => active(n.h) && inside(n.t) && n.t <= pos + 0.03 && pos < n.t + Math.max(0.2, n.d - 0.06)); },
     setView(v, animate = true) { if (v === S.view && !S.morphT0) { S.morph = v === 'score' ? 1 : 0; return; } S.view = v; if (animate) { S.morphFrom = S.morph; S.morphT0 = performance.now(); } else { S.morph = v === 'score' ? 1 : 0; S.morphT0 = 0; } },
-    setSection(from, to) { S.from = from; S.to = to; S.lastT = Math.max(from, ...S.tones.filter((n) => inside(n.t)).map((n) => n.t)); S.marks.clear(); S.pulses = []; const cam = S.cam; measure(); if (!S.rows) S.cam = cam; },
-    setHands(h) { S.hands = h; }, setHelp(h) { S.help = h; }, setGlow(g) { S.glow = g; }, setFingers(v) { S.fingers = v; },
+    // Kette im Spielmodus: nur dieser Ausschnitt ist gerade gemeint
+    setSpan(a, b) { S.span = a === undefined ? null : [a, b]; S.marks.clear(); S.pulses = []; },
+    setSection(from, to) { S.span = null; S.from = from; S.to = to; S.lastT = Math.max(from, ...S.tones.filter((n) => inside(n.t)).map((n) => n.t)); S.marks.clear(); S.pulses = []; const cam = S.cam; measure(); if (!S.rows) S.cam = cam; },
+    setHands(h) { if (S.hands === h) return; S.hands = h; const cam = S.cam; measure(); if (!S.rows) S.cam = cam; }, setHelp(h) { S.help = h; }, setGlow(g) { S.glow = g; }, setFingers(v) { S.fingers = v; },
     // Am Klavier dient die Klaviatur nur zur Orientierung: im Handy-Querformat wird sie schmal und die Noten werden größer
     setSlim(v) { if (S.slim === v) return; S.slim = v; if (S.H < 420) { const cam = S.cam; measure(); if (!S.rows) S.cam = cam; } },
     setPos(t) { S.pos = t; }, setExpected(e) { S.expected = e; }, mark(n, how) { S.marks.set(n, how); },

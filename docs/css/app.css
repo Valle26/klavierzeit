@@ -3,16 +3,16 @@
 @font-face { font-family: Bravura; src: url(../fonts/Bravura.woff2) format("woff2"); font-display: block }
 
 :root { color-scheme: light;
-  --bg: #ffffff; --soft: #f5f6f8; --line: #e7e9ee; --faint: #aab0bc; --ink: #0f1115; --mute: #646a76;
-  --r: #2459f2; --l: #df4f1c; --r-soft: #dfe8ff; --l-soft: #ffe4d8; --on: #ffffff;
+  --bg: #ffffff; --soft: #f5f6f8; --line: #e7e9ee; --faint: #aab0bc; --ring: #8e95a3; --ink: #0f1115; --mute: #646a76;
+  --r: #2459f2; --l: #d2450f; --r-soft: #dfe8ff; --l-soft: #ffe4d8; --on: #ffffff;
   --key: #ffffff; --key-black: #16181d; --key-edge: #d9dce3; --key-ink: #646a76; --sheet: #ffffff }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
-  --bg: #0e1014; --soft: #181b21; --line: #262a32; --faint: #5f6672; --ink: #f4f5f7; --mute: #a0a6b2;
-  --r: #5b86ff; --l: #ff7d4d; --r-soft: #1d2c57; --l-soft: #4a2417; --on: #0b0d11;
+  --bg: #0e1014; --soft: #181b21; --line: #262a32; --faint: #5f6672; --ring: #6b7280; --ink: #f4f5f7; --mute: #a0a6b2;
+  --r: #6a92ff; --l: #ff7d4d; --r-soft: #1d2c57; --l-soft: #4a2417; --on: #0b0d11;
   --key: #e9ebef; --key-black: #1b1e24; --key-edge: #07080a; --key-ink: #59606c; --sheet: #1d2129 } }
 :root[data-theme="dark"] { color-scheme: dark;
-  --bg: #0e1014; --soft: #181b21; --line: #262a32; --faint: #5f6672; --ink: #f4f5f7; --mute: #a0a6b2;
-  --r: #5b86ff; --l: #ff7d4d; --r-soft: #1d2c57; --l-soft: #4a2417; --on: #0b0d11;
+  --bg: #0e1014; --soft: #181b21; --line: #262a32; --faint: #5f6672; --ring: #6b7280; --ink: #f4f5f7; --mute: #a0a6b2;
+  --r: #6a92ff; --l: #ff7d4d; --r-soft: #1d2c57; --l-soft: #4a2417; --on: #0b0d11;
   --key: #e9ebef; --key-black: #1b1e24; --key-edge: #07080a; --key-ink: #59606c; --sheet: #1d2129 }
 
 * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent }
@@ -46,7 +46,7 @@ svg { display: block }
 .find input { flex: 1; border: 0; background: none; outline: none; padding: 8px 0; font-size: clamp(30px, 4.1vw, 50px); font-weight: 650; letter-spacing: -.028em; line-height: 1.15; caret-color: var(--r); -webkit-user-select: text; user-select: text; appearance: none }
 .find input::placeholder { color: color-mix(in srgb, var(--mute) 78%, var(--bg)); opacity: 1 }
 .find input::-webkit-search-cancel-button { display: none }
-.find:focus-within .icon:first-child { color: var(--r) }
+.find:focus-within > .icon { color: var(--r) }
 .next { width: 100%; margin-top: 26px; display: grid; grid-template-columns: minmax(280px, 5fr) 7fr; align-items: center; gap: 32px; padding: 34px 40px; min-height: 270px; border-radius: 32px; background: var(--soft); text-align: left }
 .next .words { display: flex; flex-direction: column; align-items: flex-start; gap: 10px }
 .next h2 { font-size: clamp(30px, 3.2vw, 42px) }
@@ -81,7 +81,7 @@ svg { display: block }
 .path .takt { color: var(--mute); font-size: 16px; padding: 6px 0 8px; text-align: center; margin-right: 8px }
 .cell { display: grid; place-items: center; margin-right: 8px }
 .cell button { width: 100%; max-width: 100%; height: 60px; display: grid; place-items: center; border-radius: 18px }
-.cell i { width: 40px; height: 40px; border-radius: 20px; border: 2px solid var(--line); display: grid; place-items: center }
+.cell i { width: 40px; height: 40px; border-radius: 20px; border: 1.5px solid var(--ring); display: grid; place-items: center }
 .cell .icon { width: 20px; height: 20px; stroke-width: 2.8 }
 .cell .done i { background: var(--r-soft); border-color: var(--r-soft); color: var(--r) }
 .cell .now i { background: var(--ink); border-color: var(--ink); color: var(--bg); width: 52px; height: 52px; border-radius: 26px }
@@ -97,11 +97,12 @@ svg { display: block }
 .seg { display: flex; background: var(--soft); border-radius: 28px; padding: 4px; position: relative }
 .seg button { min-height: 48px; padding: 0 22px; border-radius: 24px; font-weight: 620; font-size: 18px; color: var(--mute); transition: background .2s, color .2s }
 .seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 4px rgb(15 17 21 / .12) }
-:root[data-theme="dark"] .seg button[aria-pressed="true"] { background: var(--line) }
+:root[data-theme="dark"] .seg button[aria-pressed="true"] { background: #3a404b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { background: #3a404b } }
 .tool { min-height: 56px; padding: 0 16px; border-radius: 28px; font-weight: 620; font-size: 18px; display: flex; align-items: center; gap: 8px; white-space: nowrap }
 .tool:active { background: var(--soft) }
 .line { height: 3px; background: var(--line) } .line i { display: block; height: 100%; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left }
-.stage { flex: 1; position: relative; min-height: 0 }
+.stage { flex: 1; position: relative; min-height: 0; margin: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left) }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none }
 .zoom #ueben, .zoom .stage canvas { touch-action: manipulation }
 .say { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); max-width: calc(100% - 40px); padding: 14px 26px; border-radius: 30px; background: var(--ink); color: var(--bg); font-size: 20px; font-weight: 600; text-align: center; transition: opacity .35s; pointer-events: none }
@@ -119,7 +120,7 @@ svg { display: block }
 .opt { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; flex-wrap: wrap } .opt > span { font-size: 19px; font-weight: 620 }
 .opt .seg button { padding: 0 17px }
 .slide { flex: 0 1 270px; display: flex; align-items: center; gap: 14px } .slide output { width: 62px; text-align: right; font-variant-numeric: tabular-nums }
-input[type="range"] { flex: 1; appearance: none; height: 44px; background: none; margin: 0 } input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line) } input[type="range"]::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 16px; background: var(--ink) }
+input[type="range"] { flex: 1; appearance: none; height: 44px; background: none; margin: 0 } input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--ring) } input[type="range"]::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 16px; background: var(--ink) }
 
 @media (max-width: 1080px) { .tool span { display: none } .tool { padding: 0 14px } }
 @media (max-width: 760px) {
@@ -150,9 +151,53 @@ input[type="range"] { flex: 1; appearance: none; height: 44px; background: none;
   #start .wrap { padding-top: 14px } .find input { font-size: 30px } .next { min-height: 0; margin-top: 10px; padding: 20px 28px } .next .art svg { height: 130px } .tabs { margin-top: 22px } .head h1 { font-size: 34px }
   .veil { padding: 8px } .sheet { width: min(680px, 100%); padding: 20px 26px; border-radius: 26px; gap: 8px } .sheet h2 { font-size: 27px } .opt { min-height: 52px } .choice { padding: 12px 20px } .say { top: 10px; padding: 10px 20px; font-size: 17px }
 }
-.sheet > .acts { position: sticky; bottom: 0; background: var(--sheet); padding: 10px 0 0; margin-top: 4px }
+.sheet { --rand: 38px } .sheet:focus { outline: none }
+@media (max-width: 760px) { .sheet { --rand: 26px } } @media (max-width: 600px) { .sheet { --rand: 24px } } @media (max-height: 480px) { .sheet { --rand: 20px } }
+/* Die Knopfzeile deckt auch den unteren Rand ab, sonst scheint der Inhalt darunter durch */
+.sheet > .acts { position: sticky; bottom: calc(-1 * var(--rand)); background: var(--sheet); padding: 10px 0 var(--rand); margin: 4px 0 calc(-1 * var(--rand)) }
+#filter[hidden] + .grid { margin-top: 28px }
 
 /* Hinweis: auf den Startbildschirm */
 .hinweis { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding: 16px 12px 16px 24px; border-radius: 24px; background: var(--r-soft); font-size: 17px; line-height: 1.35 }
 .hinweis > span { flex: 1 } .hinweis b { display: block; font-weight: 650 } .hinweis .mute { color: var(--ink) } .hinweis .btn { min-height: 48px; padding: 0 20px; font-size: 17px }
 @media (max-width: 600px) { .hinweis { flex-wrap: wrap; padding: 16px 8px 16px 18px; gap: 10px } .hinweis > span { flex: 1 1 calc(100% - 70px) } .hinweis .btn { order: 3 } }
+
+/* Spielmodus */
+.los { display: flex; gap: 12px; flex-wrap: wrap }
+.wahl { display: flex; align-items: center; gap: 12px 22px; flex-wrap: wrap; margin-top: 30px } .wahl p { flex: 1 1 280px; font-size: 18px }
+.band { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 28px 0 4px; font-size: 19px; font-weight: 620; color: var(--faint) }
+.band span { display: flex; align-items: center; gap: 9px } .band span::before { content: ""; width: 12px; height: 12px; flex: none; border-radius: 50%; border: 2px solid currentColor }
+.band .da { color: var(--ink) } .band .da::before { background: var(--r); border-color: var(--r) }
+.band .neu { animation: kommt .6s .5s both cubic-bezier(.2, 1.5, .4, 1) } .sheet .band { margin: 6px 0 0; font-size: 17px; gap: 6px 18px }
+.etappen { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 26px 20px; margin-top: 26px } .band ~ .seg { width: max-content; margin-top: 22px }
+.etappe { text-align: left; display: flex; flex-direction: column; gap: 6px; font-size: 18px } .etappe b { font-weight: 650 }
+.etappe .art { display: block; background: var(--soft); border-radius: 22px; margin-bottom: 4px } .etappe.now .art { background: var(--r-soft) } .etappe .art svg { width: 100%; height: 118px }
+.etappe:active .art { transform: scale(.975) }
+.punkte { display: flex; gap: 3px; color: var(--faint) } .punkte .icon { width: 23px; height: 23px; stroke-width: 1.8 } .punkte .voll { color: var(--r) } .punkte .voll .icon { fill: currentColor }
+.sterne { display: flex; gap: 10px; color: var(--line) } .sterne .icon { width: 54px; height: 54px; stroke-width: 1.5 } .sterne .voll { color: var(--r); animation: kommt .5s calc(var(--i) * .16s) both cubic-bezier(.2, 1.6, .4, 1) } .sterne .voll .icon { fill: currentColor }
+@keyframes kommt { from { transform: scale(.2); opacity: 0 } }
+.line.perlen { height: 18px; background: none; display: flex; justify-content: center; align-items: center; gap: min(8px, calc(30vw / var(--n))); padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left)) }
+.line.perlen i { width: auto; flex: 0 1 12px; height: 12px; border-radius: 6px; transform: none; background: var(--line); transition: background .25s, transform .25s } .line.perlen .neu { background: var(--r-soft); box-shadow: inset 0 0 0 2px var(--r) } .line.perlen .fest { background: color-mix(in srgb, var(--r) 45%, var(--bg)) } .line.perlen .an { background: var(--r); transform: scale(1.2) }
+@media (prefers-reduced-motion: reduce) { .sterne .voll, .band .neu { animation: none } }
+@media (max-width: 600px) { .etappen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px } .etappe .art svg { height: 92px } .band { font-size: 17px; gap: 6px 16px } .wahl .seg { width: 100% } .wahl .seg button { flex: 1 } .los { width: 100% } .sterne .icon { width: 44px; height: 44px } }
+@media (max-height: 480px) { .line.perlen { height: 14px } .wahl { margin-top: 16px } .band { margin-top: 16px } .sterne .icon { width: 36px; height: 36px } }
+
+/* Startseite: zwei weitere Vorschläge */
+.heute { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px } .heute[hidden] { display: none } .heute > :only-child { grid-column: 1 / -1 }
+.auch { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 20px; text-align: left; padding: 14px 22px; border-radius: 26px; background: var(--soft); font-size: 18px; min-width: 0 } .auch span { min-width: 0 } .auch b { display: block; font-weight: 650; font-size: 20px; overflow: hidden; text-overflow: ellipsis } .auch .art svg { width: 100%; height: 78px } .auch:active { background: var(--line) }
+.tool.sagt { background: var(--r-soft) } .tool.sagt span { display: inline }
+p.stufe { font-size: 20px }
+@media (max-width: 600px) { .heute { grid-template-columns: 1fr; gap: 12px; margin-top: 12px } .auch { grid-template-columns: 110px 1fr; padding: 10px 18px } .auch .art svg { height: 60px } #ueben .bar:has(.sagt) #p-hear, #ueben .bar:has(.sagt) #p-again { display: none } }
+
+/* Anspielen: am Klavier spielen statt suchen */
+.oben { display: flex; align-items: center; gap: 12px } .oben .find { flex: 1 }
+.spiele { flex: none; min-height: 60px; padding: 0 26px 0 22px; border-radius: 30px; background: var(--soft); font-weight: 650; font-size: 19px; display: flex; align-items: center; gap: 10px } .spiele:active { transform: scale(.975) }
+.find:focus-within + .spiele { display: none }
+#spiel .worte { padding: 0 max(44px, env(safe-area-inset-right)) 0 max(44px, env(safe-area-inset-left)); display: flex; align-items: flex-start; gap: 32px; min-height: 128px }
+#spiel .worte > div:first-child { flex: 1 } #spiel h1 { font-size: clamp(34px, 5vw, 60px); transition: color .3s } #spiel h1.ist { color: var(--r) }
+#spiel .worte p { margin-top: 10px; font-size: 20px; color: var(--mute); min-height: 1.4em }
+#spiel .acts { display: flex; gap: 12px; margin-top: 2px } #spiel .acts[hidden] { display: none }
+#spiel .bild { flex: 1; min-height: 0; position: relative } #spiel canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+@media (max-width: 600px) { .spiele { padding: 0; width: 56px; justify-content: center } .spiele span { display: none } #spiel .worte { flex-direction: column; align-items: flex-start; padding: 0 20px; gap: 16px } }
+@media (max-height: 460px) { #spiel .bar { position: absolute; left: 0; right: 0; top: 0; min-height: 0; pointer-events: none } #spiel .bar button { pointer-events: auto } #spiel .worte { padding: 14px 64px 0 78px; min-height: 88px; align-items: flex-start } #spiel h1 { font-size: 34px } #spiel .worte p { font-size: 17px; margin-top: 5px } .spiele { min-height: 50px } #spiel .btn { min-height: 50px } }
+@media (max-width: 600px) { .oben { gap: 6px } .oben .find { gap: 8px } .oben .find input { font-size: 23px } }

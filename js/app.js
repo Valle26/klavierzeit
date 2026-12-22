@@ -5,6 +5,7 @@ import { read, write, disk, drop, mergeProgress, connect, settings, saveSettings
 import { board, stageStep, finaleStep, BAND } from './spiel.js';
 import { $, $$, icon, esc, dialog, closeDialog, seg, onSeg } from './ui.js';
 import { openPractice, leavePractice } from './practice.js';
+import { openTry, leaveTry } from './anspielen.js';
 
 const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer'];
 const app = { index: [], songs: new Map(), own: read('own', null) || {}, progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Alle', q: '' };
@@ -51,6 +52,7 @@ function start() {
   if (heads) list = [...list].sort((a, b) => a.level - b.level || lib(a) - lib(b)); // nach Schwierigkeit gegliedert, einfache Fassungen zuerst
   el.className = 'grid'; el.innerHTML = (exact ? '' : '<p class="stufe mute">Meintest du das hier?</p>') + list.map((s) => (heads && s.level !== level ? `<h2 class="stufe">${LEVEL[level = s.level]}</h2>` : '') + `<button class="song" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><b>${esc(s.title)}</b><span class="by">${esc(s.composer)}</span>${heads ? '' : `<span class="by">${LEVEL[s.level] || ''}</span>`}</button>`).join('');
 }
+$('#anspielen').onclick = () => go('anspielen');
 $('#heute').addEventListener('click', (e) => { const b = e.target.closest('.auch'); if (b) go('lied-' + b.dataset.id); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#start').hidden && app.tag && app.tag !== day()) start(); }); // über Nacht offen geblieben
 $('#liste').addEventListener('click', (e) => { const b = e.target.closest('.song'); if (b) go('lied-' + b.dataset.id); });
@@ -117,14 +119,21 @@ $('#datei').addEventListener('change', async (e) => {
 // ---------- Wege
 export const go = (h) => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
 async function route() {
-  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { h = ''; } const [, where, id] = /^(lied|ueben)-(.+)$/.exec(h ||= 'start') || [null, 'start'];
-  closeDialog(); if (where !== 'ueben') leavePractice(); write('ort', { h, t: Date.now() });
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { h = ''; } const [, where, id] = /^(lied|ueben)-(.+)$/.exec(h ||= 'start') || [null, h === 'anspielen' ? 'spiel' : 'start'];
+  closeDialog(); if (where !== 'ueben') leavePractice(); if (where !== 'spiel') leaveTry(); write('ort', { h, t: Date.now() });
   $$('.screen').forEach((x) => (x.hidden = x.id !== where));
   if (where === 'lied') return lied(id);
+  if (where === 'spiel') return openTry($('#spiel'), {
+    prints: async () => ({ ...(await (await fetch('songs/erkennung/melodien.json')).json()), ...Object.fromEntries(await Promise.all(Object.keys(app.own).map(async (id) => [id, (await import('./erkennen.js')).print(await song(id))]))) }),
+    meta: (id) => app.own[id] || app.index.find((m) => m.id === id), song,
+    // Mehrere Fassungen desselben Lieds: zuerst die, die sie schon übt, dann die eigens gesetzten, dann die leichteste
+    prefer: (x) => (prog(x.id) ? 0 : 10) + (x.id.startsWith('lib-') ? 5 : 0) + (app.index.find((m) => m.id === x.id)?.level || 0),
+    leave: () => location.replace('#start'), play: (s, step, enter, enterText) => { app.given = { id: s.id, s, enter, enterText }; app.step = step; location.replace('#ueben-' + s.id); },
+  });
   if (where === 'ueben') {
-    const at = location.hash; let s; try { s = await song(id); } catch {} if (location.hash !== at) return; if (!s) return missing();
+    const at = location.hash, given = app.given?.id === id ? app.given : null; app.given = null; let s = given?.s; if (!s) { try { s = await song(id); } catch {} if (location.hash !== at) return; } if (!s) return missing();
     const steps = plan(s, prog(id)), step = app.step || steps.find((x) => x.state === 'now') || steps[0]; app.step = null;
-    return openPractice($('#ueben'), { song: s, step, getProgress: () => prog(id), saveProgress: (p) => save(id, p), day, stepName: (x) => stepName(s, x), leave: () => location.replace('#lied-' + id), nextSteps: () => plan(s, prog(id)) });
+    return openPractice($('#ueben'), { song: s, step, enter: given?.enter, enterText: given?.enterText, getProgress: () => prog(id), saveProgress: (p) => save(id, p), day, stepName: (x) => stepName(s, x), leave: () => location.replace('#lied-' + id), nextSteps: () => plan(s, prog(id)) });
   }
   start();
 }

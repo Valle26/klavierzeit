@@ -1,16 +1,22 @@
-import { unpack, norm, struck, preview } from './music.js';
+import { unpack, norm, search, struck, preview } from './music.js';
 import { melodyArt } from './stage.js';
 import { cleanProgress, plan, today, percent, review } from './coach.js';
-import { read, write, connect } from './store.js';
-import { $, $$, icon, esc, dialog, closeDialog } from './ui.js';
+import { read, write, disk, drop, mergeProgress, connect, settings, saveSettings } from './store.js';
+import { board, stageStep, finaleStep, BAND } from './spiel.js';
+import { $, $$, icon, esc, dialog, closeDialog, seg, onSeg } from './ui.js';
 import { openPractice, leavePractice } from './practice.js';
+import { openTry, leaveTry } from './anspielen.js';
 
 const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer'];
-const app = { index: [], songs: new Map(), own: read('own', {}), progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Alle', q: '' };
+const app = { index: [], songs: new Map(), own: read('own', null) || {}, progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Alle', q: '' };
 const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const ownMeta = () => Object.values(app.own).map((s) => { const { notes, bars, ...m } = s; return { ...m, category: 'Eigene', bars: bars.length, preview: preview(unpack(s)) }; });
+const ownMeta = () => Object.values(app.own).flatMap((s) => { try { const { notes, bars, ...m } = s; return [{ ...m, category: 'Eigene', bars: bars.length, preview: preview(unpack(s)) }]; } catch { return []; } });
 const prog = (id) => app.progress.songs?.[id];
-const save = (id, p) => { app.progress = { ...app.progress, songs: { ...app.progress.songs, [id]: p }, last: id }; write('progress', app.progress); };
+const save = (id, p) => {
+  const now = mergeProgress(app.progress, disk('progress')); app.progress = { ...now, songs: { ...now.songs, [id]: p }, last: id };
+  if (!write('progress', app.progress) && !app.warned) { app.warned = true; addEventListener('hashchange', () => setTimeout(() => dialog('<h2>Dein Fortschritt bleibt gerade nicht erhalten</h2><p>Dieses Gerät erlaubt im Moment kein Speichern, vielleicht ist der Speicher voll oder das Fenster ist privat. Üben kannst du trotzdem.</p><div class="acts"><button class="btn">Verstanden</button></div>').querySelector('.btn').onclick = closeDialog, 50), { once: true }); }
+};
+addEventListener('storage', (e) => { if (e.key !== 'klavierzeit:progress') return; app.progress = mergeProgress(app.progress, disk('progress')); if (!$('#start').hidden) start(); });
 
 async function song(id) {
   if (app.songs.has(id)) return app.songs.get(id);
@@ -29,21 +35,26 @@ function start() {
   $('#filter').innerHTML = cats.map((k) => `<button data-k="${k}" aria-pressed="${k === app.filter}">${NAME[k] || k}</button>`).join('') + `<button class="add" id="plus">${icon('plus')}Noten importieren</button>`;
   $('#plus').onclick = () => $('#datei').click();
   $$('#filter [data-k]').forEach((b) => (b.onclick = () => { app.filter = b.dataset.k; start(); }));
-  const day0 = today(all, app.progress, day()).find((x) => all.some((s) => s.id === x.songId)), hero = all.find((s) => s.id === (day0?.songId || app.progress.last || 'stille-nacht')) || all[0];
-  const q = norm(app.q); $('#leeren').hidden = !app.q; $('#weiter').hidden = !!q; $('#filter').hidden = !!q;
+  app.tag = day(); const ideas = today(all, app.progress, app.tag).filter((x) => all.some((s) => s.id === x.songId)), day0 = ideas[0], hero = all.find((s) => s.id === (day0?.songId || app.progress.last || 'stille-nacht')) || all[0];
+  const q = norm(app.q) || app.q.trim(); $('#leeren').hidden = !app.q; $('#weiter').hidden = !!q; $('#filter').hidden = !!q;
+  $('#heute').hidden = !!q || ideas.length < 2;
   if (hero && !q) {
-    const k = pct(hero), said = { weiter: 'Weiter geht’s', auffrischen: 'Kurz auffrischen', neu: 'Für heute' }[day0?.reason] || (prog(hero.id) ? 'Weiter geht’s' : 'Für heute');
+    const k = pct(hero), SAID = { weiter: 'Weiter geht’s', auffrischen: 'Kurz auffrischen', neu: 'Neu für dich' }, said = SAID[day0?.reason] || (prog(hero.id) ? 'Weiter geht’s' : 'Für heute');
     $('#weiter').innerHTML = `<button class="next"><span class="words"><span class="mute">${said}</span><h2>${esc(hero.title)}</h2><span class="mute">${esc(hero.composer)}</span><span class="btn">${icon('play')}${prog(hero.id) ? 'Weiterspielen' : 'Anfangen'}</span></span><span class="art">${known(melodyArt(hero.preview, { w: 620, h: 210, pad: 14 }), k)}</span></button>`;
     $('#weiter button').onclick = () => go('lied-' + hero.id);
+    $('#heute').innerHTML = ideas.slice(1, 3).map((x) => { const s = all.find((o) => o.id === x.songId); return `<button class="auch" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><span><span class="mute">${SAID[x.reason]}</span><b>${esc(s.title)}</b></span></button>`; }).join('');
   }
   let list = all.filter((s) => (q ? true : app.filter === 'Alle' || s.category === app.filter));
-  if (q) { const words = q.split(' '); list = list.map((s) => { const t = norm(s.title), h = `${t} ${norm(s.composer)} ${norm(s.search || '')} ${norm(s.lyricist || '')} ${norm(s.category)}`; return { s, z: words.every((w) => h.includes(w)) ? (t.startsWith(q) ? 3 : t.includes(q) ? 2 : 1) : 0 }; }).filter((x) => x.z).sort((a, b) => b.z - a.z || a.s.level - b.s.level).map((x) => x.s); }
+  let exact = true; if (app.q.trim()) { const r = norm(app.q) ? search(all, app.q) : { list: [], exact: true }; list = r.list; exact = r.exact; }
   const el = $('#liste');
-  if (!list.length) { el.className = ''; el.innerHTML = `<div class="none"><h2>Dazu sind hier noch keine Noten.</h2><p class="mute">Wenn du das Stück als MusicXML- oder MIDI-Datei hast, kannst du es importieren. Die App macht daraus einen Lernweg.</p><button class="btn">${icon('plus')}Noten importieren</button></div>`; $('button', el).onclick = () => $('#datei').click(); return; }
+  if (!list.length) { el.className = ''; el.innerHTML = `<div class="none"><h2>Dazu habe ich noch keine Noten.</h2><p class="mute">Neuere Lieder sind geschützt, deshalb findest du hier vor allem alte Weisen, Weihnachtslieder und Klassik. Wenn du das Stück als MusicXML- oder MIDI-Datei hast, kannst du es importieren. Die App macht daraus einen Lernweg wie bei jedem anderen Lied.</p><button class="btn">${icon('plus')}Noten importieren</button></div>`; $('button', el).onclick = () => $('#datei').click(); return; }
   const lib = (s) => s.id.startsWith('lib-') ? 1 : 0, heads = !q && app.filter !== 'Eigene'; let level = 0;
   if (heads) list = [...list].sort((a, b) => a.level - b.level || lib(a) - lib(b)); // nach Schwierigkeit gegliedert, einfache Fassungen zuerst
-  el.className = 'grid'; el.innerHTML = list.map((s) => (heads && s.level !== level ? `<h2 class="stufe">${LEVEL[level = s.level]}</h2>` : '') + `<button class="song" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><b>${esc(s.title)}</b><span class="by">${esc(s.composer)}</span>${heads ? '' : `<span class="by">${LEVEL[s.level] || ''}</span>`}</button>`).join('');
+  el.className = 'grid'; el.innerHTML = (exact ? '' : '<p class="stufe mute">Meintest du das hier?</p>') + list.map((s) => (heads && s.level !== level ? `<h2 class="stufe">${LEVEL[level = s.level]}</h2>` : '') + `<button class="song" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><b>${esc(s.title)}</b><span class="by">${esc(s.composer)}</span>${heads ? '' : `<span class="by">${LEVEL[s.level] || ''}</span>`}</button>`).join('');
 }
+$('#anspielen').onclick = () => go('anspielen');
+$('#heute').addEventListener('click', (e) => { const b = e.target.closest('.auch'); if (b) go('lied-' + b.dataset.id); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#start').hidden && app.tag && app.tag !== day()) start(); }); // über Nacht offen geblieben
 $('#liste').addEventListener('click', (e) => { const b = e.target.closest('.song'); if (b) go('lied-' + b.dataset.id); });
 $('#suche').addEventListener('input', (e) => { app.q = e.target.value; clearTimeout(app.tippt); app.tippt = setTimeout(start, 90); });
 $('#suche').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
@@ -54,7 +65,7 @@ $('#quellen').onclick = () => { dialog(`<h2>Quellen und Lizenzen</h2><p>Alle St�
 // ---------- Lied und Lernweg
 const ROWS = [['listen', 'Hören'], ['right', 'Rechte Hand'], ['left', 'Linke Hand'], ['both', 'Beide Hände'], ['flow', 'Im Fluss'], ['join', 'Verbinden']];
 const takte = (s, from, to) => { const no = (t) => { let i = s.bars.findIndex((b) => b > t + 0.01); if (i < 0) i = s.bars.length; return s.pickup ? Math.max(1, i - 1) : i; }; const a = no(from + (s.pickup || 0) * 1.001), b = no(to - 0.02); return a >= b ? `Takt ${b}` : `Takt ${a}–${b}`; };
-export const stepName = (s, x) => ({ listen: 'Zuhören', right: 'Rechte Hand', left: 'Linke Hand', both: 'Beide Hände', flow: 'Im Fluss', join: 'Verbinden', review: 'Knifflige Stelle', concert: 'Das ganze Lied' })[x.kind] + (x.kind === 'concert' ? '' : ', ' + takte(s, x.from, x.to));
+export const stepName = (s, x) => ({ listen: 'Zuhören', right: 'Rechte Hand', left: 'Linke Hand', both: 'Beide Hände', flow: 'Im Fluss', join: 'Verbinden', review: 'Knifflige Stelle', concert: 'Das ganze Lied', kette: x.hands === 'b' ? 'Beide Hände' : 'Etappe', finale: 'Konzert mit Band' })[x.kind] + (x.kind === 'concert' || x.kind === 'finale' ? '' : ', ' + takte(s, x.from, x.to));
 
 const missing = () => { addEventListener('hashchange', () => dialog('<h2>Das Lied lässt sich gerade nicht laden</h2><p>Prüf die Verbindung und versuch es noch einmal.</p><div class="acts"><button class="btn">Verstanden</button></div>').querySelector('.btn').onclick = closeDialog, { once: true }); go('start'); };
 async function lied(id) {
@@ -65,42 +76,64 @@ async function lied(id) {
   const rows = []; for (const [k, name] of ROWS) { const own = steps.map((x, i) => ({ x, i, a: colOf(x.from + 0.01), b: colOf(x.to - 0.02) })).filter((o) => o.x.kind === k), lanes = []; own.forEach((o) => { const l = lanes.find((l) => l.every((p) => p.b < o.a || p.a > o.b)); l ? l.push(o) : lanes.push([o]); }); lanes.forEach((l, j) => rows.push([j ? '' : name, l])); }
   const lo = Math.min(...tones.map((n) => n.m)), hi = Math.max(...tones.map((n) => n.m));
   const art = (x) => { const p = tones.filter((n) => n.t >= x.from - 0.01 && n.t < x.to - 0.01).map((n) => [n.t, n.d, n.m]); if (!p.length) return melodyArt([]); const mid = (lo + hi) / 2, sp = Math.max(hi - lo, 7), th = 7; return `<svg viewBox="0 0 200 128" preserveAspectRatio="none" aria-hidden="true">${p.map(([t, d, m]) => { const a = 12 + (t - x.from) / (x.to - x.from) * 176, w = Math.max(5, d / (x.to - x.from) * 176 - 2.5); return `<rect x="${a.toFixed(1)}" y="${(64 - (m - mid) / sp * 78 - th / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${th}" rx="3"/>`; }).join('')}</svg>`; };
+  // Spielmodus: Etappen, Sterne und Band
+  const play = settings.modus === 'spiel', hand = app.hand?.[id] || (board(s, prog(id), 'r').finale.stars ? 'b' : 'r'), b = board(s, prog(id), hand), gnow = b.next ? stageStep(b.next, hand) : finaleStep(s, hand);
+  const star = (n) => `<span class="punkte" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'voll' : ''}">${icon('star')}</i>`).join('')}</span>`;
+  const gameHtml = !play ? '' : `<div class="band" aria-label="Deine Band">${BAND.slice(0, b.total).map((k, i) => `<span class="${i < b.band ? 'da' : ''}">${k === 'Besen' ? 'Schlagzeug' : k}</span>`).join('')}</div>
+  ${board(s, prog(id), 'r').finale.stars || hand === 'b' ? seg('Hand', hand, [['r', 'Rechte Hand'], ['b', 'Beide Hände']]) : ''}
+  <div class="etappen">${b.stages.map((e, i) => `<button data-e="${i}" class="etappe ${b.next === e ? 'now' : ''}" aria-label="Etappe ${i + 1}, ${takte(s, e.from, e.to)}, ${e.stars} von 3 Sternen"><span class="art">${e.stars ? known(art(e), 1) : art(e)}</span><b>${takte(s, e.from, e.to)}</b>${star(e.stars)}</button>`).join('')}
+  <button class="etappe finale ${b.finale.open ? 'now' : ''}" data-e="f" aria-label="Konzert mit Band, ${b.finale.stars} von 3 Sternen"><span class="art">${known(melodyArt(preview(s)), b.finale.stars ? 1 : 0)}</span><b>Konzert mit Band</b>${star(b.finale.stars)}</button></div>`;
   const doneSec = (i) => steps.filter((x) => x.section === i && x.kind !== 'join' && x.kind !== 'concert').every((x) => x.state === 'done');
   el.innerHTML = `<header class="bar"><button class="round" id="zur" aria-label="Zurück zur Suche">${icon('back')}</button><span style="flex:1"></span>${app.own[id] ? `<button class="tool" id="weg">${icon('trash')}<span>Entfernen</span></button>` : ''}</header>
-  <div class="scroller"><div class="wrap"><div class="head"><div><h1>${esc(s.title)}</h1><p>${esc([s.composer, LEVEL[s.level], `${s.bars.length - (s.pickup ? 1 : 0)} Takte`].filter(Boolean).join(', '))}</p></div><div style="display:flex;gap:12px;flex-wrap:wrap">${weak ? '<button class="btn quiet" id="knifflig">Knifflige Stelle</button>' : ''}${concert && now !== concert ? '<button class="btn quiet" id="ganz">Ganzes Lied</button>' : ''}<button class="btn" id="los">${icon('play')}${esc(stepName(s, now))}</button></div></div>
-  <div class="path"><div style="grid-template-columns:var(--name) repeat(${cols},minmax(${cols > 6 ? 132 : 110}px,1fr))"><span></span>${s.sections.map((x, i) => `<span class="art ${now.section === i && now.kind !== 'concert' ? 'now' : ''}">${doneSec(i) ? known(art(x), 1) : art(x)}</span>`).join('')}<span class="rowname" style="height:auto"></span>${s.sections.map((x) => `<span class="takt">${takte(s, x.from, x.to)}</span>`).join('')}
-  ${rows.map(([name, lane], r) => `<span class="rowname" style="grid-row:${r + 3};grid-column:1">${name}</span>` + lane.map(({ x, i, a, b }) => `<span class="cell ${b > a ? 'wide' : ''}" style="grid-row:${r + 3};grid-column:${a + 2}/${b + 3}"><button data-i="${i}" class="${x === now ? 'now' : x.state}" aria-label="${esc(stepName(s, x))}${x.state === 'done' ? ', geschafft' : ''}"><i>${x === now ? icon('play') : x.state === 'done' ? icon('check') : ''}</i></button></span>`).join('')).join('')}</div></div>
+  <div class="scroller"><div class="wrap"><div class="head"><div><h1>${esc(s.title)}</h1><p>${esc([s.composer, LEVEL[s.level], `${s.bars.length - (s.pickup ? 1 : 0)} Takte`].filter(Boolean).join(', '))}</p></div><div class="los">${play ? `<button class="btn" id="los">${icon('play')}${esc(gnow.kind === 'finale' ? 'Konzert mit Band' : stepName(s, gnow))}</button>` : `${weak ? '<button class="btn quiet" id="knifflig">Knifflige Stelle</button>' : ''}${concert && now !== concert ? '<button class="btn quiet" id="ganz">Ganzes Lied</button>' : ''}<button class="btn" id="los">${icon('play')}${esc(stepName(s, now))}</button>`}</div></div>
+  <div class="wahl">${seg('Modus', play ? 'spiel' : 'lernen', [['lernen', 'Lernen'], ['spiel', 'Spielen']])}<p class="mute">${play ? 'Vorspielen, nachspielen, und die Reihe wächst. Mit jeder Etappe kommt ein Instrument dazu.' : 'Schritt für Schritt, erst jede Hand für sich, dann zusammen.'}</p></div>
+  ${play ? gameHtml : `<div class="path"><div style="grid-template-columns:var(--name) repeat(${cols},minmax(${cols > 6 ? 132 : 110}px,1fr))"><span></span>${s.sections.map((x, i) => `<span class="art ${now.section === i && now.kind !== 'concert' ? 'now' : ''}">${doneSec(i) ? known(art(x), 1) : art(x)}</span>`).join('')}<span class="rowname" style="height:auto"></span>${s.sections.map((x) => `<span class="takt">${takte(s, x.from, x.to)}</span>`).join('')}
+  ${rows.map(([name, lane], r) => `<span class="rowname" style="grid-row:${r + 3};grid-column:1">${name}</span>` + lane.map(({ x, i, a, b }) => `<span class="cell ${b > a ? 'wide' : ''}" style="grid-row:${r + 3};grid-column:${a + 2}/${b + 3}"><button data-i="${i}" class="${x === now ? 'now' : x.state}" aria-label="${esc(stepName(s, x))}${x.state === 'done' ? ', geschafft' : ''}"><i>${x === now ? icon('play') : x.state === 'done' ? icon('check') : ''}</i></button></span>`).join('')).join('')}</div></div>`}
   <p class="credit">${esc(s.credit || '')}</p></div></div>`;
   $('#zur').onclick = () => go('start');
   const run = (x) => { app.step = x; go('ueben-' + id); };
-  $('#los').onclick = () => run(now); if (concert && now !== concert) $('#ganz').onclick = () => run(concert); if (weak) $('#knifflig').onclick = () => run(weak);
+  onSeg(el, 'Modus', (v) => { saveSettings({ modus: v }); lied(id); });
+  if (play) {
+    $('#los').onclick = () => run(gnow); $$('.etappe', el).forEach((q) => (q.onclick = () => run(q.dataset.e === 'f' ? finaleStep(s, hand) : stageStep(b.stages[+q.dataset.e], hand))));
+    if ($('[data-seg="Hand"]', el)) onSeg(el, 'Hand', (v) => { app.hand = { ...app.hand, [id]: v }; lied(id); });
+  } else $('#los').onclick = () => run(now); if (!play && concert && now !== concert) $('#ganz').onclick = () => run(concert); if (!play && weak) $('#knifflig').onclick = () => run(weak);
   $$('.cell button', el).forEach((b) => (b.onclick = () => run(steps[+b.dataset.i])));
   if (app.own[id]) $('#weg').onclick = () => { const d = dialog(`<h2>„${esc(s.title)}“ entfernen?</h2><p>Das Lied und dein Fortschritt dazu werden von diesem Gerät gelöscht.</p><div class="acts"><button class="btn quiet" data-a="0">Behalten</button><button class="btn" data-a="1">Entfernen</button></div>`); d.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; closeDialog(); if (a === '1') { delete app.own[id]; const { [id]: _, ...rest } = app.progress.songs; app.progress = { ...app.progress, songs: rest }; write('entfernt', [...read('entfernt', []), id]); write('own', app.own); write('progress', app.progress); app.songs.delete(id); go('start'); } }); };
   requestAnimationFrame(() => { const p = $('.path', el), n = $('.cell .now', el); if (p && n) p.scrollLeft = n.getBoundingClientRect().left - p.getBoundingClientRect().left - p.clientWidth / 2; });
 }
 
 // ---------- Import
+// Auf dem iPad graut die Dateiauswahl unbekannte Endungen aus, dort darf man alles antippen
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) $('#datei').removeAttribute('accept');
 $('#datei').addEventListener('change', async (e) => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
     const { importFile } = await import('./import.js'); const { pack } = await import('./music.js');
     const s = await importFile(f.name, await f.arrayBuffer()); let id = 'eigen-' + (norm(s.title || f.name).replace(/ /g, '-').slice(0, 40) || 'lied'); while (app.own[id]) id += '-2';
-    s.id = id; s.category = 'Eigene'; app.own[id] = pack(s); const kept = write('own', app.own); start(); go('lied-' + id);
-    if (!kept) dialog('<h2>Nur für jetzt gespeichert</h2><p>Dieses Gerät erlaubt gerade kein dauerhaftes Speichern. Das Lied bleibt da, bis du die App schließt.</p>');
+    s.id = id; s.category = 'Eigene'; app.own[id] = pack(s); const kept = write('own', app.own); start();
+    if (!kept) addEventListener('hashchange', () => setTimeout(() => dialog('<h2>Nur für jetzt gespeichert</h2><p>Dieses Gerät erlaubt gerade kein dauerhaftes Speichern. Das Lied bleibt da, bis du die App schließt.</p><div class="acts"><button class="btn">Verstanden</button></div>').querySelector('.btn').onclick = closeDialog, 50), { once: true });
+    go('lied-' + id);
   } catch (err) { dialog(`<h2>Das hat nicht geklappt</h2><p>${esc(err.message || 'Die Datei konnte nicht gelesen werden.')}</p><div class="acts"><button class="btn">Verstanden</button></div>`).querySelector('.btn').onclick = closeDialog; }
 });
 
 // ---------- Wege
 export const go = (h) => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
 async function route() {
-  const h = decodeURIComponent(location.hash.slice(1)) || 'start', [, where, id] = /^(lied|ueben)-(.+)$/.exec(h) || [null, 'start'];
-  closeDialog(); if (where !== 'ueben') leavePractice(); write('ort', { h, t: Date.now() });
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { h = ''; } const [, where, id] = /^(lied|ueben)-(.+)$/.exec(h ||= 'start') || [null, h === 'anspielen' ? 'spiel' : 'start'];
+  closeDialog(); if (where !== 'ueben') leavePractice(); if (where !== 'spiel') leaveTry(); write('ort', { h, t: Date.now() });
   $$('.screen').forEach((x) => (x.hidden = x.id !== where));
   if (where === 'lied') return lied(id);
+  if (where === 'spiel') return openTry($('#spiel'), {
+    prints: async () => ({ ...(await (await fetch('songs/erkennung/melodien.json')).json()), ...Object.fromEntries(await Promise.all(Object.keys(app.own).map(async (id) => [id, (await import('./erkennen.js')).print(await song(id))]))) }),
+    meta: (id) => app.own[id] || app.index.find((m) => m.id === id), song,
+    // Mehrere Fassungen desselben Lieds: zuerst die, die sie schon übt, dann die eigens gesetzten, dann die leichteste
+    prefer: (x) => (prog(x.id) ? 0 : 10) + (x.id.startsWith('lib-') ? 5 : 0) + (app.index.find((m) => m.id === x.id)?.level || 0),
+    leave: () => location.replace('#start'), play: (s, step, enter, enterText) => { app.given = { id: s.id, s, enter, enterText }; app.step = step; location.replace('#ueben-' + s.id); },
+  });
   if (where === 'ueben') {
-    const at = location.hash; let s; try { s = await song(id); } catch {} if (location.hash !== at) return; if (!s) return missing();
+    const at = location.hash, given = app.given?.id === id ? app.given : null; app.given = null; let s = given?.s; if (!s) { try { s = await song(id); } catch {} if (location.hash !== at) return; } if (!s) return missing();
     const steps = plan(s, prog(id)), step = app.step || steps.find((x) => x.state === 'now') || steps[0]; app.step = null;
-    return openPractice($('#ueben'), { song: s, step, getProgress: () => prog(id), saveProgress: (p) => save(id, p), day, stepName: (x) => stepName(s, x), leave: () => location.replace('#lied-' + id), nextSteps: () => plan(s, prog(id)) });
+    return openPractice($('#ueben'), { song: s, step, enter: given?.enter, enterText: given?.enterText, getProgress: () => prog(id), saveProgress: (p) => save(id, p), day, stepName: (x) => stepName(s, x), leave: () => location.replace('#lied-' + id), nextSteps: () => plan(s, prog(id)) });
   }
   start();
 }

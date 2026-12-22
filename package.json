@@ -6,6 +6,6 @@
   "scripts": {
     "songs": "node tools/songs.mjs",
     "test": "node --test test/*.test.mjs",
-    "build": "node tools/songs.mjs && node tools/build.mjs docs"
+    "build": "node tools/songs.mjs && node tools/melodien.mjs && node tools/build.mjs docs"
   }
 }

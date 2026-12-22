@@ -188,3 +188,16 @@ input[type="range"] { flex: 1; appearance: none; height: 44px; background: none;
 .tool.sagt { background: var(--r-soft) } .tool.sagt span { display: inline }
 p.stufe { font-size: 20px }
 @media (max-width: 600px) { .heute { grid-template-columns: 1fr; gap: 12px; margin-top: 12px } .auch { grid-template-columns: 110px 1fr; padding: 10px 18px } .auch .art svg { height: 60px } #ueben .bar:has(.sagt) #p-hear, #ueben .bar:has(.sagt) #p-again { display: none } }
+
+/* Anspielen: am Klavier spielen statt suchen */
+.oben { display: flex; align-items: center; gap: 12px } .oben .find { flex: 1 }
+.spiele { flex: none; min-height: 60px; padding: 0 26px 0 22px; border-radius: 30px; background: var(--soft); font-weight: 650; font-size: 19px; display: flex; align-items: center; gap: 10px } .spiele:active { transform: scale(.975) }
+.find:focus-within + .spiele { display: none }
+#spiel .worte { padding: 0 max(44px, env(safe-area-inset-right)) 0 max(44px, env(safe-area-inset-left)); display: flex; align-items: flex-start; gap: 32px; min-height: 128px }
+#spiel .worte > div:first-child { flex: 1 } #spiel h1 { font-size: clamp(34px, 5vw, 60px); transition: color .3s } #spiel h1.ist { color: var(--r) }
+#spiel .worte p { margin-top: 10px; font-size: 20px; color: var(--mute); min-height: 1.4em }
+#spiel .acts { display: flex; gap: 12px; margin-top: 2px } #spiel .acts[hidden] { display: none }
+#spiel .bild { flex: 1; min-height: 0; position: relative } #spiel canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+@media (max-width: 600px) { .spiele { padding: 0; width: 56px; justify-content: center } .spiele span { display: none } #spiel .worte { flex-direction: column; align-items: flex-start; padding: 0 20px; gap: 16px } }
+@media (max-height: 460px) { #spiel .bar { position: absolute; left: 0; right: 0; top: 0; min-height: 0; pointer-events: none } #spiel .bar button { pointer-events: auto } #spiel .worte { padding: 14px 64px 0 78px; min-height: 88px; align-items: flex-start } #spiel h1 { font-size: 34px } #spiel .worte p { font-size: 17px; margin-top: 5px } .spiele { min-height: 50px } #spiel .btn { min-height: 50px } }
+@media (max-width: 600px) { .oben { gap: 6px } .oben .find { gap: 8px } .oben .find input { font-size: 23px } }

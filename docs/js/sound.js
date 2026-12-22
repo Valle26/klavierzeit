@@ -92,12 +92,33 @@ function strike(m, vel, dur) {
   if (dur > 0) release(v, t + Math.max(0.06, dur), damp(m));
 }
 
+// ---------- Die Band: sechs leise, berechnete Instrumente für den Spielmodus
+const players = new Set();
+let hiss = null;
+function player(kind, m, sec, vel) {
+  const t = ctx.currentTime + 0.004, f = hz(m), g = ctx.createGain(), nodes = [g]; g.connect(dry);
+  const osc = (type, freq, amp, to = g) => { const o = ctx.createOscillator(), a = ctx.createGain(); o.type = type; o.frequency.value = freq; a.gain.value = amp; o.connect(a); a.connect(to); nodes.push(o, a); return { o, a: a.gain }; };
+  const low = (freq, q = 0.5) => { const b = ctx.createBiquadFilter(); b.type = 'lowpass'; b.frequency.value = freq; b.Q.value = q; b.connect(g); nodes.push(b); return b; };
+  const env = (attack, level, hold, tail) => { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(level, t + attack); g.gain.setTargetAtTime(level * 0.72, t + attack, 0.5); g.gain.setTargetAtTime(0, t + Math.max(attack, hold), tail); return t + Math.max(attack, hold) + tail * 7; };
+  let end = t + 1; const oscs = [];
+  if (kind === 'bass') { const b = low(520); oscs.push(osc('triangle', f, 0.9, b), osc('sine', f * 2, 0.18, b)); end = env(0.012, 0.34 * vel, Math.min(sec, 1.6), 0.12); }
+  else if (kind === 'harfe') { const b = low(3200); b.frequency.setTargetAtTime(700, t, 0.12); oscs.push(osc('triangle', f, 0.7, b), osc('sine', f * 2, 0.25, b), osc('sine', f * 3, 0.1, b)); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2 * vel, t + 0.006); g.gain.setTargetAtTime(0, t + 0.006, 0.38); end = t + 2.6; }
+  else if (kind === 'streicher') { const b = low(1500); for (const c of [-6, 5, 0.5]) oscs.push(osc('sawtooth', f * 2 ** (c / 1200), 0.3, b)); end = env(0.28, 0.085 * vel, sec, 0.22); }
+  else if (kind === 'glocke') { for (const [k, a, d] of [[1, 1, 0.9], [2.76, 0.35, 0.35], [5.4, 0.12, 0.14]]) { if (f * k > 12000) continue; const x = osc('sine', f * k, 0); x.a.setValueAtTime(a, t); x.a.setTargetAtTime(0, t, d); oscs.push(x); } g.gain.value = 0.06 * vel; end = t + 4; }
+  else if (kind === 'floete') { const b = low(2600), v = ctx.createOscillator(), d = ctx.createGain(); v.frequency.value = 5; d.gain.setValueAtTime(0, t); d.gain.linearRampToValueAtTime(f * 0.006, t + 0.6); v.connect(d); nodes.push(v, d); const a = osc('sine', f, 1, b), c = osc('triangle', f * 2, 0.12, b); d.connect(a.o.frequency); oscs.push(a, c, { o: v }); end = env(0.07, 0.1 * vel, sec * 0.95, 0.09); }
+  else { if (!hiss) { const n = Math.floor(ctx.sampleRate * 0.25); hiss = ctx.createBuffer(1, n, ctx.sampleRate); const d = hiss.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } const s = ctx.createBufferSource(), b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = 6200; b.Q.value = 0.7; s.buffer = hiss; s.connect(b); b.connect(g); nodes.push(s, b); oscs.push({ o: s }); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.05 * vel, t + 0.02); g.gain.setTargetAtTime(0, t + 0.02, 0.05); end = t + 0.24; }
+  const p = { g, oscs }; players.add(p); for (const x of oscs) { x.o.start(t); try { x.o.stop(end); } catch {} } let left = oscs.length;
+  for (const x of oscs) x.o.onended = () => { if (--left) return; players.delete(p); for (const n of nodes) n.disconnect(); };
+}
+function hush() { const t = ctx.currentTime; for (const p of players) { p.g.gain.cancelScheduledValues(t); p.g.gain.setTargetAtTime(0, t, 0.06); for (const x of p.oscs) try { x.o.stop(t + 0.5); } catch {} } }
+
 export const sound = {
+  band(kind, m, { ms = 500, vel = 1 } = {}) { if (ctx && ctx.state === 'running') { if (players.size > 36) return; player(kind, m, Math.max(0.12, ms / 1000), vel); } },
   get ctx() { return ctx; },
   get ready() { return complete; },
   // Aus einem Klick aufrufen: iOS gibt den Ton erst dann frei. Mehrfach aufrufen schadet nicht.
   async init() {
-    if (ctx && ctx.state === 'closed') { ctx = null; voices.clear(); modelled.clear(); }
+    if (ctx && ctx.state === 'closed') { ctx = null; voices.clear(); players.clear(); hiss = null; modelled.clear(); }
     if (!ctx && !build()) return false;
     if (ctx.state !== 'running') { const go = ctx.resume(); try { const s = ctx.createBufferSource(); s.buffer = ctx.createBuffer(1, 1, 22050); s.connect(ctx.destination); s.start(); } catch {} await Promise.race([go.catch(() => {}), new Promise((r) => setTimeout(r, 1500))]); }
     this.load().catch(() => {}); return ctx.state === 'running';
@@ -130,7 +151,7 @@ export const sound = {
     const t = performance.now(); ctx.resume().then(() => { if (performance.now() - t < 250) strike(m, vel, dur); }).catch(() => {});
   },
   stop(m) { if (ctx) for (const v of voices) if (v.m === m) release(v, ctx.currentTime, damp(m)); },
-  stopAll() { if (!ctx) return; for (const v of voices) release(v, ctx.currentTime, 0.06); try { clickSource?.stop(); } catch {} },
+  stopAll() { if (!ctx) return; for (const v of voices) release(v, ctx.currentTime, 0.06); hush(); try { clickSource?.stop(); } catch {} },
   click(strong = false) {
     if (!ctx || ctx.state !== 'running') return;
     const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = strong ? clicks.strong : clicks.weak; g.gain.value = strong ? 0.5 : 0.32; s.connect(g); g.connect(dry); s.start(); s.onended = () => { s.disconnect(); g.disconnect(); }; clickSource = s;

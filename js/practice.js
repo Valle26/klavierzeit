@@ -11,6 +11,7 @@ import { snag } from './coach.js';
 import { $, $$, icon, esc, dialog, closeDialog, seg, onSeg } from './ui.js';
 
 let live = null;            // laufende Übung
+let guest = null; // wer gerade statt der Übung zuhört („Anspielen“)
 let ear = null, earState = 'off', midi = null, midiOn = false, wake = null;
 
 export function leavePractice() {
@@ -18,6 +19,28 @@ export function leavePractice() {
 }
 const awake = async () => { try { if (!wake || wake.released) wake = await navigator.wakeLock?.request('screen'); if (!live) { wake?.release(); wake = null; } } catch {} };
 document.addEventListener('visibilitychange', () => { if (!live) return; if (document.hidden) live.pause(); else { awake(); if (!$('#dialog').firstChild) live.resume(); } });
+
+function openEar() {
+  ear ||= createListener({
+    onNote: (m, conf, t) => { if (guest) guest.onNote(m, t); else if (live) { live.last = m; live.input(m, 'mic'); } },
+    onLevel: (v) => { if (guest) return guest.onLevel(v); const i = live && $('#p-ear', live.el); if (i) i.style.transform = `scale(${1 + Math.min(1, v * 1.6)})`; },
+    onState: (s) => {
+      earState = s; if (guest) return guest.onState(s); const i = live && $('#p-ear', live.el); if (i) { i.hidden = s === 'off'; i.classList.toggle('on', s === 'on'); }
+      if (live && s === 'muted') live.say('Das Mikrofon macht gerade Pause. Tippe auf die Noten, dann höre ich wieder zu.'); else if (live && s === 'on' && live.muted) live.say(''); if (live) live.muted = s === 'muted';
+      if (s === 'on' && live) live.wants = null;
+      if (['denied', 'unavailable', 'error'].includes(s) && live) { earState = 'off'; if (i) i.hidden = true;
+        // kurz warten: wird das Mikrofon gerade erst erlaubt, lädt die Seite neu und hört dann zu
+        const x = live, tell = () => { if (live !== x || earState !== 'off') return; if ($('#dialog').firstChild) return void setTimeout(tell, 700); x.slim(false); x.pause(); dialog(`<h2>Ich kann gerade nicht zuhören</h2><p>${s === 'denied' ? 'Das Mikrofon ist für diese Seite nicht erlaubt. ' + (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'Schließ die App einmal ganz und öffne sie wieder. Wenn sie dann fragt, tippe auf „Erlauben“.' : 'Du kannst es in Safari über das Symbol links in der Adresszeile freigeben.') : s === 'error' ? 'Das Mikrofon hat mehrmals ausgesetzt.' : 'Hier gibt es keinen Zugriff auf das Mikrofon. Öffne die App in Safari statt in einer anderen App.'} Bis dahin kannst du die Tasten auf dem Bildschirm antippen.</p><div class="acts"><button class="btn" data-a="neu">Nochmal versuchen</button><button class="btn quiet">Auf dem Bildschirm spielen</button></div>`, { onClose: () => x.resume() }).addEventListener('click', (e) => { const b = e.target.closest('.btn'); if (!b) return; closeDialog(); if (b.dataset.a) x.hearing(true); x.resume(); }); }; setTimeout(tell, 1600); }
+    },
+  });
+}
+// Dasselbe Ohr für „Anspielen“: Es bleibt beim Wechsel in die Übung offen, so geht kein Ton verloren und das iPad fragt nicht noch einmal
+export const ohr = {
+  open(g) { guest = g; openEar(); if (earState === 'on') g.onState('on'); else ear.start(); },
+  near(list) { ear?.setExpected(list, []); },
+  hand() { guest = null; },
+  close() { if (!guest) return; guest = null; ear?.stop(); earState = 'off'; },
+};
 
 export function openPractice(el, ctx) {
   leavePractice();
@@ -53,8 +76,9 @@ export function openPractice(el, ctx) {
     stage.setSection(st.from, st.to); stage.setHands(st.hands); stage.setHelp(x.help); stage.setFingers(settings.help === 'auto' || settings.help === '3'); stage.setGlow(x.glow); stage.setExpected([]); stage.setPos(st.from);
     $('#p-step', el).textContent = (demo ? 'Zum Zuhören: ' : '') + ctx.stepName(st);
     hearButton(listen); $('#p-skip', el).style.visibility = listen || st.mode === 'steady' ? 'hidden' : '';
-    x.ses.start(now()); if (document.hidden) x.pause();
+    x.ses.start(now()); if (ctx.enter && !demo) enter(); if (document.hidden) x.pause();
     if (!demo && innerWidth < 600 && innerHeight > innerWidth && (settings.quer || 0) < 3) { saveSettings({ quer: (settings.quer || 0) + 1 }); say('Dreh das Handy quer, dann siehst du mehr vom Klavier.', 4600); }
+    else if (x.entered) { x.entered = false; say(ctx.enterText, 4200); }
     else say(listen ? (demo ? '' : 'Hör erst einmal zu.') : st.mode === 'steady' ? 'Ein Takt zum Einzählen, dann los.' : earState === 'on' ? 'Spiel einfach los. Ich höre zu und warte auf dich.' : 'Spiel einfach los. Ich warte auf dich.', listen ? 2600 : 3600);
   }
   // --- Spielmodus: eine Runde der Kette. Erst zeigt die App das neue Stück, dann ist sie dran
@@ -83,6 +107,8 @@ export function openPractice(el, ctx) {
     for (const p of arrange(n, { count, ms, lowest: n.m === Math.min(...same), highest: n.m === Math.max(...same), beat: Math.abs(n.t - Math.round(n.t)) < 0.02 })) { sound.band(p.kind, p.m, { ms: p.ms, vel }); if (p.kind !== 'besen' && p.kind !== 'floete') mask(p.m); }
   }
   const withBand = () => x.step.kind === 'finale' || (x.game?.now?.kind === 'final' && x.phase === 'du');
+  // Vom Anspielen her: an der Stelle weitermachen, an der sie gerade ist
+  const enter = () => { const t = ctx.enter(); ctx.enter = null; x.custom = x.entered = true; stage.setPos(t); x.ses.seek(t, now()); };
   const hearButton = (on) => { const b = $('#p-hear', el); b.innerHTML = icon(on ? 'stop' : 'play') + `<span>${on ? 'Stopp' : 'Vorspielen'}</span>`; b.setAttribute('aria-label', on ? 'Stopp' : 'Vorspielen'); };
 
   // --- Eingaben von Tasten, Mikrofon oder Digitalpiano
@@ -237,18 +263,8 @@ export function openPractice(el, ctx) {
     stage.setSlim(on);
     const dot = $('#p-ear', el);
     if (!on) { ear?.stop(); earState = 'off'; dot.hidden = true; return; }
-    ear ||= createListener({
-      onNote: (m) => { if (live) { live.last = m; live.input(m, 'mic'); } },
-      onLevel: (v) => { const i = live && $('#p-ear', live.el); if (i) i.style.transform = `scale(${1 + Math.min(1, v * 1.6)})`; },
-      onState: (s) => {
-        earState = s; const i = live && $('#p-ear', live.el); if (i) { i.hidden = s === 'off'; i.classList.toggle('on', s === 'on'); }
-        if (live && s === 'muted') live.say('Das Mikrofon macht gerade Pause. Tippe auf die Noten, dann höre ich wieder zu.'); else if (live && s === 'on' && live.muted) live.say(''); if (live) live.muted = s === 'muted';
-        if (s === 'on' && live) live.wants = null;
-        if (['denied', 'unavailable', 'error'].includes(s) && live) { earState = 'off'; if (i) i.hidden = true;
-          // kurz warten: wird das Mikrofon gerade erst erlaubt, lädt die Seite neu und hört dann zu
-          const x = live, tell = () => { if (live !== x || earState !== 'off') return; if ($('#dialog').firstChild) return void setTimeout(tell, 700); x.slim(false); x.pause(); dialog(`<h2>Ich kann gerade nicht zuhören</h2><p>${s === 'denied' ? 'Das Mikrofon ist für diese Seite nicht erlaubt. ' + (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? 'Schließ die App einmal ganz und öffne sie wieder. Wenn sie dann fragt, tippe auf „Erlauben“.' : 'Du kannst es in Safari über das Symbol links in der Adresszeile freigeben.') : s === 'error' ? 'Das Mikrofon hat mehrmals ausgesetzt.' : 'Hier gibt es keinen Zugriff auf das Mikrofon. Öffne die App in Safari statt in einer anderen App.'} Bis dahin kannst du die Tasten auf dem Bildschirm antippen.</p><div class="acts"><button class="btn" data-a="neu">Nochmal versuchen</button><button class="btn quiet">Auf dem Bildschirm spielen</button></div>`, { onClose: () => x.resume() }).addEventListener('click', (e) => { const b = e.target.closest('.btn'); if (!b) return; closeDialog(); if (b.dataset.a) hearing(true); x.resume(); }); }; setTimeout(tell, 1600); }
-      },
-    });
+    if (earState === 'on') { dot.hidden = false; dot.classList.add('on'); } // hört schon seit dem Anspielen zu
+    openEar();
     ear.start();
   }
   async function ready() {
@@ -261,7 +277,7 @@ export function openPractice(el, ctx) {
     }
     sound.init(); if (settings.input === 'mic') hearing(true); begin();
   }
-  x.say = say; $('.stage', el).addEventListener('pointerdown', () => { if (earState === 'muted') { ear.stop(); ear.start(); } }, true); x.slim = (v) => stage.setSlim(v);
+  x.say = say; x.hearing = hearing; $('.stage', el).addEventListener('pointerdown', () => { if (earState === 'muted') { ear.stop(); ear.start(); } }, true); x.slim = (v) => stage.setSlim(v);
   x.band = isGame() ? board(song, ctx.getProgress(), x.step.hands).band : 0;
   if (location.hostname === '127.0.0.1') globalThis.__ueben = x; // nur für Tests
   x.raf = requestAnimationFrame(frame); ready();

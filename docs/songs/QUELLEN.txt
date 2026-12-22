@@ -66,7 +66,6 @@ Stücke unter CC BY und CC BY-SA sind also Bearbeitungen. Die umgewandelten Date
 | Andante in C-Dur (KV 1a) | Wolfgang Amadeus Mozart | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 1055 |
 | Menuett in G-Dur (KV 15c) | Wolfgang Amadeus Mozart | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 103 |
 | Der Vogelfänger bin ich ja | Wolfgang Amadeus Mozart | PDMX/MuseScore | [gemeinfrei](https://creativecommons.org/publicdomain/mark/1.0/) | Nr. 1273 |
-| Komm, lieber Mai | Wolfgang Amadeus Mozart | PDMX/MuseScore | [gemeinfrei](https://creativecommons.org/publicdomain/mark/1.0/) | Nr. 533 |
 | Schlafe, mein Prinzchen, schlaf ein | Bernhard Flies | PDMX/MuseScore | [gemeinfrei](https://creativecommons.org/publicdomain/mark/1.0/) | Nr. 594 |
 | Thema aus der Sonate in A-Dur | Wolfgang Amadeus Mozart | Stelios Samelis | [gemeinfrei](https://creativecommons.org/publicdomain/mark/1.0/) | [Vorlage](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=614) |
 | Rondo alla turca | Wolfgang Amadeus Mozart | Rune Zedeler and Chris Sawer | [gemeinfrei](https://creativecommons.org/publicdomain/mark/1.0/) | [Vorlage](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108) |
@@ -186,7 +185,6 @@ Stücke unter CC BY und CC BY-SA sind also Bearbeitungen. Die umgewandelten Date
 | Daisy Bell | Harry Dacre | PDMX/MuseScore | [gemeinfrei](https://creativecommons.org/publicdomain/mark/1.0/) | Nr. 3615 |
 | Melodie Nr. 18 | Turlough O’Carolan | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 2578 |
 | King of the Fairies | Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 1355 |
-| The Butterfly | Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 2271 |
 | Swallowtail Jig | Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 4485 |
 | Danny Boy (Londonderry Air) | Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 5604 |
 | Home on the Range | Daniel E. Kelley | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 4644 |
@@ -215,7 +213,6 @@ Stücke unter CC BY und CC BY-SA sind also Bearbeitungen. Die umgewandelten Date
 | Deck the Halls | Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 988 |
 | O Holy Night | Adolphe Adam | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 2617 |
 | Coventry Carol | Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 3721 |
-| The Holly and the Ivy | Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 3696 |
 | Carol of the Bells (Schtschedryk) | Mykola Leontowytsch | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 3975 |
 | Il est né, le divin enfant | Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 4939 |
 | Lulajże, Jezuniu | Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 2720 |
