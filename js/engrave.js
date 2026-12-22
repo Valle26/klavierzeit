@@ -594,6 +594,7 @@ function build(song, { names = true, fingers = true }) {
   const asc = LYRIC_SIZE * 0.74, desc = LYRIC_SIZE * 0.24, L = []; let lyricY = 6.9, bass = 11;
   for (const bar of perBar) for (const c of bar.cols) if (c.lyr) { const x = c.x + c.lyr.sh, w = c.lyr.w / 2; L.push({ ...c.lyr, x, x1: x - w, x2: x + w, col: c, t: timeOf(bar.B, c.s) }); lyricY = Math.max(lyricY, below(0, x - w, x + w) + 0.42 + asc); }
   { const gap = 0.9; for (let i = 0; i < bins; i++) bass = Math.max(bass, sky[0].dn[i] - sky[1].up[i] + gap); for (const l of L) bass = Math.max(bass, lyricY + desc + 0.45 - above(1, l.x1, l.x2)); bass = Math.ceil(bass * 4) / 4; }
+  for (const h of [0, 1]) for (const k of ['heads', 'glyphs', 'lines', 'beams', 'curves', 'texts']) for (const o of out[h][k]) o.h = h ? 'l' : 'r'; // welches System: für die Ansicht mit nur einer Hand
   const res0 = out[0], R = { heads: res0.heads, glyphs: res0.glyphs, lines: res0.lines, beams: res0.beams, curves: res0.curves, texts: res0.texts };
   for (let i = 0; i < L.length; i++) {
     const l = L[i], nx = L[i + 1], n = l.n.i, ty = { role: 'lyric', n, t: l.t };
