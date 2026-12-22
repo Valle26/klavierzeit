@@ -17,17 +17,19 @@ export async function openTry(el, ctx) {
   const x = on = { el, raf: 0, notes: [], found: null, song: null, given: false, not: new Set(), cam: 0, mid: 66, seen: 0 };
   const say = (a, b) => { h1.textContent = a; p.textContent = b; };
   $('#a-back', el).onclick = ctx.leave;
-  acts.onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'ja') { sound.init(); go(); } else if (a === 'nein') { x.not.add(x.found.id); reset(); } };
+  acts.onclick = (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'wieder') { ohr.close(); openTry(el, ctx); } else if (a === 'suche') ctx.leave(); else if (a === 'ja') { sound.init(); go(); } else if (a === 'nein') { x.not.add(x.found.id); reset(); } };
   const reset = () => { x.found = x.song = null; x.notes = []; x.cam = 0; x.match?.reset(); acts.hidden = true; h1.classList.remove('ist'); start(); };
   const start = () => say('Spiel einfach los.', 'Ein paar Töne aus einem Lied genügen. Ich finde es und spiele mit.');
   say('Einen Moment …', '');
+
+  const deaf = (a, b) => { x.deaf = true; say(a, b); acts.innerHTML = '<button class="btn" data-a="wieder">Nochmal</button><button class="btn quiet" data-a="suche">Zur Suche</button>'; acts.hidden = false; };
 
   // Lieder laden und Mikrofon öffnen (noch im selben Tipp, sonst schweigt das iPad später)
   sound.init(); sound.load().catch(() => {});
   ohr.open({
     onNote: (m, t) => note(m, t),
     onLevel: (v) => { dot.style.transform = `scale(${1 + Math.min(1, v * 1.6)})`; },
-    onState: (s) => { if (on !== x) return; dot.hidden = s === 'off'; dot.classList.toggle('on', s === 'on'); if (s === 'on') { saveSettings({ input: 'mic' }); if (x.match) start(); } else if (['denied', 'unavailable', 'error'].includes(s)) say('Ich kann gerade nicht zuhören.', s === 'denied' ? 'Das Mikrofon ist für diese Seite nicht erlaubt. In Safari kannst du es links in der Adresszeile freigeben.' : 'Hier gibt es keinen Zugriff auf das Mikrofon. Das Lied findest du auch über die Suche.'); else if (s === 'asking') say('Darf ich zuhören?', 'Nichts wird aufgenommen oder verschickt.'); },
+    onState: (s) => { if (on !== x) return; dot.hidden = s !== 'on' && s !== 'asking'; dot.classList.toggle('on', s === 'on'); if (s === 'on') { saveSettings({ input: 'mic' }); if (x.match) start(); } else if (['denied', 'unavailable', 'error'].includes(s)) deaf('Ich kann gerade nicht zuhören.', s === 'denied' ? 'Das Mikrofon ist für diese Seite nicht erlaubt. In Safari kannst du es links in der Adresszeile freigeben.' : 'Hier gibt es keinen Zugriff auf das Mikrofon. Das Lied findest du auch über die Suche.'); else if (s === 'asking') say('Darf ich zuhören?', 'Nichts wird aufgenommen oder verschickt.'); },
   });
   let prints; try { prints = await ctx.prints(); } catch { say('Die Lieder fehlen noch.', 'Prüf die Verbindung und versuch es noch einmal.'); return; }
   if (on !== x) return; x.match = createMatcher(prints); if (dot.classList.contains('on')) start();
@@ -67,6 +69,7 @@ export async function openTry(el, ctx) {
   function draw() {
     if (on !== x) return; x.raf = requestAnimationFrame(draw); const css = getComputedStyle(document.documentElement), v = (n) => css.getPropertyValue(n).trim(), { W, H, notes } = x; c.clearRect(0, 0, W, H); if (!W) return;
     const now = performance.now(), th = Math.max(10, Math.min(20, H / 22)), unit = Math.max(30, W / 24);
+    if (x.deaf) return;
     if (!notes.length) { // Atem: eine einzelne Note wartet
       const a = calm ? 0.5 : 0.35 + 0.25 * Math.sin(now / 700); c.globalAlpha = a; c.fillStyle = v('--faint'); c.beginPath(); c.roundRect(Math.max(44, W * 0.04), H / 2 - th / 2, th * 1.0, th, th / 2); c.fill(); c.globalAlpha = 1; return;
     }

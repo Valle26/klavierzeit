@@ -209,3 +209,4 @@ p.stufe { font-size: 20px }
 .schenk { display: block; margin-top: 34px; min-height: 48px; font-size: 18px; font-weight: 620; color: var(--mute); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--line) } .schenk + .credit { margin-top: 10px }
 .fuss { display: flex; flex-wrap: wrap; gap: 0 28px } .fuss .credit { min-height: 48px; margin: 0; padding: 0 } .fuss { margin-top: 56px; justify-content: center }
 @media (max-height: 460px) { #gruss .bar { position: absolute; z-index: 1 } .gr.auf { gap: 8px; padding-top: 12px; padding-bottom: 12px } .gr.auf .art svg { height: 84px } .gr.auf .btn { margin-top: 6px; min-height: 52px } .gr .gt { font-size: 20px } }
+@media (max-width: 600px) { #spiel .acts { width: 100% } #spiel .acts .btn { flex: 1 1 0; padding: 0 14px; justify-content: center; white-space: nowrap } .oben .find input { font-size: 20px } }

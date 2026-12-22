@@ -259,7 +259,7 @@ export class Detector {
         // Ein Ton des Akkords ist da: Der andere wird leicht von ihm verdeckt (besonders die Oktave), deshalb reicht jetzt eine schwächere Spur
         else if (need === o.expect && this.chord.has(m) && time - this.mateAt >= o.mateWait && time - this.mateAt < o.mateTime && this.peakAt[n] > this.mateAt - 120
           && this.peak[n] >= (this.mates.some((k) => (m - k) % 12 === 0 || Math.abs(m - k) === 19) ? o.mate8 : o.mate)) this.emit(n, this.peak[n], true);
-      } else if (this.run[n] === 3 || (time - this.freeAt < 240 && this.peak[n] >= o.mateSure && this.peakAt[n] > this.freeAt - 150 && !this.wait.some((w) => w.n === n))) this.wait.push({ n, at: time, v: this.peak[n] });
+      } else if (this.run[n] === 3 || (time - this.freeAt < 240 && this.peak[n] >= o.mateSure && this.peakAt[n] > this.freeAt - 150 && this.peakAt[n] > this.fired[n] + o.lock && !this.wait.some((w) => w.n === n))) this.wait.push({ n, at: time, v: this.peak[n] });
     }
     // Andere Tasten erst melden, wenn sie nicht als Oberton oder Stimme erklärbar sind. Mehrere zugleich stützen sich gegenseitig:
     // Ihre Teiltöne schweben gegeneinander und stehen deshalb nicht so still wie die eines einzelnen Tons

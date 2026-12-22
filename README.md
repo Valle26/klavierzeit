@@ -2,7 +2,10 @@
 
 Eine Klavier-Lernapp für iPad und Handy. Lieder suchen und Schritt für Schritt am eigenen Klavier lernen: Die App zeigt fallende Noten oder ein Notenheft, hört über das Mikrofon zu und wartet auf jeden Ton.
 
-- 238 Lieder und Stücke, eigene Noten als MusicXML oder MIDI importierbar
+- Zwei Wege: **Lernen** (Schritt für Schritt) oder **Spielen** (vorspielen, nachspielen, Sterne, eine Band wächst mit)
+- **Anspielen**: einfach losspielen, die App erkennt das Lied und spielt mit
+- Ein Lied als **Gruß** verschicken; das Klavierheft als Datei sichern
+- 247 Lieder und Stücke, eigene Noten als MusicXML oder MIDI importierbar
 - Läuft im Browser, lässt sich auf den Startbildschirm legen und funktioniert dann auch ohne Internet
 - Fortschritt und Einstellungen bleiben auf dem Gerät, das Mikrofon wird nur auf dem Gerät ausgewertet
 
