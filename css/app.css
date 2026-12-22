@@ -3,16 +3,16 @@
 @font-face { font-family: Bravura; src: url(../fonts/Bravura.woff2) format("woff2"); font-display: block }
 
 :root { color-scheme: light;
-  --bg: #ffffff; --soft: #f5f6f8; --line: #e7e9ee; --faint: #aab0bc; --ink: #0f1115; --mute: #646a76;
-  --r: #2459f2; --l: #df4f1c; --r-soft: #dfe8ff; --l-soft: #ffe4d8; --on: #ffffff;
+  --bg: #ffffff; --soft: #f5f6f8; --line: #e7e9ee; --faint: #aab0bc; --ring: #8e95a3; --ink: #0f1115; --mute: #646a76;
+  --r: #2459f2; --l: #d2450f; --r-soft: #dfe8ff; --l-soft: #ffe4d8; --on: #ffffff;
   --key: #ffffff; --key-black: #16181d; --key-edge: #d9dce3; --key-ink: #646a76; --sheet: #ffffff }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
-  --bg: #0e1014; --soft: #181b21; --line: #262a32; --faint: #5f6672; --ink: #f4f5f7; --mute: #a0a6b2;
-  --r: #5b86ff; --l: #ff7d4d; --r-soft: #1d2c57; --l-soft: #4a2417; --on: #0b0d11;
+  --bg: #0e1014; --soft: #181b21; --line: #262a32; --faint: #5f6672; --ring: #6b7280; --ink: #f4f5f7; --mute: #a0a6b2;
+  --r: #6a92ff; --l: #ff7d4d; --r-soft: #1d2c57; --l-soft: #4a2417; --on: #0b0d11;
   --key: #e9ebef; --key-black: #1b1e24; --key-edge: #07080a; --key-ink: #59606c; --sheet: #1d2129 } }
 :root[data-theme="dark"] { color-scheme: dark;
-  --bg: #0e1014; --soft: #181b21; --line: #262a32; --faint: #5f6672; --ink: #f4f5f7; --mute: #a0a6b2;
-  --r: #5b86ff; --l: #ff7d4d; --r-soft: #1d2c57; --l-soft: #4a2417; --on: #0b0d11;
+  --bg: #0e1014; --soft: #181b21; --line: #262a32; --faint: #5f6672; --ring: #6b7280; --ink: #f4f5f7; --mute: #a0a6b2;
+  --r: #6a92ff; --l: #ff7d4d; --r-soft: #1d2c57; --l-soft: #4a2417; --on: #0b0d11;
   --key: #e9ebef; --key-black: #1b1e24; --key-edge: #07080a; --key-ink: #59606c; --sheet: #1d2129 }
 
 * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent }
@@ -46,7 +46,7 @@ svg { display: block }
 .find input { flex: 1; border: 0; background: none; outline: none; padding: 8px 0; font-size: clamp(30px, 4.1vw, 50px); font-weight: 650; letter-spacing: -.028em; line-height: 1.15; caret-color: var(--r); -webkit-user-select: text; user-select: text; appearance: none }
 .find input::placeholder { color: color-mix(in srgb, var(--mute) 78%, var(--bg)); opacity: 1 }
 .find input::-webkit-search-cancel-button { display: none }
-.find:focus-within .icon:first-child { color: var(--r) }
+.find:focus-within > .icon { color: var(--r) }
 .next { width: 100%; margin-top: 26px; display: grid; grid-template-columns: minmax(280px, 5fr) 7fr; align-items: center; gap: 32px; padding: 34px 40px; min-height: 270px; border-radius: 32px; background: var(--soft); text-align: left }
 .next .words { display: flex; flex-direction: column; align-items: flex-start; gap: 10px }
 .next h2 { font-size: clamp(30px, 3.2vw, 42px) }
@@ -81,7 +81,7 @@ svg { display: block }
 .path .takt { color: var(--mute); font-size: 16px; padding: 6px 0 8px; text-align: center; margin-right: 8px }
 .cell { display: grid; place-items: center; margin-right: 8px }
 .cell button { width: 100%; max-width: 100%; height: 60px; display: grid; place-items: center; border-radius: 18px }
-.cell i { width: 40px; height: 40px; border-radius: 20px; border: 2px solid var(--line); display: grid; place-items: center }
+.cell i { width: 40px; height: 40px; border-radius: 20px; border: 1.5px solid var(--ring); display: grid; place-items: center }
 .cell .icon { width: 20px; height: 20px; stroke-width: 2.8 }
 .cell .done i { background: var(--r-soft); border-color: var(--r-soft); color: var(--r) }
 .cell .now i { background: var(--ink); border-color: var(--ink); color: var(--bg); width: 52px; height: 52px; border-radius: 26px }
@@ -97,11 +97,12 @@ svg { display: block }
 .seg { display: flex; background: var(--soft); border-radius: 28px; padding: 4px; position: relative }
 .seg button { min-height: 48px; padding: 0 22px; border-radius: 24px; font-weight: 620; font-size: 18px; color: var(--mute); transition: background .2s, color .2s }
 .seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 4px rgb(15 17 21 / .12) }
-:root[data-theme="dark"] .seg button[aria-pressed="true"] { background: var(--line) }
+:root[data-theme="dark"] .seg button[aria-pressed="true"] { background: #3a404b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .seg button[aria-pressed="true"] { background: #3a404b } }
 .tool { min-height: 56px; padding: 0 16px; border-radius: 28px; font-weight: 620; font-size: 18px; display: flex; align-items: center; gap: 8px; white-space: nowrap }
 .tool:active { background: var(--soft) }
 .line { height: 3px; background: var(--line) } .line i { display: block; height: 100%; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left }
-.stage { flex: 1; position: relative; min-height: 0 }
+.stage { flex: 1; position: relative; min-height: 0; margin: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left) }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none }
 .zoom #ueben, .zoom .stage canvas { touch-action: manipulation }
 .say { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); max-width: calc(100% - 40px); padding: 14px 26px; border-radius: 30px; background: var(--ink); color: var(--bg); font-size: 20px; font-weight: 600; text-align: center; transition: opacity .35s; pointer-events: none }
@@ -119,7 +120,7 @@ svg { display: block }
 .opt { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 64px; flex-wrap: wrap } .opt > span { font-size: 19px; font-weight: 620 }
 .opt .seg button { padding: 0 17px }
 .slide { flex: 0 1 270px; display: flex; align-items: center; gap: 14px } .slide output { width: 62px; text-align: right; font-variant-numeric: tabular-nums }
-input[type="range"] { flex: 1; appearance: none; height: 44px; background: none; margin: 0 } input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line) } input[type="range"]::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 16px; background: var(--ink) }
+input[type="range"] { flex: 1; appearance: none; height: 44px; background: none; margin: 0 } input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--ring) } input[type="range"]::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -13px; border-radius: 16px; background: var(--ink) }
 
 @media (max-width: 1080px) { .tool span { display: none } .tool { padding: 0 14px } }
 @media (max-width: 760px) {
@@ -150,7 +151,11 @@ input[type="range"] { flex: 1; appearance: none; height: 44px; background: none;
   #start .wrap { padding-top: 14px } .find input { font-size: 30px } .next { min-height: 0; margin-top: 10px; padding: 20px 28px } .next .art svg { height: 130px } .tabs { margin-top: 22px } .head h1 { font-size: 34px }
   .veil { padding: 8px } .sheet { width: min(680px, 100%); padding: 20px 26px; border-radius: 26px; gap: 8px } .sheet h2 { font-size: 27px } .opt { min-height: 52px } .choice { padding: 12px 20px } .say { top: 10px; padding: 10px 20px; font-size: 17px }
 }
-.sheet > .acts { position: sticky; bottom: 0; background: var(--sheet); padding: 10px 0 0; margin-top: 4px }
+.sheet { --rand: 38px } .sheet:focus { outline: none }
+@media (max-width: 760px) { .sheet { --rand: 26px } } @media (max-width: 600px) { .sheet { --rand: 24px } } @media (max-height: 480px) { .sheet { --rand: 20px } }
+/* Die Knopfzeile deckt auch den unteren Rand ab, sonst scheint der Inhalt darunter durch */
+.sheet > .acts { position: sticky; bottom: calc(-1 * var(--rand)); background: var(--sheet); padding: 10px 0 var(--rand); margin: 4px 0 calc(-1 * var(--rand)) }
+#filter[hidden] + .grid { margin-top: 28px }
 
 /* Hinweis: auf den Startbildschirm */
 .hinweis { display: flex; align-items: center; gap: 16px; margin-top: 18px; padding: 16px 12px 16px 24px; border-radius: 24px; background: var(--r-soft); font-size: 17px; line-height: 1.35 }
