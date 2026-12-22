@@ -1,8 +1,9 @@
 import { unpack, norm, struck, preview } from './music.js';
 import { melodyArt } from './stage.js';
 import { cleanProgress, plan, today, percent, review } from './coach.js';
-import { read, write, connect } from './store.js';
-import { $, $$, icon, esc, dialog, closeDialog } from './ui.js';
+import { read, write, connect, settings, saveSettings } from './store.js';
+import { board, stageStep, finaleStep, BAND } from './spiel.js';
+import { $, $$, icon, esc, dialog, closeDialog, seg, onSeg } from './ui.js';
 import { openPractice, leavePractice } from './practice.js';
 
 const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer'];
@@ -54,7 +55,7 @@ $('#quellen').onclick = () => { dialog(`<h2>Quellen und Lizenzen</h2><p>Alle St�
 // ---------- Lied und Lernweg
 const ROWS = [['listen', 'Hören'], ['right', 'Rechte Hand'], ['left', 'Linke Hand'], ['both', 'Beide Hände'], ['flow', 'Im Fluss'], ['join', 'Verbinden']];
 const takte = (s, from, to) => { const no = (t) => { let i = s.bars.findIndex((b) => b > t + 0.01); if (i < 0) i = s.bars.length; return s.pickup ? Math.max(1, i - 1) : i; }; const a = no(from + (s.pickup || 0) * 1.001), b = no(to - 0.02); return a >= b ? `Takt ${b}` : `Takt ${a}–${b}`; };
-export const stepName = (s, x) => ({ listen: 'Zuhören', right: 'Rechte Hand', left: 'Linke Hand', both: 'Beide Hände', flow: 'Im Fluss', join: 'Verbinden', review: 'Knifflige Stelle', concert: 'Das ganze Lied' })[x.kind] + (x.kind === 'concert' ? '' : ', ' + takte(s, x.from, x.to));
+export const stepName = (s, x) => ({ listen: 'Zuhören', right: 'Rechte Hand', left: 'Linke Hand', both: 'Beide Hände', flow: 'Im Fluss', join: 'Verbinden', review: 'Knifflige Stelle', concert: 'Das ganze Lied', kette: x.hands === 'b' ? 'Beide Hände' : 'Etappe', finale: 'Konzert mit Band' })[x.kind] + (x.kind === 'concert' || x.kind === 'finale' ? '' : ', ' + takte(s, x.from, x.to));
 
 const missing = () => { addEventListener('hashchange', () => dialog('<h2>Das Lied lässt sich gerade nicht laden</h2><p>Prüf die Verbindung und versuch es noch einmal.</p><div class="acts"><button class="btn">Verstanden</button></div>').querySelector('.btn').onclick = closeDialog, { once: true }); go('start'); };
 async function lied(id) {
@@ -65,15 +66,27 @@ async function lied(id) {
   const rows = []; for (const [k, name] of ROWS) { const own = steps.map((x, i) => ({ x, i, a: colOf(x.from + 0.01), b: colOf(x.to - 0.02) })).filter((o) => o.x.kind === k), lanes = []; own.forEach((o) => { const l = lanes.find((l) => l.every((p) => p.b < o.a || p.a > o.b)); l ? l.push(o) : lanes.push([o]); }); lanes.forEach((l, j) => rows.push([j ? '' : name, l])); }
   const lo = Math.min(...tones.map((n) => n.m)), hi = Math.max(...tones.map((n) => n.m));
   const art = (x) => { const p = tones.filter((n) => n.t >= x.from - 0.01 && n.t < x.to - 0.01).map((n) => [n.t, n.d, n.m]); if (!p.length) return melodyArt([]); const mid = (lo + hi) / 2, sp = Math.max(hi - lo, 7), th = 7; return `<svg viewBox="0 0 200 128" preserveAspectRatio="none" aria-hidden="true">${p.map(([t, d, m]) => { const a = 12 + (t - x.from) / (x.to - x.from) * 176, w = Math.max(5, d / (x.to - x.from) * 176 - 2.5); return `<rect x="${a.toFixed(1)}" y="${(64 - (m - mid) / sp * 78 - th / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${th}" rx="3"/>`; }).join('')}</svg>`; };
+  // Spielmodus: Etappen, Sterne und Band
+  const play = settings.modus === 'spiel', hand = app.hand?.[id] || (board(s, prog(id), 'r').finale.stars ? 'b' : 'r'), b = board(s, prog(id), hand), gnow = b.next ? stageStep(b.next, hand) : finaleStep(s, hand);
+  const star = (n) => `<span class="punkte" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'voll' : ''}">${icon('star')}</i>`).join('')}</span>`;
+  const gameHtml = !play ? '' : `<div class="band" aria-label="Deine Band">${BAND.slice(0, b.total).map((k, i) => `<span class="${i < b.band ? 'da' : ''}">${k === 'Besen' ? 'Schlagzeug' : k}</span>`).join('')}</div>
+  ${board(s, prog(id), 'r').finale.stars || hand === 'b' ? seg('Hand', hand, [['r', 'Rechte Hand'], ['b', 'Beide Hände']]) : ''}
+  <div class="etappen">${b.stages.map((e, i) => `<button data-e="${i}" class="etappe ${b.next === e ? 'now' : ''}" aria-label="Etappe ${i + 1}, ${takte(s, e.from, e.to)}, ${e.stars} von 3 Sternen"><span class="art">${e.stars ? known(art(e), 1) : art(e)}</span><b>${takte(s, e.from, e.to)}</b>${star(e.stars)}</button>`).join('')}
+  <button class="etappe finale ${b.finale.open ? 'now' : ''}" data-e="f" aria-label="Konzert mit Band, ${b.finale.stars} von 3 Sternen"><span class="art">${known(melodyArt(preview(s)), b.finale.stars ? 1 : 0)}</span><b>Konzert mit Band</b>${star(b.finale.stars)}</button></div>`;
   const doneSec = (i) => steps.filter((x) => x.section === i && x.kind !== 'join' && x.kind !== 'concert').every((x) => x.state === 'done');
   el.innerHTML = `<header class="bar"><button class="round" id="zur" aria-label="Zurück zur Suche">${icon('back')}</button><span style="flex:1"></span>${app.own[id] ? `<button class="tool" id="weg">${icon('trash')}<span>Entfernen</span></button>` : ''}</header>
-  <div class="scroller"><div class="wrap"><div class="head"><div><h1>${esc(s.title)}</h1><p>${esc([s.composer, LEVEL[s.level], `${s.bars.length - (s.pickup ? 1 : 0)} Takte`].filter(Boolean).join(', '))}</p></div><div style="display:flex;gap:12px;flex-wrap:wrap">${weak ? '<button class="btn quiet" id="knifflig">Knifflige Stelle</button>' : ''}${concert && now !== concert ? '<button class="btn quiet" id="ganz">Ganzes Lied</button>' : ''}<button class="btn" id="los">${icon('play')}${esc(stepName(s, now))}</button></div></div>
-  <div class="path"><div style="grid-template-columns:var(--name) repeat(${cols},minmax(${cols > 6 ? 132 : 110}px,1fr))"><span></span>${s.sections.map((x, i) => `<span class="art ${now.section === i && now.kind !== 'concert' ? 'now' : ''}">${doneSec(i) ? known(art(x), 1) : art(x)}</span>`).join('')}<span class="rowname" style="height:auto"></span>${s.sections.map((x) => `<span class="takt">${takte(s, x.from, x.to)}</span>`).join('')}
-  ${rows.map(([name, lane], r) => `<span class="rowname" style="grid-row:${r + 3};grid-column:1">${name}</span>` + lane.map(({ x, i, a, b }) => `<span class="cell ${b > a ? 'wide' : ''}" style="grid-row:${r + 3};grid-column:${a + 2}/${b + 3}"><button data-i="${i}" class="${x === now ? 'now' : x.state}" aria-label="${esc(stepName(s, x))}${x.state === 'done' ? ', geschafft' : ''}"><i>${x === now ? icon('play') : x.state === 'done' ? icon('check') : ''}</i></button></span>`).join('')).join('')}</div></div>
+  <div class="scroller"><div class="wrap"><div class="head"><div><h1>${esc(s.title)}</h1><p>${esc([s.composer, LEVEL[s.level], `${s.bars.length - (s.pickup ? 1 : 0)} Takte`].filter(Boolean).join(', '))}</p></div><div class="los">${play ? `<button class="btn" id="los">${icon('play')}${esc(gnow.kind === 'finale' ? 'Konzert mit Band' : stepName(s, gnow))}</button>` : `${weak ? '<button class="btn quiet" id="knifflig">Knifflige Stelle</button>' : ''}${concert && now !== concert ? '<button class="btn quiet" id="ganz">Ganzes Lied</button>' : ''}<button class="btn" id="los">${icon('play')}${esc(stepName(s, now))}</button>`}</div></div>
+  <div class="wahl">${seg('Modus', play ? 'spiel' : 'lernen', [['lernen', 'Lernen'], ['spiel', 'Spielen']])}<p class="mute">${play ? 'Vorspielen, nachspielen, und die Reihe wächst. Mit jeder Etappe kommt ein Instrument dazu.' : 'Schritt für Schritt, erst jede Hand für sich, dann zusammen.'}</p></div>
+  ${play ? gameHtml : `<div class="path"><div style="grid-template-columns:var(--name) repeat(${cols},minmax(${cols > 6 ? 132 : 110}px,1fr))"><span></span>${s.sections.map((x, i) => `<span class="art ${now.section === i && now.kind !== 'concert' ? 'now' : ''}">${doneSec(i) ? known(art(x), 1) : art(x)}</span>`).join('')}<span class="rowname" style="height:auto"></span>${s.sections.map((x) => `<span class="takt">${takte(s, x.from, x.to)}</span>`).join('')}
+  ${rows.map(([name, lane], r) => `<span class="rowname" style="grid-row:${r + 3};grid-column:1">${name}</span>` + lane.map(({ x, i, a, b }) => `<span class="cell ${b > a ? 'wide' : ''}" style="grid-row:${r + 3};grid-column:${a + 2}/${b + 3}"><button data-i="${i}" class="${x === now ? 'now' : x.state}" aria-label="${esc(stepName(s, x))}${x.state === 'done' ? ', geschafft' : ''}"><i>${x === now ? icon('play') : x.state === 'done' ? icon('check') : ''}</i></button></span>`).join('')).join('')}</div></div>`}
   <p class="credit">${esc(s.credit || '')}</p></div></div>`;
   $('#zur').onclick = () => go('start');
   const run = (x) => { app.step = x; go('ueben-' + id); };
-  $('#los').onclick = () => run(now); if (concert && now !== concert) $('#ganz').onclick = () => run(concert); if (weak) $('#knifflig').onclick = () => run(weak);
+  onSeg(el, 'Modus', (v) => { saveSettings({ modus: v }); lied(id); });
+  if (play) {
+    $('#los').onclick = () => run(gnow); $$('.etappe', el).forEach((q) => (q.onclick = () => run(q.dataset.e === 'f' ? finaleStep(s, hand) : stageStep(b.stages[+q.dataset.e], hand))));
+    if ($('[data-seg="Hand"]', el)) onSeg(el, 'Hand', (v) => { app.hand = { ...app.hand, [id]: v }; lied(id); });
+  } else $('#los').onclick = () => run(now); if (!play && concert && now !== concert) $('#ganz').onclick = () => run(concert); if (!play && weak) $('#knifflig').onclick = () => run(weak);
   $$('.cell button', el).forEach((b) => (b.onclick = () => run(steps[+b.dataset.i])));
   if (app.own[id]) $('#weg').onclick = () => { const d = dialog(`<h2>„${esc(s.title)}“ entfernen?</h2><p>Das Lied und dein Fortschritt dazu werden von diesem Gerät gelöscht.</p><div class="acts"><button class="btn quiet" data-a="0">Behalten</button><button class="btn" data-a="1">Entfernen</button></div>`); d.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; closeDialog(); if (a === '1') { delete app.own[id]; const { [id]: _, ...rest } = app.progress.songs; app.progress = { ...app.progress, songs: rest }; write('entfernt', [...read('entfernt', []), id]); write('own', app.own); write('progress', app.progress); app.songs.delete(id); go('start'); } }); };
   requestAnimationFrame(() => { const p = $('.path', el), n = $('.cell .now', el); if (p && n) p.scrollLeft = n.getBoundingClientRect().left - p.getBoundingClientRect().left - p.clientWidth / 2; });

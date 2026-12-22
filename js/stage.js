@@ -18,6 +18,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
   };
   let col = {}, geo = {}, head = null, last = 0;
   const active = (h) => S.hands === 'b' || S.hands === h;
+  const lit = (t) => inside(t) && t >= (S.span?.[0] ?? -1) - 0.01 && t < (S.span?.[1] ?? Infinity) - 0.01;
   const inside = (t) => t >= S.from - 0.01 && t < S.to - 0.01;
 
   function theme() {
@@ -162,7 +163,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
   // --- Notenheft: alles außer den Notenköpfen
   const sx = (x) => (x - S.cam + head.width + 1.2) * geo.sp;
   const sy = (y) => geo.sy + y * geo.sp;
-  const fade = (t, n) => { const x = n !== undefined ? S.song.notes[n] : null; return (inside(t) ? 1 : 0.28) * (x && !active(x.h) ? 0.32 : 1); };
+  const fade = (t, n) => { const x = n !== undefined ? S.song.notes[n] : null; return (lit(t) ? 1 : 0.28) * (x && !active(x.h) ? 0.32 : 1); };
 
   function paper(a, row, k) {
     const L = S.layout, { sp, top } = geo, { W } = S;
@@ -218,15 +219,15 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
       const w = lerp(rw, L.headRx * 2 * sp, m), H = lerp(rh, L.headRy * 2 * sp, m), x = lerp(k.cx, hx, m), y = lerp(rb - rh / 2, hy, m);
       const on = active(n.h), isNow = want.has(n.n), done = (n.t < S.pos - 0.04 || S.marks.get(n.n) === 'hit') && !isNow, base = n.h === 'r' ? col.r : col.l;
       const mark = S.marks.get(n.n);
-      let a = (on ? 1 : lerp(0.2, 0.32, m)) * (inside(n.t) ? 1 : 0.28); if (done && on) a *= lerp(0.45, mark === 'miss' ? 0.35 : 0.55, m);
+      let a = (on ? 1 : lerp(0.2, 0.32, m)) * (lit(n.t) ? 1 : 0.28); if (done && on) a *= lerp(0.45, mark === 'miss' ? 0.35 : 0.55, m);
       const fill = m === 0 ? base : isNow || (done && mark !== 'miss' && on) ? base : mix(base, col.ink, m);
       c.save(); c.translate(x, y); c.rotate(-0.24 * m); c.globalAlpha = a;
       const rad = Math.min(14, w * 0.3, H / 2), rx = lerp(rad, w / 2, m), ry = lerp(rad, H / 2, m);
       c.fillStyle = fill; c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, { x: rx, y: ry }); c.fill();
       const hollow = h && h.kind !== 'quarter';
-      if (hollow && m > 0) { const p = Math.max(1.8, sp * 0.13); c.globalAlpha = a * m; c.fillStyle = isNow ? (n.h === 'r' ? col.rs : col.ls) : col.bg; c.beginPath(); c.ellipse(0, 0, w / 2 - p, H / 2 - p * 0.8, 0, 0, 7); c.fill(); }
+      if (hollow && m > 0) { const p = Math.max(1.8, sp * 0.13); c.globalAlpha = a * m; c.fillStyle = isNow ? (n.h === 'r' ? col.rs : col.ls) : col.bg; c.beginPath(); c.ellipse(0, 0, Math.max(0, w / 2 - p), Math.max(0, H / 2 - p * 0.8), 0, 0, 7); c.fill(); }
       c.restore();
-      if (S.pulses.length) for (const p of S.pulses) if (p.n === n.n && m > 0) { const q = (now - p.t0) / 620; if (q < 1) { c.globalAlpha = (1 - q) * 0.7 * m; c.strokeStyle = base; c.lineWidth = 3 * (1 - q) + 0.5; c.beginPath(); c.ellipse(x, y, w / 2 + q * 24, H / 2 + q * 24, 0, 0, 7); c.stroke(); } }
+      if (S.pulses.length) for (const p of S.pulses) if (p.n === n.n && m > 0) { const q = Math.max(0, (now - p.t0) / 620); if (q < 1) { c.globalAlpha = (1 - q) * 0.7 * m; c.strokeStyle = base; c.lineWidth = 3 * (1 - q) + 0.5; c.beginPath(); c.ellipse(x, y, w / 2 + q * 24, H / 2 + q * 24, 0, 0, 7); c.stroke(); } }
       if (names && w > (m < 0.35 ? 8 : 15.5) && (on || m > 0.5)) {
         const name = S.named.get(n.n), z = lerp(clamp(w * 0.44, 13, 32), L.headRy * 2 * sp * 0.8, m) * (name.length > 1 ? 0.8 : 1);
         if (m > 0.5 || H > z) {
@@ -308,7 +309,9 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     // Beim Vorspielen gilt als „jetzt“, was gerade klingt
     sounding(pos) { return S.tones.filter((n) => active(n.h) && inside(n.t) && n.t <= pos + 0.03 && pos < n.t + Math.max(0.2, n.d - 0.06)); },
     setView(v, animate = true) { if (v === S.view && !S.morphT0) { S.morph = v === 'score' ? 1 : 0; return; } S.view = v; if (animate) { S.morphFrom = S.morph; S.morphT0 = performance.now(); } else { S.morph = v === 'score' ? 1 : 0; S.morphT0 = 0; } },
-    setSection(from, to) { S.from = from; S.to = to; S.lastT = Math.max(from, ...S.tones.filter((n) => inside(n.t)).map((n) => n.t)); S.marks.clear(); S.pulses = []; const cam = S.cam; measure(); if (!S.rows) S.cam = cam; },
+    // Kette im Spielmodus: nur dieser Ausschnitt ist gerade gemeint
+    setSpan(a, b) { S.span = a === undefined ? null : [a, b]; S.marks.clear(); S.pulses = []; },
+    setSection(from, to) { S.span = null; S.from = from; S.to = to; S.lastT = Math.max(from, ...S.tones.filter((n) => inside(n.t)).map((n) => n.t)); S.marks.clear(); S.pulses = []; const cam = S.cam; measure(); if (!S.rows) S.cam = cam; },
     setHands(h) { S.hands = h; }, setHelp(h) { S.help = h; }, setGlow(g) { S.glow = g; }, setFingers(v) { S.fingers = v; },
     // Am Klavier dient die Klaviatur nur zur Orientierung: im Handy-Querformat wird sie schmal und die Noten werden größer
     setSlim(v) { if (S.slim === v) return; S.slim = v; if (S.H < 420) { const cam = S.cam; measure(); if (!S.rows) S.cam = cam; } },
