@@ -5,6 +5,8 @@ import { settings, read, write } from './store.js';
 import { schreiben, lesen } from './gruss.js';
 import { $, $$, icon, esc, dialog, closeDialog } from './ui.js';
 
+// In der Fassung innerhalb von Claude ist die eigene Adresse nicht von außen erreichbar
+const HOME = /claude/.test(location.hostname) ? 'https://valle26.github.io/klavierzeit/' : location.href.split('#')[0];
 let spielt = 0;
 export function leise() { if (spielt) { clearTimeout(spielt); spielt = 0; sound.stopAll(); } }
 
@@ -36,7 +38,7 @@ export function verschenken(s, tape) {
   let mit = true; $('[data-seg]', d)?.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; mit = b.dataset.v === '1'; $$('[data-seg] button', d).forEach((x) => x.setAttribute('aria-pressed', x === b)); });
   $('#g-nein').onclick = closeDialog;
   // Link vorab bauen: Safari erlaubt das Teilen nur direkt nach dem Tippen
-  let url = ''; const bau = async () => { const g = { lied: s.id, an: $('#g-an', d).value.trim(), von: $('#g-von', d).value.trim(), text: $('#g-text', d).value.trim(), tape: mit ? tape : null }; url = location.href.split('#')[0] + '#' + await schreiben(g); }; bau(); d.addEventListener('input', bau); d.addEventListener('click', () => setTimeout(bau));
+  let url = ''; const bau = async () => { const g = { lied: s.id, an: $('#g-an', d).value.trim(), von: $('#g-von', d).value.trim(), text: $('#g-text', d).value.trim(), tape: mit ? tape : null }; url = HOME + '#' + await schreiben(g); }; bau(); d.addEventListener('input', bau); d.addEventListener('click', () => setTimeout(bau));
   $('#g-los').onclick = async () => { write('absender', { an: $('#g-an', d).value.trim(), von: $('#g-von', d).value.trim() }); 
     try { if (navigator.share) await navigator.share({ url }); else { await navigator.clipboard.writeText(url); $('#g-los').textContent = 'Link kopiert'; return; } closeDialog(); } catch (e) { if (e.name !== 'AbortError') $('#g-los').textContent = 'Das hat nicht geklappt'; } };
 }
