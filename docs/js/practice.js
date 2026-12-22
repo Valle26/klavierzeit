@@ -86,7 +86,7 @@ export function openPractice(el, ctx) {
     if (x.ses && !x.done) {
       x.ses.tick(t); events();
       if (x.ses && !x.done) {
-        const demo = x.demo || x.step.kind === 'listen', exp = demo ? stage.sounding(x.ses.pos) : x.ses.expected, key = exp.map((e) => e.n).join(); if (key !== x.wants) { x.wants = key; stage.setExpected(exp); if (earState === 'on') ear.setExpected(demo ? [] : [...new Set([...exp, ...(x.ses.next || [])].map((e) => e.m))]); }
+        const demo = x.demo || x.step.kind === 'listen', exp = demo ? stage.sounding(x.ses.pos) : x.ses.expected, key = exp.map((e) => e.n).join(); if (key !== x.wants) { x.wants = key; stage.setExpected(exp); if (earState === 'on') ear.setExpected(demo ? [] : [...new Set([...exp, ...(x.ses.next || [])].map((e) => e.m))], demo ? [] : exp.map((e) => e.m)); }
         const wait = t - x.glowAt, aim = x.stuck || x.help >= 3 ? 1 : x.help === 2 ? Math.min(1, Math.max(0, (wait - 1600) / 700)) : 0; x.glow += (aim - x.glow) * 0.18; if (Math.abs(aim - x.glow) < 0.01) x.glow = aim; stage.setGlow(x.glow);
         stage.setPos(x.ses.pos); $('#p-line', el).style.transform = `scaleX(${Math.min(1, Math.max(0, (x.ses.pos - x.step.from) / (x.step.to - x.step.from)))})`;
       }

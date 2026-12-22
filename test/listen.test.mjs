@@ -41,6 +41,15 @@ test('gleicher Ton mehrfach: jeder Anschlag zählt genau einmal', () => {
 test('Akkorde und Bass', () => {
   const st = line([[60, 64, 67], [59, 65, 67], [48, 64], [43, 59]], 0.7), { done } = follow(render(play(st, 0.6), 3.9), st); assert.equal(done, st.length);
 });
+test('zwei Tasten zugleich: beide zählen, auch Oktaven', () => {
+  const st = line([[60, 64], [60, 64], [48, 60], [55, 67], [60, 67], [52, 60], [57, 69]], 0.8), { done } = follow(render(play(st, 0.6), 6.6), st); assert.equal(done, st.length);
+});
+test('zwei Tasten, die nicht dran sind, werden beide gezeigt', () => {
+  for (const two of [[60, 64], [60, 67], [57, 62]]) { const { wrong } = follow(render(play([[0.6, two]], 0.8), 1.8), [[0.6, [40]]]); assert.deepEqual([...new Set(wrong)].sort(), two, two.join('+')); }
+});
+test('nur eine von zwei Tasten gespielt: die andere bleibt offen', () => {
+  for (const [two, one] of [[[60, 64], 60], [[60, 64], 64], [[60, 67], 60], [[55, 67], 55]]) { const { hits } = follow(render([{ t: 0.6, m: one, d: 0.9 }], 2), [[0.6, two]]); assert.deepEqual(hits.map((h) => h.m), [one], two.join('+')); }
+});
 test('verstimmtes Klavier (+35 Cent)', () => {
   const st = line([60, 64, 67, 72, 67, 64, 60, 62]), { hits, det } = follow(render(play(st), 5.2, { cents: 35 }), st); assert.ok(hits.length >= 7, `${hits.length} von 8`); assert.ok(det.cents > 15, `Stimmung ${det.cents}`);
 });

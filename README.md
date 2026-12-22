@@ -9,7 +9,7 @@ Eine Klavier-Lernapp für iPad und Handy. Lieder suchen und Schritt für Schritt
 ## Aufbau
 
 - `js/`, `css/`, `songs/`, `samples/`, `fonts/`: Quellen, ohne Framework
-- `docs/`: fertige App, wird von GitHub Pages ausgeliefert. Nicht von Hand ändern.
+- `docs/`: fertige App (nicht von Hand ändern). GitHub Pages darf `docs/` oder den Hauptordner ausliefern, beides läuft offline: `sw.js` im Hauptordner holt den Vorrat aus `docs/`, die Vorlage dazu ist `tools/sw.js`.
 
 ```bash
 npm test

@@ -299,8 +299,11 @@ export function createSession({ song, from = 0, to = song.length, hands = 'b', m
     if (!s) return;
     const now = find(pendingOf(s), m, src);
     if (now.length) return hitWait(now, strike);
-    if (s.items.some((i) => i.m === m)) return;    // Akkord noch einmal angeschlagen
     const mic = src === 'mic', next = steps[idx + 1];
+    if (s.items.some((i) => i.m === m)) {          // Akkord noch einmal angeschlagen: Dann fehlt ihr nichts, das Mikrofon hat einen Ton überhört
+      if (mic && s.first != null && clk - s.first >= 500) assume(s.strike);
+      return;
+    }
     if (mic) {
       trail = trail.filter((x) => clk - x.at < 8000);
       trail.push({ m, strike, at: clk });

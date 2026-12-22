@@ -301,3 +301,12 @@ test(`alle Lieder (${songs.length}): alle Abschnitte, Hände, Modi, Spielerinnen
     });
   }
 });
+
+test('Mikrofon überhört einen Akkordton: noch einmal angeschlagen geht es weiter', () => {
+  const s = createSession({ song: make([[0, 60], [0, 64], [1, 62]]), hands: 'r' }); let now = 1000; s.start(now);
+  const wait = (ms) => { for (let i = 0; i < ms; i += 16) s.tick((now += 16)); };
+  wait(300); s.noteOn(60, now, 'mic'); wait(100); s.noteOn(60, now, 'mic'); assert.deepEqual(s.expected.map((e) => e.m), [64], 'Nachhall zählt nicht');
+  wait(900); assert.deepEqual(s.expected.map((e) => e.m), [64]); s.noteOn(60, now, 'mic'); assert.deepEqual(s.expected.map((e) => e.m), [62]); assert.equal(s.stats.assumed, 1);
+  const t = createSession({ song: make([[0, 60], [0, 64], [1, 62]]), hands: 'r' }); now = 1000; t.start(now); for (let i = 0; i < 5; i++) { for (let j = 0; j < 50; j++) t.tick((now += 16)); t.noteOn(60, now, 'touch'); }
+  assert.deepEqual(t.expected.map((e) => e.m), [64], 'auf dem Bildschirm wird genau gezählt');
+});
