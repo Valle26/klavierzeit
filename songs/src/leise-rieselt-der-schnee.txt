@@ -1,0 +1,16 @@
+title: Leise rieselt der Schnee
+composer: Volksweise (Eduard Ebel zugeschrieben)
+lyricist: Eduard Ebel
+category: Weihnachten
+level: 2
+key: F
+time: 6/8
+bpm: 66
+search: leise rieselt der schnee, weihnachtsgruß, winterlied, christkind kommt bald, weihnachtslied, ebel
+sections: 2 2 2 2
+R: A4:q@4 A4:e@4 G4:e@3 A4:e@4 G4:e@3 | F4:q.@2~ F4:q@2 r:e | F4:q@4 D4:e@2 F4:e@4 E4:e@3 D4:e@2 | C4:q.@1~ C4:q@1 r:e
+R: G4:e@3 F#4:e@2 G4:e@3 Bb4:e@5 A4:e@4 G4:e@3 | F4:q.@2~ F4:q@2 r:e | G4:e.@5 D4:s@2 D4:e@2 E4:e@3 D4:e@2 E4:e@3 | F4:q.@4~ F4:q@4 r:e
+L: F2:e@5 C3:e@2 F3:e@1 C3:q.@2 | A2:e@5 C3:e@3 F3:e@1 C3:q.@3 | Bb2:e@5 F3:e@2 Bb3:e@1 F3:q.@2 | A2:e@5 C3:e@3 F3:e@1 C3:q.@3
+L: C3:e@5 G3:e@2 Bb3:e@1 G3:q.@2 | A2:e@5 C3:e@3 F3:e@1 C3:q.@3 | G2:e@5 D3:e@2 G3:e@1 C3+G3:q.@4+1 | F3:e@5 A3:e@3 C4:e@1 A3:q.@3
+T: Lei-se rie-selt der Schnee, still und starr liegt der See,
+T: weih-nacht-lich glän-zet der Wald: Freu-e dich, Christ-kind kommt bald!

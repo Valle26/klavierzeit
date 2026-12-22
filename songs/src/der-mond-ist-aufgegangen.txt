@@ -1,0 +1,19 @@
+title: Der Mond ist aufgegangen
+composer: Johann Abraham Peter Schulz
+lyricist: Matthias Claudius
+category: Volkslied
+level: 2
+key: F
+time: 4/4
+pickup: 1
+bpm: 72
+search: abendlied, mond, die goldnen sternlein prangen, nebel wunderbar, schlaflied, wiegenlied, abend, choral
+sections: 4 4 4
+R: F4:q@1 | G4:q@2 F4:q@1 Bb4:q@4 A4:q@3 | G4:h@2 F4:q@1 A4:q@2 | A4:q@2 A4:q@2 D5:q@5 C5:q@4 | Bb4:h@3 A4:q@2 A4:q@3
+R: A4:q@3 A4:q@3 Bb4:q@4 A4:q@3 | G4:h.@2 F4:q@1 | G4:q@2 F4:q@1 Bb4:q@4 A4:q@3 | G4:h@2 F4:q@1 A4:q@2
+R: A4:q@2 A4:q@2 D5:q@5 C5:q@4 | Bb4:h@3 A4:q@2 A4:q@3 | A4:q@3 A4:q@3 Bb4:q@4 A4:q@3 | G4:q@2 G4:q@2 F4:h@1
+L: r:q | E3:q@3 F3:q@2 D3:q@4 F3:q@2 | C3+E3:h@5+3 F3+A3:h@2+1 | F3:h@2 D3:q@4 A3:q@1 | E3+G3:h@4+2 F3+A3:h@3+1
+L: F3:h@2 D3:q@4 F3:q@2 | C3:h@5 E3:q@3 F3:q@2 | E3:q@3 F3:q@2 G3:q@1 F3:q@2 | C3+E3:h@5+3 F3+A3:h@2+1
+L: F3:h@2 D3:q@4 A3:q@1 | E3+G3:h@4+2 F3+A3:h@3+1 | F3:h@2 G3:q@1 F3:q@2 | C3+E3:q@5+3 C3+Bb3:q@5+1 F3+A3:h@2+1
+T: Der Mond ist auf-ge-gan-gen, die gold-nen Stern-lein pran-gen am Him-mel hell und klar;
+T: der Wald steht schwarz und schwei-get, und aus den Wie-sen stei-get der wei-ße Ne-bel wun-der-bar.

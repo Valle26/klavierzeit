@@ -1,0 +1,24 @@
+title: Kommt ein Vogel geflogen
+composer: Wenzel Müller
+lyricist: Adolf Bäuerle
+category: Volkslied
+level: 2
+key: F
+time: 3/4
+pickup: 1
+bpm: 96
+search: vogel, vöglein, kimmt a vogerl geflogen, zettel im schnabel, gruß von der mutter, walzer, österreich
+sections: 4 4 4 4
+# Beide Hände bleiben das ganze Lied in einer Lage. 2. Strophe: links gebrochene Akkorde
+R: A4:e@3 Bb4:e@4 | C5:q@5 A4:q@3 A4:q@3 | A4:q@3 G4:q@2 G4:e@2 A4:e@3 | Bb4:q@4 G4:q@2 G4:e@2 G4:e@2 | A4:h@3 A4:e@3 Bb4:e@4
+R: C5:q@5 A4:q@3 A4:q@3 | A4:q@3 G4:q@2 G4:e@2 A4:e@3 | Bb4:q@4 E4:q@1 E4:e@1 E4:e@1 | F4:h@2 A4:e@3 Bb4:e@4
+R: C5:q@5 A4:q@3 A4:q@3 | A4:q@3 G4:q@2 G4:e@2 A4:e@3 | Bb4:q@4 G4:q@2 G4:e@2 G4:e@2 | A4:h@3 A4:e@3 Bb4:e@4
+R: C5:q@5 A4:q@3 A4:e@3 A4:e@3 | A4:q@3 G4:q@2 G4:e@2 A4:e@3 | Bb4:q@4 E4:q@1 E4:q@1 | F4:h.@2
+L: r:q | F3:q@4 A3+C4:h@2+1 | E3:q@5 G3+C4:h@3+1 | E3:q@5 G3+Bb3:h@3+2 | F3:q@4 A3+C4:h@2+1
+L: F3:q@4 A3+C4:h@2+1 | E3:q@5 G3+C4:h@3+1 | G3:q@3 Bb3+C4:h@2+1 | F3:q@4 C4:q@1 A3:q@2
+L: F3:q@4 A3:q@2 C4:q@1 | E3:q@5 G3:q@3 C4:q@1 | E3:q@5 G3:q@3 Bb3:q@2 | F3:q@4 C4:q@1 A3:q@2
+L: F3:q@4 A3:q@2 C4:q@1 | E3:q@5 G3:q@3 C4:q@1 | G3:q@3 C4:q@1 Bb3:q@2 | F3+A3:h.@4+2
+T: Kommt ein Vo-gel ge-flo-gen, setzt sich nie-der auf mein' Fuß,
+T: hat ein' Zet-tel im Schna-bel, von der Mut-ter ei-nen Gruß.
+T: Lie-ber Vo-gel, flieg wei-ter, nimm ein' Gruß mit und ein' Kuss,
+T: denn ich kann dich nicht be-glei-ten, weil ich hier-blei-ben muss.

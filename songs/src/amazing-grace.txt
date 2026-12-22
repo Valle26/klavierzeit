@@ -1,0 +1,21 @@
+title: Amazing Grace
+composer: Traditionell (New Britain)
+lyricist: John Newton
+category: Welt
+level: 2
+key: G
+time: 3/4
+pickup: 1
+bpm: 80
+search: gospel, spiritual, new britain, kirchenlied, dudelsack, trauer, beerdigung
+sections: 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: D4:q@1 | G4:h@3 B4:e@5 G4:e@3 | B4:h@5 A4:q@4 | G4:h@3 E4:q@2 | D4:h@1 D4:q@1
+R: G4:h@2 B4:e@4 G4:e@2 | B4:h@4 A4:q@3 | D5:h.@5~ | D5:h@5 B4:q@3
+R: D5:h@5 B4:e@4 G4:e@2 | B4:h@5 A4:q@4 | G4:h@3 E4:q@2 | D4:h@1 D4:q@1
+R: G4:h@3 B4:e@5 G4:e@3 | B4:h@5 A4:q@4 | G4:h.@3~ | G4:h@3
+L: r:q | G2:q@5 D3:q@2 G3:q@1 | G2:q@5 D3:q@2 F3:q@1 | C3:q@5 E3:q@3 G3:q@1 | B2:q@5 D3:q@3 G3:q@1
+L: G2:q@5 D3:q@2 G3:q@1 | E3:h@3 C#3:q@5 | D3:q@4 F#3:q@2 A3:q@1 | D3:q@5 A3:q@2 C4:q@1
+L: B3:q@2 G3:q@3 D3:q@5 | G2:q@5 D3:q@2 F3:q@1 | C3:q@5 E3:q@3 G3:q@1 | B2:q@5 D3:q@3 G3:q@1
+L: E3:q@5 G3:q@3 B3:q@1 | D3:q@5 G3:q@2 F#3:q@3 | G2:q@5 C3:q@2 E3:q@1 | G2+D3:h@5+2
+T: A-ma-zing _ grace! How sweet the sound that saved a _ wretch like me! I once was _ lost, but now am found, was blind, but _ now I see.

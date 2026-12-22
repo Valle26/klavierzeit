@@ -1,0 +1,21 @@
+title: Der Kuckuck und der Esel
+composer: Carl Friedrich Zelter
+lyricist: Heinrich Hoffmann von Fallersleben
+category: Kinderlied
+level: 2
+key: G
+time: 4/4
+pickup: 1
+bpm: 112
+search: kuckuck, kukuck, esel, streit, wer wohl am besten sänge, maienzeit, mai, frühling, tiere
+sections: 4 4 4
+# Links ruft in den Pausen der Kuckuck. Rechts im letzten Teil: Daumen untersetzen auf C
+R: D5:q@5 | B4:q@3 D5:q@5 B4:q@3 D5:q@5 | C5:q@4 C5:q@4 r:q C5:q@4 | A4:q@2 C5:q@4 A4:q@2 C5:q@4 | B4:h.@3 D5:e@5 C5:e@4
+R: B4:q@3 B4:q@3 B4:q@3 B4:q@3 | C5:e@4 D5:e@5 C5:q@4 r:q C5:e@4 B4:e@3 | A4:q@2 A4:q@2 A4:q@2 A4:q@2 | B4:e@3 C5:e@4 B4:q@3 r:q G4:q@1
+R: G4:q@1 A4:q@2 B4:q@3 C5:q@1 | D5:e@2 E5:e@3 D5:q@2 r:q C5:q@1 | B4:q@3 B4:q@3 A4:q@2 A4:q@2 | G4:h.@1
+L: r:q | G3:h@5 B3+D4:h@3+1 | A3+D4:h@4+1 C4:q@2 A3:q@4 | F#3:h@5 A3+D4:h@3+1 | G3:h@5 D4:q@1 B3:q@3
+L: G3:h@5 B3+D4:h@3+1 | A3:h@4 D4:q@1 A3:q@4 | F#3:h@5 C4+D4:h@2+1 | G3:h@5 D4:q@1 B3:q@3
+L: G3:h@5 B3:h@3 | G3+B3:h@5+3 D4:q@1 A3:q@3 | G3+D4:h@4+1 F#3+C4:h@5+2 | D4:q@1 B3:q@2 G3:q@4
+T: Der Ku-ckuck und der E-sel, die hat-ten ei-nen Streit,
+T: wer _ wohl am be-sten sän-_-ge, wer _ wohl am be-sten sän-_-ge
+T: zur schö-nen Mai-en-zeit, _ _ zur schö-nen Mai-en-zeit.

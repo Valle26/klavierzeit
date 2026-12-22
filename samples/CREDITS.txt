@@ -1,0 +1,5 @@
+Klavierklänge: Salamander Grand Piano V3 (Yamaha C5)
+Aufnahme und Copyright: Alexander Holm
+Lizenz: Creative Commons Attribution 3.0 (CC BY 3.0), https://creativecommons.org/licenses/by/3.0/
+Bezogen als MP3 aus https://github.com/Tonejs/audio (Ordner salamander)
+Änderungen: Auswahl von 22 Tönen (A1 bis C7, jede kleine Terz), am Ende gekürzt. Nicht neu kodiert.

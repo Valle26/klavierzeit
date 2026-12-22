@@ -1,0 +1,21 @@
+title: Guten Abend, gut’ Nacht
+composer: Johannes Brahms
+category: Volkslied
+level: 2
+key: C
+time: 3/4
+pickup: 1
+bpm: 76
+search: wiegenlied, brahms wiegenlied, schlaflied, lullaby, guten abend gute nacht, mit rosen bedacht
+sections: 4 4 4 4
+credit: Satz: eigene Bearbeitung nach op. 49 Nr. 4
+R: E4:e@3 E4:e@3 | G4:q.@5 E4:e@3 E4:q@3 | G4:h@5 E4:e@1 G4:e@2 | C5:q@5 B4:q.@4 A4:e@3 | A4:q@3 G4:q@2 D4:e@1 E4:e@2
+R: F4:q@3 D4:q@1 D4:e@1 E4:e@2 | F4:h@3 D4:e@1 F4:e@2 | B4:e@4 A4:e@3 G4:q@2 B4:q@4 | C5:h@5 C4:e@1 C4:e@1
+R: C5:h@5 A4:e@4 F4:e@2 | G4:h@3 E4:e@2 C4:e@1 | F4:q@3 G4:q@4 A4:q@5 | G4:h@4 C4:e@1 C4:e@1
+R: C5:h@5 A4:e@4 F4:e@2 | G4:h@3 E4:e@2 C4:e@1 | F4:q@4 E4:q@3 D4:q@2 | C4:h@1
+L: r:q | C3:q@5 G3:q@1 E3:q@3 | C3:q@5 G3:q@1 E3:q@3 | C3:q@5 G3:q@1 E3:q@3 | B2:q@5 G3:q@1 F3:q@2
+L: D3:q@4 G3:q@1 F3:q@2 | B2:q@5 G3:q@1 F3:q@2 | G3:q@1 F3:q@2 D3:q@4 | C3:q@5 G3:q@1 E3:q@3
+L: C3:q@5 A3:q@1 F3:q@2 | C3:q@5 G3:q@1 E3:q@3 | B2:q@5 G3:q@1 F3:q@2 | C3:q@5 G3:q@1 E3:q@3
+L: C3:q@5 A3:q@1 F3:q@2 | C3:q@5 G3:q@1 E3:q@3 | D3:q@4 G3:q@1 F3:q@2 | C3+E3+G3:h@5+3+1
+T: Gu-ten A-bend, gut’ Nacht, mit _ Ro-sen be-dacht, _ mit _ Näg’-lein be-_-steckt, schlupf _ un-_-ter die Deck.
+T: Mor-gen früh, wenn Gott will, wirst du wie-der ge-weckt, mor-gen früh, wenn Gott will, wirst du wie-der ge-weckt.

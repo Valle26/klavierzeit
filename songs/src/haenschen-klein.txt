@@ -1,0 +1,22 @@
+title: Hänschen klein
+composer: Volksweise
+lyricist: nach Franz Wiedemann
+category: Kinderlied
+level: 1
+key: C
+time: 4/4
+bpm: 104
+search: hänschen, haenschen, hans, stock und hut, aber mutter weinet sehr, kinderlied, fünf töne, anfänger
+sections: 4 4 4 4
+R: G4:q@5 E4:q@3 E4:h@3 | F4:q@4 D4:q@2 D4:h@2 | C4:q@1 D4:q@2 E4:q@3 F4:q@4 | G4:q@5 G4:q@5 G4:h@5
+R: G4:q@5 E4:q@3 E4:h@3 | F4:q@4 D4:q@2 D4:h@2 | C4:q@1 E4:q@3 G4:q@5 G4:q@5 | C4:w@1
+R: D4:q@2 D4:q@2 D4:q@2 D4:q@2 | D4:q@2 E4:q@3 F4:h@4 | E4:q@3 E4:q@3 E4:q@3 E4:q@3 | E4:q@3 F4:q@4 G4:h@5
+R: G4:q@5 E4:q@3 E4:h@3 | F4:q@4 D4:q@2 D4:h@2 | C4:q@1 E4:q@3 G4:q@5 G4:q@5 | C4:w@1
+L: C3:h@5 G3:h@1 | D3:h@4 G3:h@1 | E3:h@3 C3:h@5 | C3+G3:w@5+1
+L: C3:h@5 G3:h@1 | D3:h@4 G3:h@1 | C3:h@5 F3+G3:h@2+1 | E3:q@3 C3:q@5 G3:h@1
+L: G3:h@1 F3:h@2 | D3:h@4 G3:h@1 | C3:h@5 E3:h@3 | C3+G3:w@5+1
+L: C3:h@5 G3:h@1 | D3:h@4 G3:h@1 | C3:h@5 F3+G3:h@2+1 | C3+E3:w@5+3
+T: Häns-chen klein ging al-lein in die wei-te Welt hin-ein.
+T: Stock und Hut steht ihm gut, ist auch wohl-ge-mut.
+T: A-ber Mut-ter wei-net sehr, hat ja nun kein Häns-chen mehr.
+T: Da be-sinnt sich das Kind, läuft nach Haus ge-schwind.

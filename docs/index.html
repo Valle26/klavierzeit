@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Klavierzeit</title>
+<meta name="claude:search" content="Klavier-Lernapp für das iPad auf dem Notenpult: Lieder suchen und Schritt für Schritt am echten Klavier lernen. Noten fallen von oben auf die Tasten oder stehen als Notenheft im Notensystem, die App wartet auf jeden Ton und hört über das Mikrofon zu. Klare weiße Oberfläche, deutsche Notennamen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e1014">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Klavierzeit"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main id="start" class="screen">
+  <div class="scroller"><div class="wrap">
+    <label class="find"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.6 15.6 5 5"/></svg><input id="suche" type="search" placeholder="Was möchtest du spielen?" aria-label="Lied suchen" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button id="leeren" class="round" aria-label="Suche leeren" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>
+    <div id="hinweis" class="hinweis" hidden></div>
+    <div id="weiter"></div>
+    <nav id="filter" class="tabs" aria-label="Lieder filtern"></nav>
+    <div id="liste" class="grid"></div>
+    <button id="quellen" class="credit">Quellen und Lizenzen</button>
+  </div></div>
+</main>
+<main id="lied" class="screen" hidden></main>
+<main id="ueben" class="screen" hidden></main>
+<input id="datei" type="file" accept=".xml,.musicxml,.mxl,.mid,.midi" hidden aria-label="Notendatei wählen">
+<div id="dialog"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

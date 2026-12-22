@@ -1,0 +1,16 @@
+title: Alle Jahre wieder
+composer: Friedrich Silcher
+lyricist: Wilhelm Hey
+category: Weihnachten
+level: 1
+key: C
+time: 4/4
+bpm: 88
+search: alle jahre wieder kommt das christuskind, weihnachtslied, advent, sehr leicht, silcher
+sections: 2 2 2 2
+R: G4:q.@4 A4:e@5 G4:q@4 F4:q@3 | E4:h@2 D4:h@1 | C4:q@1 D4:e@2 E4:e@3 F4:q@4 E4:q@3 | D4:h.@2 r:q
+R: E4:q@1 G4:q@2 A4:q@3 G4:q@2 | C5:h@5 B4:q@4 A4:q@3 | G4:q@3 F4:e@2 E4:e@1 F4:q@2 G4:q@3 | E4:h.@1 r:q
+L: C3+G3:w@5+1 | C3+G3:h@5+1 B2+G3:h@5+1 | C3+E3:h@5+3 C3+F3:h@5+2 | G3:h@1 F3:q@2 D3:q@4
+L: C3+G3:h@5+1 C3+A3:h@5+1 | F3+A3:h@2+1 D3+G3:h@4+1 | C3+G3:h@5+1 B2+G3:h@5+1 | C3:q@5 G3:q@1 C3+E3:h@5+3
+T: Al-le Jah-re wie-der kommt das _ Chri-stus-kind
+T: auf die Er-de nie-der, _ wo wir _ Men-schen sind.

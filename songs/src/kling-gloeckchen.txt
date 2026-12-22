@@ -1,0 +1,21 @@
+title: Kling, Glöckchen, klingelingeling
+composer: Volksweise
+lyricist: Karl Enslin
+category: Weihnachten
+level: 2
+key: C
+time: 4/4
+bpm: 116
+search: kling glöckchen klingelingeling, glocke, lasst mich ein ihr kinder, weihnachtslied, kinderlied, leicht
+sections: 4 4 4 4
+R: G4:h@4 E4:q@2 F4:q@3 | G4:e@4 A4:e@5 G4:e@4 A4:e@5 G4:h@4 | F4:h@3 D4:q@1 G4:q@4 | E4:w@2
+R: D4:q@2 D4:q@2 E4:q@3 C4:q@1 | E4:h@3 D4:h@2 | F4:q@4 F4:q@4 G4:q@5 D4:q@2 | F4:h@4 E4:h@3
+R: D4:q@1 D4:q@1 E4:q@2 F#4:q@3 | G4:h@4 D4:h@1 | E4:q@2 A4:q@5 G4:q@4 F#4:q@3 | A4:h@5 G4:h@4
+R: G4:h@4 E4:q@2 F4:q@3 | G4:e@4 A4:e@5 G4:e@4 A4:e@5 G4:h@4 | F4:h@3 D4:q@1 G4:q@4 | E4:w@2
+L: C3:h@5 E3+G3:h@3+1 | C3+G3:h@5+1 E3+G3:h@3+1 | B2:h@5 G3:h@1 | C3:q@5 E3:q@3 G3:h@1
+L: B2+G3:h@5+1 C3+G3:h@5+1 | C3+G3:h@5+1 B2+G3:h@5+1 | D3+G3:h@4+1 B2+G3:h@5+1 | D3+G3:h@4+1 C3+G3:h@5+1
+L: B2+G3:h@5+1 C3+A3:h@5+1 | B2:h@5 D3+G3:h@3+1 | C3+A3:h@5+1 D3+A3:h@4+1 | D3+F#3:h@4+2 G3:q@1 F3:q@2
+L: E3:h@3 C3:h@5 | C3+G3:h@5+1 E3+G3:h@3+1 | B2:h@5 G3:h@1 | C3:q@5 E3:q@3 C3+G3:h@5+1
+T: Kling, Glöck-chen, klin-ge-lin-ge-ling, kling, Glöck-chen, kling!
+T: Lasst mich ein, ihr Kin-der, ist so kalt der Win-ter, öff-net mir die Tü-ren, lasst mich nicht er-frie-ren!
+T: Kling, Glöck-chen, klin-ge-lin-ge-ling, kling, Glöck-chen, kling!

@@ -1,0 +1,18 @@
+title: Freude schöner Götterfunken
+composer: Ludwig van Beethoven
+lyricist: Friedrich Schiller
+category: Klassik
+level: 1
+key: C
+time: 4/4
+bpm: 100
+search: ode an die freude, neunte sinfonie, europahymne
+sections: 4 4 4 4
+R: E4:q@3 E4:q@3 F4:q@4 G4:q@5 | G4:q@5 F4:q@4 E4:q@3 D4:q@2 | C4:q@1 C4:q@1 D4:q@2 E4:q@3 | E4:q.@3 D4:e@2 D4:h@2
+R: E4:q@3 E4:q@3 F4:q@4 G4:q@5 | G4:q@5 F4:q@4 E4:q@3 D4:q@2 | C4:q@1 C4:q@1 D4:q@2 E4:q@3 | D4:q.@2 C4:e@1 C4:h@1
+R: D4:q@2 D4:q@2 E4:q@3 C4:q@1 | D4:q@2 E4:e@3 F4:e@4 E4:q@3 C4:q@1 | D4:q@2 E4:e@3 F4:e@4 E4:q@3 D4:q@2 | C4:q@1 D4:q@2 G3:q@1 E4:q@3~
+R: E4:q@3 E4:q@3 F4:q@4 G4:q@5 | G4:q@5 F4:q@4 E4:q@3 D4:q@2 | C4:q@1 C4:q@1 D4:q@2 E4:q@3 | D4:q.@2 C4:e@1 C4:h@1
+L: C3:w@5 | G3:w@1 | C3:w@5 | C3:h@5 G3:h@1 | C3:w@5 | G3:w@1 | C3:w@5 | G3:h@1 C3:h@5
+L: G3:w@1 | G3:h@1 C3:h@5 | G3:h@1 C3:h@5 | D3:h@4 G2:h@5 | C3:w@5 | G3:w@1 | C3:w@5 | G3:h@1 C3:h@5
+T: Freu-de schö-ner Göt-ter-fun-ken, Toch-ter aus E-ly-si-um, wir be-tre-ten feu-er-trun-ken, Himm-li-sche, dein Hei-lig-tum!
+T: Dei-ne Zau-ber bin-den _ wie-der, was die _ Mo-de streng ge-teilt; al-le Men-schen wer-den Brü-der, wo dein sanf-ter Flü-gel weilt.

@@ -1,0 +1,24 @@
+title: Am Brunnen vor dem Tore
+composer: Franz Schubert, Friedrich Silcher
+lyricist: Wilhelm Müller
+category: Volkslied
+level: 2
+key: C
+time: 3/4
+pickup: 0.5
+bpm: 80
+search: der lindenbaum, lindenbaum, winterreise, schubert, silcher, linde
+sections: 4 4 4 4 2
+credit: Melodie in der Volksliedfassung von Friedrich Silcher; Satz: eigene Bearbeitung
+R: G4:e@5 | G4:q.@5 E4:e@3 E4:e@3 E4:e@3 | E4:q@3 C4:q@1 r:e C4:e@1 | D4:q.@2 E4:e@3 F4:e@4 D4:e@2 | E4:h@3 r:e G4:e@5
+R: G4:q.@5 E4:e@3 E4:e@3 E4:e@3 | E4:q@3 C4:q@1 r:e C4:e@1 | D4:q.@2 E4:e@3 G4:et@5 F4:et@4 D4:et@2 | C4:h@1 r:e C4:e@1
+R: D4:q.@2 D4:e@2 D4:e@2 D4:e@2 | E4:e.@3 F4:s@4 G4:q@5 r:e G4:e@4 | A4:q.@5 G4:e@4 E4:e@2 C4:e@1 | D4:h@2 r:e D4:e@2
+R: D4:q.@2 D4:e@2 D4:e@2 D4:e@2 | E4:e.@3 F4:s@4 G4:q@5 r:e G4:e@4 | C5:q@5 G4:e@4 E4:e@3 F4:e@4 D4:e@2 | G4:h@5 r:e G4:e@4
+R: C5:q@5 G4:e@4 E4:e@3 F4:e@4 D4:e@2 | C4:h@1 r:e
+L: r:e | C3:q@5 E3:q@3 G3:q@1 | C3:q@5 G3:q@1 E3:q@3 | D3:q@4 F3:q@2 G3:q@1 | E3:q@3 F3:q@2 G3:q@1
+L: C3:q@5 E3:q@3 G3:q@1 | C3:q@5 G3:q@1 E3:q@3 | D3:q@4 F3:q@2 G3:q@1 | E3:q@3 D3:q@4 C3:q@5
+L: G2:q@5 B2:q@3 D3:q@1 | C3:q@5 E3:q@3 G3:q@1 | F3:h@2 E3:q@3 | G3:q@1 F3:q@2 D3:q@4
+L: G2:q@5 B2:q@3 D3:q@1 | C3:q@5 E3:q@3 G3:q@1 | C3:q@5 E3:q@3 F3:q@2 | E3:q@3 F3:q@2 G3:q@1
+L: E3:q@3 C3:q@5 G3:q@1 | C3+E3+G3:h@5+3+1 r:e
+T: Am Brun-nen vor dem To-re, da steht ein Lin-den-baum; ich träumt in sei-nem Schat-ten so man-chen sü-_-ßen Traum.
+T: Ich schnitt in sei-ne Rin-_-de so man-ches lie-be Wort; es zog in Freud und Lei-_-de zu ihm mich im-_-mer fort, zu ihm mich im-_-mer fort.

@@ -1,0 +1,17 @@
+title: Vom Himmel hoch, da komm ich her
+composer: Martin Luther
+lyricist: Martin Luther
+category: Weihnachten
+level: 2
+key: C
+time: 4/4
+pickup: 1
+bpm: 84
+search: vom himmel hoch da komm ich her, luther, choral, kirchenlied, gute neue mär, weihnachtslied, eg 24
+sections: 2 2 2 2
+R: C5:q@5 | B4:q@4 A4:q@3 B4:q@4 G4:q@2 | A4:q@3 B4:q@4 C5:q@5 C5:q@5 | C5:q@5 G4:q@2 G4:q@2 E4:q@1 | G4:q@3 F4:q@2 E4:q@1 E4:q@1
+R: A4:q@3 A4:q@3 G4:q@2 B4:q@4 | C5:q@5 A4:q@3 G4:q@2 C5:q@5 | B4:q@4 A4:q@3 G4:q@2 A4:q@3 | F4:e@1 E4:e@3 D4:q@2 C4:h@1
+L: C3:q@5 | G3:q@1 F3:q@2 D3:q@4 E3:q@3 | F3:q@2 G3:q@1 C3+G3:h@5+1 | C3+G3:h@5+1 B2+G3:q@5+1 C3+G3:q@5+1 | D3+G3:q@4+1 B2+G3:q@5+1 C3+G3:h@5+1
+L: F3:h@2 E3:q@3 D3:q@4 | C3:q@5 D3+F#3:q@4+2 G3:q@1 E3:q@3 | G3:q@1 F3:q@2 E3:q@3 F3:q@2 | D3:q@4 G3:q@1 C3+E3:h@5+3
+T: Vom Him-mel hoch, da komm ich her, ich bring euch gu-te neu-e Mär;
+T: der gu-ten Mär bring ich so viel, da-von ich singn und sa-_-gen will.

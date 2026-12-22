@@ -1,0 +1,26 @@
+title: Morgenstimmung
+composer: Edvard Grieg
+category: Klassik
+level: 3
+key: C
+time: 6/8
+bpm: 84
+search: peer gynt, morning mood, morgenstemning, grieg, sonnenaufgang, morgen
+sections: 4 4 4 4 4 3 4 2
+credit: Von E-Dur nach C-Dur versetzt und gekürzt; Satz: eigene Bearbeitung nach op. 46 Nr. 1
+R: G5:e@5 E5:e@3 D5:e@2 C5:e@1 D5:e@2 E5:e@3 | G5:e@5 E5:e@3 D5:e@2 C5:e@1 D5:s@2 E5:s@3 D5:s@2 E5:s@3 | G5:e@4 E5:e@2 G5:e@4 A5:e@5 E5:e@2 A5:e@5 | G5:e@4 E5:e@3 D5:e@2 C5:q.@1
+R: G4:e@5 E4:e@3 D4:e@2 C4:e@1 D4:e@2 E4:e@3 | G4:e@5 E4:e@3 D4:e@2 C4:e@1 D4:s@2 E4:s@3 D4:s@2 E4:s@3 | G4:e@4 E4:e@2 G4:e@4 A4:e@5 E4:e@2 A4:e@5 | G4:e@4 E4:e@3 D4:e@2 C4:q.@1
+R: D5:e@5 B4:e@3 A4:e@2 G4:e@1 A4:s@2 B4:s@3 A4:s@2 B4:s@3 | D5:e@5 B4:e@3 A4:e@2 G4:e@1 A4:s@2 B4:s@3 A4:s@2 B4:s@3 | D5:e@5 B4:e@3 G4:e@1 r:q. | D5:e@5 B4:e@3 G4:e@1 r:q.
+R: G4:e@5 E4:e@3 D4:e@2 C4:e@1 D4:e@2 E4:e@3 | G4:e@5 E4:e@3 D4:e@2 C4:e@1 D4:s@2 E4:s@3 D4:s@2 E4:s@3 | G4:e@4 E4:e@2 G4:e@4 A4:e@5 E4:e@2 A4:e@5 | A4:e@5 F4:e@3 E4:e@2 D4:q.@1
+R: A4:e@5 F4:e@3 E4:e@2 D4:e@1 E4:e@2 F4:e@3 | A4:e@5 F4:e@3 E4:e@2 D4:e@1 E4:s@2 F4:s@3 E4:s@2 F4:s@3 | A4:e@4 F4:e@2 A4:e@4 B4:e@5 F4:e@2 B4:e@5 | B4:e@4 G4:e@2 B4:e@4 C5:e@5 G4:e@2 C5:e@5
+R: C5:e@3 A4:e@1 C5:e@3 D5:e@4 A4:e@1 D5:e@4 | E5:h.@5 | C5:q.@3 D5:q.@4
+R: G5:e@5 E5:e@3 D5:e@2 C5:e@1 D5:e@2 E5:e@3 | G5:e@5 E5:e@3 D5:e@2 C5:e@1 D5:s@2 E5:s@3 D5:s@2 E5:s@3 | G4:e@5 E4:e@3 D4:e@2 C4:e@1 D4:e@2 E4:e@3 | G4:e@5 E4:e@3 D4:e@2 C4:e@1 D4:s@2 E4:s@3 D4:s@2 E4:s@3
+R: G4:q.@4 A4:q.@5 | E4+G4+C5:h.@1+2+5
+L: C3+G3:h.@5+1 | C3+G3:h.@5+1 | C3+G3:q.@5+2 C3+A3:q.@5+1 | C3+G3:h.@5+2
+L: C3+G3:h.@5+1 | C3+G3:h.@5+1 | C3+G3:q.@5+2 C3+A3:q.@5+1 | C3+G3:h.@5+2
+L: G2+D3:h.@5+1 | G2+D3:h.@5+1 | G2+D3:q.@5+1 D4:e@1 B3:e@2 G3:e@4 | G2+D3:q.@5+1 D4:e@1 B3:e@2 G3:e@4
+L: C3+G3:h.@5+1 | C3+G3:h.@5+1 | C3+G3:q.@5+2 C3+A3:q.@5+1 | D3+A3:q.@5+1 A3:e@1 F3:e@3 E3:e@4
+L: D3+A3:h.@5+1 | D3+A3:h.@5+1 | D3+A3:q.@5+2 D3+B3:q.@5+1 | E3+B3:q.@5+2 E3+C4:q.@5+1
+L: F3+C4:q.@5+2 F3+D4:q.@5+1 | E3+G#3+B3:h.@5+3+1 | D3+A3:q.@5+1 G2+F3:q.@5+1
+L: C3+G3:q.@5+2 C3+A3:q.@5+1 | C3+G3:q.@5+2 C3+A3:q.@5+1 | C3+G3:q.@5+2 C3+A3:q.@5+1 | C3+G3:q.@5+2 C3+A3:q.@5+1
+L: C3+E3+G3:q.@5+3+2 C3+E3+A3:q.@5+3+1 | C3+G3:h.@5+1

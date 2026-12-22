@@ -1,0 +1,25 @@
+title: Bruder Jakob
+composer: Volksweise aus Frankreich
+lyricist: überliefert
+category: Kinderlied
+level: 2
+key: C
+time: 4/4
+bpm: 96
+search: frère jacques, frere jacques, kanon, glocken, ding dang dong, schläfst du noch, brother john, frankreich
+sections: 4 4 4 4 2
+# 2. Durchgang: echter Kanon, die linke Hand setzt zwei Takte später ein
+R: C5:q@1 D5:q@2 E5:q@3 C5:q@1 | C5:q@1 D5:q@2 E5:q@3 C5:q@1 | E5:q@3 F5:q@4 G5:h@5 | E5:q@3 F5:q@4 G5:h@5
+R: G5:e@4 A5:e@5 G5:e@4 F5:e@3 E5:q@2 C5:q@1 | G5:e@4 A5:e@5 G5:e@4 F5:e@3 E5:q@2 C5:q@1 | C5:q@4 G4:q@1 C5:h@4 | C5:q@4 G4:q@1 C5:h@4
+R: C5:q@1 D5:q@2 E5:q@3 C5:q@1 | C5:q@1 D5:q@2 E5:q@3 C5:q@1 | E5:q@3 F5:q@4 G5:h@5 | E5:q@3 F5:q@4 G5:h@5
+R: G5:e@4 A5:e@5 G5:e@4 F5:e@3 E5:q@2 C5:q@1 | G5:e@4 A5:e@5 G5:e@4 F5:e@3 E5:q@2 C5:q@1 | C5:q@4 G4:q@1 C5:h@4 | C5:q@4 G4:q@1 C5:h@4
+R: E5:q@3 D5:q@2 E5:h@3 | E5:q@3 D5:q@2 C5:h@1
+L: C3:h@5 G3:h@1 | C3:h@5 G3:h@1 | C3:h@5 E3+G3:h@3+1 | C3:h@5 E3+G3:h@3+1
+L: C3:h@5 G3:h@1 | C3:h@5 G3:h@1 | E3:q@3 D3:q@4 C3:h@5 | E3:q@3 D3:q@4 C3:h@5
+L: r:w | r:w | C3:q@5 D3:q@4 E3:q@3 C3:q@5 | C3:q@5 D3:q@4 E3:q@3 C3:q@5
+L: E3:q@3 F3:q@2 G3:h@1 | E3:q@3 F3:q@2 G3:h@1 | G3:e@2 A3:e@1 G3:e@2 F3:e@3 E3:q@4 C3:q@5 | G3:e@2 A3:e@1 G3:e@2 F3:e@3 E3:q@4 C3:q@5
+L: C3:q@2 G2:q@5 C3:h@2 | C3:q@2 G2:q@5 C3:h@2
+T: Bru-der Ja-kob, Bru-der Ja-kob, schläfst du noch? Schläfst du noch?
+T: Hörst du nicht die Glo-cken? Hörst du nicht die Glo-cken? Ding, dang, dong, ding, dang, dong.
+T: Frè-re Jac-ques, Frè-re Jac-ques, dor-mez-vous? Dor-mez-vous?
+T: Son-nez les ma-ti-nes! Son-nez les ma-ti-nes! Ding, dang, dong, ding, dang, dong. Ding, dang, dong, ding, dang, dong.

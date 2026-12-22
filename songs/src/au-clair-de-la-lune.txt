@@ -1,0 +1,20 @@
+title: Au clair de la lune
+composer: Volksweise aus Frankreich
+lyricist: überliefert
+category: Welt
+level: 1
+key: G
+time: 4/4
+bpm: 96
+search: au clair de la lune, mein freund pierrot, mon ami pierrot, mond, mondschein, frankreich, französisch, kinderlied
+sections: 4 4 4 4
+R: G4:q@1 G4:q@1 G4:q@1 A4:q@2 | B4:h@3 A4:h@2 | G4:q@1 B4:q@3 A4:q@2 A4:q@2 | G4:w@1
+R: G4:q@1 G4:q@1 G4:q@1 A4:q@2 | B4:h@3 A4:h@2 | G4:q@1 B4:q@3 A4:q@2 A4:q@2 | G4:w@1
+R: A4:q@5 A4:q@5 A4:q@5 A4:q@5 | E4:h@2 E4:h@2 | A4:q@5 G4:q@4 F#4:q@3 E4:q@2 | D4:w@1
+R: G4:q@1 G4:q@1 G4:q@1 A4:q@2 | B4:h@3 A4:h@2 | G4:q@1 B4:q@3 A4:q@2 A4:q@2 | G4:w@1
+L: G3:h@5 D4:h@1 | G3+D4:h@5+1 C4+D4:h@2+1 | B3:h@3 C4+D4:h@2+1 | G3+B3:w@5+3
+L: G3:h@5 B3+D4:h@3+1 | G3+D4:h@5+1 C4+D4:h@2+1 | B3:h@3 C4+D4:h@2+1 | B3:h@3 G3:h@5
+L: D3+F#3:w@5+3 | E3+G3:w@4+2 | D3:h@5 A3:h@1 | D3:h@5 F#3:h@3
+L: G3:h@2 D3:h@5 | D3+G3:h@5+2 D3+F#3:h@5+3 | G3:h@2 D3+F#3:h@5+3 | G3+B3:w@2+1
+T: Au clair de la lu-ne, mon a-mi Pier-rot, prê-te-moi ta plu-me pour é-crire un mot.
+T: Ma chan-delle est mor-te, je n'ai plus de feu; ou-vre-moi ta por-te, pour l'a-mour de Dieu.

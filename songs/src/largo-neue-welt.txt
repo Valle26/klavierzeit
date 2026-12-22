@@ -1,0 +1,18 @@
+title: Largo aus der Sinfonie „Aus der Neuen Welt“
+composer: Antonín Dvořák
+category: Klassik
+level: 2
+key: C
+time: 4/4
+bpm: 58
+search: dvorak, neunte sinfonie, 9. sinfonie, new world symphony, goin home, going home, englischhorn
+sections: 4 4 4 2
+credit: Von Des-Dur nach C-Dur versetzt; Satz und kurzer Schluss: eigene Bearbeitung
+R: E4:e.@3 G4:s@5 G4:q@5 E4:e.@3 D4:s@2 C4:q@1 | D4:e.@2 E4:s@3 G4:e.@5 E4:s@3 D4:h@2 | E4:e.@3 G4:s@5 G4:q@5 E4:e.@3 D4:s@2 C4:q@1 | D4:e@2 E4:e@3 D4:e.@2 C4:s@1 C4:h@1
+R: A4:e.@2 C5:s@4 C5:q@4 B4:e@3 G4:e@1 A4:q@2 | A4:e@2 C5:e@4 B4:e@3 G4:e@1 A4:h@2 | A4:e.@2 C5:s@4 C5:q@4 B4:e@3 G4:e@1 A4:q@2 | A4:e@2 C5:e@4 B4:e@3 G4:e@1 A4:h@2
+R: E4:e.@3 G4:s@5 G4:q@5 E4:e.@3 D4:s@2 C4:q@1 | D4:e.@2 E4:s@3 G4:e.@5 E4:s@3 D4:h@2 | E4:e.@1 G4:s@2 G4:q@2 C5:e.@3 D5:s@4 E5:q@5 | D5:e.@4 C5:s@3 D5:e@4 A4:e@1 C5:h@3
+R: E4:e.@3 G4:s@5 G4:q@5 E4:e.@3 D4:s@2 C4:q@1 | C4:w@1
+L: C3+G3:w@5+1 | B2+G3:h@5+1 D3+F3:h@4+2 | C3+E3:h@5+3 A2+E3:h@5+1 | G2+F3:h@5+1 C3+E3:h@3+1
+L: F3+A3:h@3+1 E3+G3:q@4+2 F3+A3:q@3+1 | F3+A3:q@3+1 E3+G3:q@4+2 F3+A3:h@3+1 | F3+A3:h@3+1 E3+G3:q@4+2 F3+A3:q@3+1 | F3+A3:q@3+1 E3+G3:q@4+2 F3+A3:q@3+1 D3+F3:q@5+3
+L: C3+G3:w@5+1 | B2+G3:h@5+1 D3+F3:h@4+2 | C3:q@1 B2:q@2 A2:q@3 G2:q@4 | F2+C3:q@5+1 G2+F3:q@5+1 C3+E3+G3:h@5+3+1
+L: C3+G3:h@5+1 A2+E3:h@5+1 | C3+E3+G3:w@5+3+1

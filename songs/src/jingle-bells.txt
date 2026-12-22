@@ -1,0 +1,20 @@
+title: Jingle Bells
+composer: James Lord Pierpont
+lyricist: James Lord Pierpont
+category: Weihnachten
+level: 1
+key: C
+time: 4/4
+bpm: 120
+search: jingle bells, one horse open sleigh, schlittenfahrt, glocken, englisch, refrain, sehr leicht, weihnachtslied
+sections: 4 4 4 4
+R: E4:q@3 E4:q@3 E4:h@3 | E4:q@3 E4:q@3 E4:h@3 | E4:q@3 G4:q@5 C4:q.@1 D4:e@2 | E4:w@3
+R: F4:q@4 F4:q@4 F4:q.@4 F4:e@4 | F4:q@4 E4:q@3 E4:q@3 E4:e@3 E4:e@3 | E4:q@3 D4:q@2 D4:q@2 E4:q@3 | D4:h@2 G4:h@5
+R: E4:q@3 E4:q@3 E4:h@3 | E4:q@3 E4:q@3 E4:h@3 | E4:q@3 G4:q@5 C4:q.@1 D4:e@2 | E4:w@3
+R: F4:q@4 F4:q@4 F4:q.@4 F4:e@4 | F4:q@4 E4:q@3 E4:q@3 E4:e@3 E4:e@3 | G4:q@5 G4:q@5 F4:q@4 D4:q@2 | C4:w@1
+L: C3:h@5 G3:h@1 | C3:h@5 G3:h@1 | C3:h@5 G3:h@1 | C3:q@5 D3:q@4 E3:h@3
+L: F3+A3:h@2+1 C3:h@5 | C3:h@5 E3+G3:h@3+1 | D3:h@4 F3:h@2 | G3:h@1 F3:q@2 D3:q@4
+L: C3:q@5 G3:q@1 E3:q@3 G3:q@1 | C3:q@5 G3:q@1 E3:q@3 G3:q@1 | C3:h@5 G3:h@1 | C3:q@5 D3:q@4 E3:h@3
+L: F3+A3:h@2+1 C3:h@5 | C3:h@5 E3+G3:h@3+1 | G3:h@1 D3:h@4 | C3:q@5 G3:q@1 C3+E3:h@5+3
+T: Jin-gle bells, jin-gle bells, jin-gle all the way! Oh what fun it is to ride in a one-horse o-pen sleigh, hey!
+T: Jin-gle bells, jin-gle bells, jin-gle all the way! Oh what fun it is to ride in a one-horse o-pen sleigh!

@@ -1,0 +1,19 @@
+title: Alle meine Entchen
+composer: Volksweise
+lyricist: überliefert
+category: Kinderlied
+level: 1
+key: C
+time: 4/4
+bpm: 100
+search: entchen, enten, see, köpfchen in das wasser, schwänzchen in die höh, kinderlied, erstes lied, anfänger
+sections: 2 4 4
+# Köpfchen in das Wasser: Hand rückt einen Ton nach links zurück
+R: C4:q@1 D4:q@2 E4:q@3 F4:q@4 | G4:h@5 G4:h@4
+R: A4:q@5 A4:q@5 A4:q@5 A4:q@5 | G4:w@4 | A4:q@5 A4:q@5 A4:q@5 A4:q@5 | G4:w@4
+R: F4:q@4 F4:q@4 F4:q@4 F4:q@4 | E4:h@3 E4:h@3 | D4:q@2 D4:q@2 D4:q@2 D4:q@2 | C4:w@1
+L: C3:h@5 G3:h@1 | E3:h@3 C3:h@5
+L: A3:h@1 F3:h@2 | E3:h@3 G3:h@1 | C3+F3:w@5+2 | C3+E3:w@5+3
+L: D3:h@4 G3:h@1 | C3:h@5 G3:h@1 | G3:h@1 F3:h@2 | C3+E3:w@5+3
+T: Al-le mei-ne Ent-chen schwim-men auf dem See, schwim-men auf dem See,
+T: Köpf-chen in das Was-ser, Schwänz-chen in die Höh.
