@@ -12,6 +12,7 @@ import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { parseMusicXML, readMxl, applyFingering, checkSong, difficulty, spellIn } from '../js/import.js';
 import { pack, preview } from '../js/music.js';
+import { korrigiere, WEG, STUFE, SUCHE } from './korrektur.mjs';
 
 const SONGS = new URL('../songs/', import.meta.url);
 const CAT = { K: 'Klassik', V: 'Volkslied', W: 'Weihnachten', G: 'Welt', Z: 'Kinderlied' };
@@ -288,6 +289,7 @@ const get = db.prepare('select * from works where id=?');
 
 const done = [], bad = [], hints = [], seen = new Set();
 for (const p of PIECES) {
+  if (WEG.includes(p.slug)) continue; if (STUFE[p.slug]) p.level = STUFE[p.slug]; if (SUCHE[p.slug]) p.search = SUCHE[p.slug];
   try {
     if (seen.has(p.slug) || seen.has(p.id)) throw new Error('doppelt in der Liste'); seen.add(p.slug); seen.add(p.id);
     const w = get.get(p.id); if (!w) throw new Error('nicht in der Datenbank');
@@ -299,7 +301,7 @@ for (const p of PIECES) {
     for (const n of notes) delete n.w; // Liedtexte der Vorlagen sind ungeprüft
     const song = { id: 'lib-' + p.slug, title: p.title, composer: p.composer, category: p.category, level: p.level, fifths: KEY[p.id]?.[0] ?? raw.fifths, minor, time: raw.time, pickup: raw.pickup, bpm: p.bpm, length: raw.length, credit: c.credit, search: p.search, bars, ...(times?.length ? { times } : {}), ...(keys?.length ? { keys } : {}), sections, notes };
     const re = respell(notes, bars, keys, song.fifths); if (re) hints.push(`${p.id} ${p.title}: ${re} Töne neu benannt`);
-    applyFingering(song);
+    applyFingering(song); korrigiere(song);
     const err = checkSong(song);
     if (bars.length > 200) err.push(`${bars.length} Takte`);
     const odd = report.filter((x) => /^Takt \d+ (ist zu lang|war zu kurz)/.test(x)); if (odd.some((x) => /zu lang/.test(x)) || odd.length > 2) err.push(odd.slice(0, 3).join(' ')); else if (odd.length) hints.push(`${p.id} ${p.title}: ${odd.join(' ')}`);

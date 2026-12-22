@@ -1,0 +1,21 @@
+title: Lobe den Herren
+composer: Stralsunder Gesangbuch
+lyricist: Joachim Neander
+category: Volkslied
+level: 2
+key: F
+time: 3/4
+bpm: 108
+search: praise to the lord, kirchenlied, danklied, kirche, könig der ehren
+sections: 6 6 5 4
+R: F4:q F4:q C5:q | A4:q G4:q F4:q | E4:q D4:q C4:q | D4:q E4:q F4:q | G4:h. | F4:h r:q
+R: F4:q F4:q C5:q | A4:q G4:q F4:q | E4:q D4:q C4:q | D4:q E4:q F4:q | G4:h. | F4:h r:q
+R: C5:q C5:q C5:q | D5:h. | A4:q Bb4:q C5:q | C5:q Bb4:q A4:q | G4:h.
+R: C4:q D4:q E4:q | F4:q G4:q A4:q | G4:h. | F4:h r:q
+L: F3:h. | D3:h. | C3:h. | Bb2:q C3:q A2:q | C3:h. | F3:h r:q
+L: F3:h. | D3:h. | C3:h. | Bb2:q C3:q A2:q | C3:h. | F3:h r:q
+L: A3:h. | Bb3:h. | F3:h. | C3:q D3:q F3:q | C3:h.
+L: C3:h. | D3:h. | C3:h. | F3:h r:q
+T: Lo-be den Her-ren, den mäch-ti-gen Kö-nig der Eh-ren,
+T: mei-ne ge-lie-be-te See-le, das ist mein Be-geh-ren.
+T: Kom-met zu-hauf, Psal-ter und Har-fe, wacht auf! Las-set den Lob-ge-sang hö-ren.

@@ -1,0 +1,17 @@
+title: Maria durch ein Dornwald ging
+composer: Volksweise aus dem Eichsfeld
+category: Weihnachten
+level: 2
+key: Dm
+time: 4/4
+pickup: 1
+bpm: 88
+search: weihnachtslied, advent, kyrie eleison, dornwald, rosen
+sections: 4 4 2
+R: A3:q | D4:q. E4:e F4:q A4:q | F4:q E4:e D4:e E4:h | F4:q F4:e F4:e G4:h | A4:h r:q F4:e G4:e
+R: A4:q. G4:e A4:q Bb4:e A4:e | G4:q. F4:e G4:q A4:e G4:e | F4:q. E4:e F4:q G4:e F4:e | E4:q. D4:e E4:h
+R: D4:q. E4:e F4:q A4:q | F4:e E4:e D4:h
+L: r:q | D3:h D3:h | D3:h A2:h | D3:h C3:h | F3:w
+L: F3:w | C3:w | D3:w | A2:w
+L: D3:h A2:h | A2:q D3:h
+T: Ma-ri-a durch ein Dorn-wald _ ging, Ky-ri-e-lei-son. Ma-ri-a durch ein Dorn-wald ging, der hat in sie-ben Jahrn kein Laub ge-tra-_-gen. Je-sus und Ma-ri-_-a.

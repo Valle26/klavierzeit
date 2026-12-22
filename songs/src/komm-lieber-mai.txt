@@ -1,0 +1,21 @@
+title: Komm, lieber Mai, und mache
+composer: Wolfgang Amadeus Mozart
+lyricist: Christian Adolph Overbeck
+category: Volkslied
+level: 2
+key: C
+time: 6/8
+pickup: 0.5
+bpm: 84
+search: sehnsucht nach dem frühling, frühlingslied, kv 596, veilchen, kinderlied
+sections: 4 4 4 4
+R: C4:e | C4:q E4:e G4:q C5:e | G4:q. E4:q C4:e | F4:q F4:e F4:e G4:e F4:e | E4:q. r:q C4:e
+R: C4:q E4:e G4:q C5:e | G4:q. E4:q C4:e | D4:q D4:e D4:e E4:e D4:e | C4:q. r:q E4:e
+R: F4:q E4:e D4:e E4:e F4:e | G4:q. E4:e r:e C5:e | C5:e B4:e A4:e A4:e G4:e F#4:e | G4:q. r:q C4:e
+R: C4:q E4:e G4:q C5:e | C5:q A4:e F4:q A4:e | G4:e A4:e G4:e F4:e E4:e D4:e | C4:q. r:q
+L: r:e | C3:q. E3:q. | C3:q. E3:q. | B2:q. G3:q. | C3:q. E3:q.
+L: C3:q. E3:q. | C3:q. E3:q. | G3:q. B2:q. | C3:q. r:q.
+L: D3:q. G3:q. | C3:q. C3:q. | D3:q. D3:q. | G3:q. F3:q.
+L: E3:q. C3:q. | F3:q. D3:q. | G3:q. B2:q. | C3:q. r:q
+T: Komm, lie-ber Mai, und ma-che die Bäu-me wie-_-der grün und lass mir an dem Ba-che die klei-nen Veil-_-chen blühn.
+T: Wie möcht ich doch _ so ger-ne ein Veil-_-chen wie-_-der sehn, ach, lie-ber Mai, wie ger-_-ne ein-mal _ spa-zie-_-ren gehn!

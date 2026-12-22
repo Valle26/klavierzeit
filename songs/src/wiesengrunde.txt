@@ -1,0 +1,21 @@
+title: Im schönsten Wiesengrunde
+composer: Volksweise
+lyricist: Wilhelm Ganzhorn
+category: Volkslied
+level: 2
+key: C
+time: 4/4
+pickup: 1
+bpm: 96
+search: stilles tal, heimat, heimatlied, wiesengrund
+sections: 4 4 2 4
+R: C4:e E4:e | G4:q. A4:e G4:q F4:q | E4:q. D4:e C4:q G4:q | A4:q G4:q F4:q E4:q | D4:h r:q G4:q
+R: G4:q G4:q G4:q C5:q | C5:h A4:q D5:q | C5:h B4:h | C5:h r:q G4:e. E4:s
+R: E4:e. D4:s D4:h A4:e. F4:s | F4:e. E4:s E4:h C4:e E4:e
+R: G4:q G4:q G4:q C5:q | C5:h A4:q D5:q | C5:h B4:h | C5:h.
+L: r:q | C3:h C3:h | C3:h E3:h | F3:h C3:h | G3:h. r:q
+L: C3:h E3:h | F3:h D3:h | G3:h G3:h | C3:h. r:q
+L: G3:w | C3:w
+L: C3:h E3:h | F3:h D3:h | G3:h G3:h | C3:h.
+T: Im _ schöns-ten Wie-sen-grun-_-de ist mei-ner Hei-mat Haus; da zog ich man-che Stun-de ins Tal hin-aus.
+T: Dich, mein stil-les Tal, grüß ich tau-send-mal! Da _ zog ich man-che Stun-de ins Tal hin-aus.

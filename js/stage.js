@@ -60,7 +60,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
       [geo.lo, geo.hi] = extent(L); const tall = geo.hi - geo.lo;
       geo.paged = S.H > S.W * 1.05; S.rows = null; geo.per = 2; S.band = undefined;
       if (geo.paged) pages(L, top, tall);
-      else { geo.sp = Math.min(clamp((top - (low ? 14 : 26)) / tall, 9, solo() ? 32 : 27), Math.max(9, S.W / (solo() ? 38 : 43))); geo.base = geo.sy = (top - tall * geo.sp) / 2 - geo.lo * geo.sp + 2; }
+      else { geo.sp = Math.min(clamp((top - (low ? 14 : 26)) / tall, low ? 7 : 9, solo() ? 32 : 27), Math.max(9, S.W / (solo() ? 38 : 43))); geo.base = geo.sy = (top - tall * geo.sp) / 2 - geo.lo * geo.sp + 2; }
     }
     head = null; S.cam = null; S.scroll = null;
   }

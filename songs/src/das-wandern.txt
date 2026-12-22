@@ -1,0 +1,21 @@
+title: Das Wandern ist des Müllers Lust
+composer: Carl Friedrich Zöllner
+lyricist: Wilhelm Müller
+category: Volkslied
+level: 2
+key: F
+time: 2/4
+pickup: 0.5
+bpm: 80
+search: wanderlied, müller, das wandern, wanderschaft
+sections: 4 2 4 4
+R: C4:e | F4:e. C4:s A3:e Bb3:e | C4:e. D4:s C4:e F4:e | A4:e. G4:s F4:e G4:e | A4:e. Bb4:s A4:e F4:e
+R: A4:q G4:q | F4:q r:e C4:e
+R: G4:e G4:e A4:s G4:s F#4:s G4:s | E4:e G4:e C4:e C4:e | G4:e G4:e A4:s G4:s F#4:s G4:s | E4:e G4:e C4:e C4:e
+R: D4:e E4:e F4:e G4:e | A4:e. G4:s F4:e A4:e | C5:q E4:q | F4:q r:e
+L: r:e | F3:q C3:q | F3:q F3:q | F3:q C3:q | F3:q D3:q
+L: C3:q C3:q | F3:h
+L: C3:q E3:q | C3:q E3:q | C3:q E3:q | C3:q E3:q
+L: Bb2:q C3:q | F3:q D3:q | C3:q C3:q | F3:q r:e
+T: Das Wan-dern ist des Mül-lers Lust, das Wan-dern ist des Mül-lers Lust, das Wan-_-dern!
+T: Das muss ein schlech-_-ter _ Mül-ler sein, dem nie-mals fiel _ das _ Wan-dern ein, dem nie-mals fiel das Wan-dern ein, das Wan-_-dern!

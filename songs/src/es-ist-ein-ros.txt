@@ -1,0 +1,20 @@
+title: Es ist ein Ros entsprungen
+composer: Michael Praetorius
+category: Weihnachten
+level: 2
+key: F
+time: 4/4
+pickup: 2
+bpm: 84
+search: lo how a rose, weihnachtslied, advent, choral, rose
+sections: 5 5 2 5
+R: C5:h | C5:q C5:q D5:q C5:q | C5:h A4:h | Bb4:h A4:q G4:q~ | G4:q F4:h E4:q | F4:h C5:h
+R: C5:q C5:q D5:q C5:q | C5:h A4:h | Bb4:h A4:q G4:q~ | G4:q F4:h E4:q | F4:h r:q A4:q
+R: G4:q E4:q F4:q D4:q | C4:h r:q C5:q
+R: C5:q C5:q D5:q C5:q | C5:h A4:h | Bb4:h A4:q G4:q~ | G4:q F4:h E4:q | F4:h
+L: F3:h | F3:h Bb2:q F3:q | C3:h D3:h | Bb2:h F3:q C3:q | E3:q D3:q C3:h | F3:h F3:h
+L: F3:h Bb2:q F3:q | C3:h D3:h | Bb2:h F3:q C3:q | E3:q D3:q C3:h | F3:w
+L: C3:h D3:q Bb2:q | C3:h F3:h
+L: F3:h Bb2:q F3:q | C3:h D3:h | Bb2:h F3:q C3:q | E3:q D3:q C3:h | F3:h
+T: Es ist ein Ros ent-sprun-gen aus ei-ner Wur-zel zart, wie uns die Al-ten sun-gen, von Jes-se kam die Art,
+T: und hat ein Blüm-lein bracht mit-ten im kal-ten Win-ter, wohl zu der hal-ben Nacht.

@@ -1,0 +1,21 @@
+title: Geh aus, mein Herz, und suche Freud
+composer: August Harder
+lyricist: Paul Gerhardt
+category: Volkslied
+level: 3
+key: F
+time: 4/4
+pickup: 1
+bpm: 96
+search: sommerlied, sommerzeit, kirchenlied, frühling
+sections: 4 2 4 2
+R: C4:q | A4:q. G4:e Bb4:e A4:e G4:e F4:e | E4:q. F4:e G4:q C4:q | Bb4:q. A4:e C5:e Bb4:e A4:e G4:e | A4:q D5:e C5:e C5:q A4:q
+R: G4:q. C5:e C5:e Bb4:e A4:e B4:e | D5:h C5:q C5:q
+R: E5:q. C5:e F5:q A4:q | C5:q. Bb4:e A4:q C5:q | E5:q. C5:e F5:q A4:q | C5:q. Bb4:e A4:q A4:q
+R: G4:q. D5:e C5:q E4:q | G4:h F4:q
+L: r:q | F3:h F3:q C3:q | C3:h C3:h | C3:h F3:q C3:q | F3:h F3:h
+L: C3:h F3:q G3:q | G3:h C3:h
+L: C3:h F3:h | C3:h F3:h | C3:h F3:h | C3:h F3:h
+L: Bb2:h C3:h | C3:h F3:q
+T: Geh aus, mein Herz, _ und _ su-che Freud in die-ser lie-_-ben _ Som-mer-_-zeit an dei-nes Got-_-tes _ Ga-ben.
+T: Schau an der schö-nen Gär-ten Zier und sie-he, wie sie mir und dir sich aus-ge-schmü-cket ha-ben.

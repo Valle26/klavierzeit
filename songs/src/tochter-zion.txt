@@ -1,0 +1,25 @@
+title: Tochter Zion, freue dich
+composer: Georg Friedrich Händel
+lyricist: Friedrich Heinrich Ranke
+category: Weihnachten
+level: 2
+key: C
+time: 4/4
+bpm: 96
+search: see the conquering hero, judas maccabäus, haendel, advent, weihnachtslied
+sections: 4 4 4 4 4 4
+R: G4:h E4:q. F4:e | G4:h C4:h | D4:e E4:e F4:e G4:e F4:q E4:q | D4:h. r:q
+R: E4:e F4:e G4:e A4:e G4:q G4:q | C5:h G4:h | F4:q E4:q D4:q. C4:e | C4:h. r:q
+R: E4:e D4:e E4:e F4:e E4:q E4:q | D4:h C4:h | F4:q E4:q D4:q C4:q | B3:h. r:q
+R: A4:e G#4:e A4:e B4:e A4:q B4:q | C5:h A4:h | B4:q A4:e G4:e F#4:q. G4:e | G4:h. r:q
+R: G4:h E4:q. F4:e | G4:h C4:h | D4:e E4:e F4:e G4:e F4:q E4:q | D4:h. r:q
+R: E4:e F4:e G4:e A4:e G4:q G4:q | C5:h G4:h | F4:q E4:q D4:q. C4:e | C4:h. r:q
+L: C3:h C3:h | E3:h C3:h | G3:h C3:h | G3:h. r:q
+L: C3:h E3:h | E3:h C3:h | F3:q C3:q G2:h | C3:h. r:q
+L: C3:w | B2:h A2:h | D3:h F3:h | G3:h. r:q
+L: A2:w | A2:h D3:h | G3:h D3:h | G3:h. r:q
+L: C3:h C3:h | E3:h C3:h | G3:h C3:h | G3:h. r:q
+L: C3:h E3:h | E3:h C3:h | F3:q C3:q G2:h | C3:h. r:q
+T: Toch-ter _ Zi-on, freu-_-_-_-e _ dich, jauch-_-_-_-ze _ laut, Je-ru-_-sa-_-lem!
+T: Sieh, _ _ _ dein _ Kö-nig kommt _ zu _ dir, ja, _ _ _ er _ kommt, der Frie-_-_-de-_-fürst.
+T: Toch-ter _ Zi-on, freu-_-_-_-e _ dich, jauch-_-_-_-ze _ laut, Je-ru-_-sa-_-lem!

@@ -1,5 +1,6 @@
 // songs/src/*.txt → songs/*.json (mit Prüfung). `node tools/songs.mjs [id …]`; ohne ids alle, dann auch index.json.
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { applyFingering } from '../js/import.js';
 import { parsePitch, pack, preview, struck } from '../js/music.js';
 const ROOT = new URL('../songs/', import.meta.url);
 const KEYS = { C: 0, G: 1, D: 2, A: 3, E: 4, B: 5, 'F#': 6, F: -1, Bb: -2, Eb: -3, Ab: -4, Db: -5, Gb: -6, Am: 0, Em: 1, Bm: 2, 'F#m': 3, 'C#m': 4, Dm: -1, Gm: -2, Cm: -3, Fm: -4 };
@@ -49,6 +50,8 @@ export function compile(id, text) {
   for (const h of ['r', 'l']) { const by = {}; notes.filter((n) => n.h === h).forEach((n) => (by[n.t.toFixed(3)] ||= []).push(n)); for (const [t, g] of Object.entries(by)) { const ms = g.map((n) => n.m); if (Math.max(...ms) - Math.min(...ms) > 12) warn.push(`${h} t=${t}: Spanne über Oktave`); if (g.length > 4) warn.push(`${h} t=${t}: ${g.length} Töne`); if (new Set(g.map((n) => n.f)).size < g.length && g.every((n) => n.f)) err.push(`${h} t=${t}: Finger doppelt`); } const nf = notes.filter((n) => n.h === h && !n.f).length; if (nf) warn.push(`${h}: ${nf} Töne ohne Finger`); }
   if (!(meta.key in KEYS)) err.push('Tonart ' + meta.key);
   const song = { id, title: meta.title, composer: meta.composer, ...(meta.lyricist ? { lyricist: meta.lyricist } : {}), category: meta.category, level: +meta.level, fifths: KEYS[meta.key], minor: /m$/.test(meta.key), time: [a, b], pickup, bpm: +meta.bpm, length: r.end, credit: meta.credit || 'Satz: eigene Bearbeitung', ...(meta.search ? { search: meta.search } : {}), bars, sections, notes };
+  // Ohne eigene Fingerangaben rechnet die App sie aus
+  if (!song.notes.some((n) => n.f)) applyFingering(song);
   return { song, err, warn };
 }
 if (process.argv[1] === new URL(import.meta.url).pathname) {

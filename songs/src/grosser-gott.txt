@@ -1,0 +1,21 @@
+title: Großer Gott, wir loben dich
+composer: Peter Ritter zugeschrieben
+lyricist: Ignaz Franz
+category: Volkslied
+level: 1
+key: C
+time: 3/4
+bpm: 100
+search: holy god we praise thy name, kirchenlied, te deum, kirche
+sections: 4 4 4 4 4 4
+R: C4:h C4:q | C4:q B3:q C4:q | D4:q C4:q D4:q | C4:h. | E4:h E4:q | E4:q F4:q G4:q | G4:q F4:q E4:q | E4:q D4:q r:q
+R: C4:h C4:q | C4:q B3:q C4:q | D4:q C4:q D4:q | C4:h. | E4:h E4:q | E4:q F4:q G4:q | G4:q F4:q E4:q | E4:q D4:q r:q
+R: D4:q E4:q F4:q | F4:q E4:q D4:q | E4:h F4:q | G4:h.
+R: A4:h A4:q | G4:q F4:q E4:q | F4:q E4:q D4:q | C4:h.
+L: C3:h. | C3:q G2:q C3:q | B2:q C3:q G2:q | C3:h. | C3:h. | C3:h. | E3:q D3:q C3:q | G3:h G2:q
+L: C3:h. | C3:q G2:q C3:q | B2:q C3:q G2:q | C3:h. | C3:h. | C3:h. | E3:q D3:q C3:q | G3:h G2:q
+L: B2:h. | G2:h. | C3:h D3:q | E3:h.
+L: F3:h F3:q | C3:h. | F3:q G3:q G2:q | C3:h.
+T: Gro-ßer Gott, _ wir lo-_-ben dich; Herr, wir prei-_-sen dei-_-ne Stär-ke.
+T: Vor dir neigt _ die Er-_-de sich und be-wun-_-dert dei-_-ne Wer-ke.
+T: Wie _ du warst _ vor al-ler Zeit, so bleibst du _ in E-_-wig-keit.

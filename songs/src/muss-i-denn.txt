@@ -1,0 +1,22 @@
+title: Muss i denn zum Städtele hinaus
+composer: Volksweise, Friedrich Silcher
+category: Volkslied
+level: 2
+key: C
+time: 4/4
+pickup: 1
+bpm: 104
+search: wooden heart, elvis, schwäbisch, abschied, städtele, silcher
+sections: 5 5 4 5
+R: C4:e D4:e | E4:q E4:e G4:e F4:q F4:e A4:e | G4:q G4:e F4:e E4:h | G4:q G4:e F4:e E4:q E4:e G4:e | F4:q F4:q D4:q G4:q | E4:h r:q C4:e D4:e
+R: E4:q E4:e G4:e F4:q F4:e A4:e | G4:q G4:e F4:e E4:h | G4:q G4:e F4:e E4:q E4:e G4:e | F4:q F4:q D4:q G4:q | E4:h r:q C4:e E4:e
+R: D4:q. E4:e F4:q D4:q | E4:q. F4:e G4:q G4:e G4:e | A4:q A4:q C5:q B4:e A4:e | G4:h r:q C4:e E4:e
+R: G4:q G4:e A4:e G4:q G4:e C5:e | G4:q G4:e F4:e E4:h | G4:q G4:e F4:e E4:q E4:e G4:e | F4:q F4:q D4:q G4:q | E4:h r:q
+L: r:q | C3:h F3:h | C3:h C3:h | C3:h C3:h | D3:h G3:h | C3:h. r:q
+L: C3:h F3:h | C3:h C3:h | C3:h C3:h | D3:h G3:h | C3:h. r:q
+L: G3:h G3:h | C3:h C3:h | F3:h D3:h | G3:h. r:q
+L: C3:h E3:h | C3:h C3:h | C3:h C3:h | D3:h G3:h | C3:h r:q
+T: Muss i denn, muss i denn zum _ Städ-te-le 'naus, Städ-te-le 'naus, und _ du, mein Schatz, bleibst hier?
+T: Wenn i komm, wenn i komm, wenn i wie-de-rum komm, wie-de-rum komm, kehr i ein, mein Schatz, bei dir.
+T: Kann i gleich net all-weil bei dir sein, han i doch mein Freud an _ dir.
+T: Wenn i komm, wenn i komm, wenn i wie-de-rum komm, wie-de-rum komm, kehr i ein, mein Schatz, bei dir.

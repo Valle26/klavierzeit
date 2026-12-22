@@ -1,0 +1,20 @@
+title: Heidenröslein
+composer: Heinrich Werner
+lyricist: Johann Wolfgang von Goethe
+category: Volkslied
+level: 2
+key: C
+time: 6/8
+bpm: 88
+search: sah ein knab ein röslein stehn, röslein rot, goethe, rose
+sections: 4 4 2 4
+R: E4:q E4:e G4:e. F4:s E4:e | D4:q D4:e D4:q. | E4:q E4:e F4:e G4:e A4:e | A4:q. G4:q r:e
+R: G4:q F4:e E4:q E4:e | E4:q D4:e C4:q. | C4:q C4:e C4:e D4:e E4:e | F4:q E4:e D4:q r:e
+R: E4:q E4:e G4:e. F4:s E4:e | E4:q. D4:q r:e
+R: E4:q G4:e A4:q A4:e | G4:e A4:e B4:e C5:q. | C5:q A4:e G4:q E4:e | D4:e. E4:s D4:e C4:q r:e
+L: C3:q. E3:q. | G3:q. B2:q. | C3:q. F3:q. | F3:q. C3:q.
+L: E3:q. C3:q. | G3:q. C3:q. | F3:q. C3:q. | G3:q. G3:q.
+L: C3:q. E3:q. | C3:q. G3:q.
+L: C3:q. F3:q. | G3:q. C3:q. | F3:q. C3:q. | G3:q. C3:q.
+T: Sah ein Knab _ ein Rös-lein stehn, Rös-lein auf _ der Hei-den, war so jung und mor-gen-schön, lief er schnell, _ es nah zu sehn, sah's mit vie-_-len Freu-den.
+T: Rös-lein, Rös-lein, Rös-_-lein rot, Rös-lein auf der Hei-_-_-den.

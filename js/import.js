@@ -552,9 +552,16 @@ const stepOf = (n) => { try { if (n.s) return parsePitch(n.s).step; } catch { /*
 // Anfangsfinger: so, dass die ersten Töne ohne Lagenwechsel unter die Hand passen
 function startCost(slices, f) { const x0 = slices[0].all[0].n.step; let lo = 0, hi = 0; for (const s of slices.slice(1, 9)) { const a = Math.min(lo, ...s.fresh.map((n) => n.step - x0)), b = Math.max(hi, ...s.fresh.map((n) => n.step - x0)); if (b - a > 4) break; lo = a; hi = b; } return (f - 1 < -lo ? (-lo - f + 1) * 0.5 : 0) + (5 - f < hi ? (hi - 5 + f) * 0.5 : 0); }
 
+// Wie viele Griffe haben doppelte oder überkreuzte Finger? Passiert, wenn eine Vorlage nur einzelne Finger angibt
+function crossed(notes, f, h) {
+  const by = new Map(); notes.forEach((n, i) => { const k = n.t.toFixed(2); by.set(k, [...(by.get(k) || []), [n.m, f[i]]]); }); let k = 0;
+  for (const g of by.values()) { g.sort((a, b) => a[0] - b[0]); if (g.some((x, i) => i && g[i - 1][0] !== x[0] && (h === 'r' ? x[1] <= g[i - 1][1] : x[1] >= g[i - 1][1]))) k++; }
+  return k;
+}
+
 /** Füllt fehlende Finger beider Hände (verändert song.notes). */
 export function applyFingering(song, opts) {
-  for (const h of ['r', 'l']) { const mine = song.notes.filter((n) => n.h === h), f = fingering(mine, h, opts); mine.forEach((n, i) => { n.f = f[i]; }); }
+  for (const h of ['r', 'l']) { const mine = song.notes.filter((n) => n.h === h); let f = fingering(mine, h, opts); const bad = crossed(mine, f, h); if (bad) { const g = fingering(mine, h, { ...opts, keep: false }); if (crossed(mine, g, h) < bad) f = g; } mine.forEach((n, i) => { n.f = f[i]; }); }
   return song;
 }
 
