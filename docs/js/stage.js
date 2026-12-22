@@ -13,7 +13,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
   const c = canvas.getContext('2d');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const S = {
-    song: null, tones: [], byHead: new Map(), layout: null, pos: 0, hands: 'b', from: 0, to: 0, help: 3, glow: 1,
+    song: null, fingers: true, tones: [], byHead: new Map(), layout: null, pos: 0, hands: 'b', from: 0, to: 0, help: 3, glow: 1,
     expected: [], view: 'roll', morph: 0, morphFrom: 0, morphT0: 0, cam: null, camV: 0, camBar: 0, marks: new Map(), pulses: [], keys: new Map(), W: 0, H: 0, idle: false,
   };
   let col = {}, geo = {}, head = null, last = 0;
@@ -39,9 +39,9 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     const part = S.song.notes.filter((n) => inside(n.t)); let [lo, hi] = range(part.length ? { notes: part } : S.song);
     while (isBlack(lo)) lo--; while (isBlack(hi)) hi++;
     const whites = (a, b) => { let n = 0; for (let m = a; m <= b; m++) if (!isBlack(m)) n++; return n; };
-    const least = S.W < 700 ? 10 : 15; let side = 0;
+    const least = S.W < 700 ? 17 : S.H < 420 ? 22 : S.W < 1000 ? 24 : 28; let side = 0; // etwa vier Oktaven, damit man sich auf dem Klavier zurechtfindet
     while (whites(lo, hi) < least) { if (side++ % 2) { hi++; while (isBlack(hi)) hi++; } else { lo--; while (isBlack(lo)) lo--; } }
-    const n = whites(lo, hi), w = S.W / n, low = S.H < 420, kh = low ? (S.slim ? 58 : 84) : clamp(Math.min(S.H * 0.29, w * 4.2), 108, 250), top = S.H - kh;
+    const n = whites(lo, hi), w = S.W / n, low = S.H < 420, kh = low ? (S.slim ? 58 : 84) : clamp(Math.min(S.H * 0.25, w * 4.8), 112, 230), strip = low ? 15 : S.W < 700 ? 24 : 32, top = S.H - kh - strip;
     const key = new Map(); let i = 0;
     for (let m = lo; m <= hi; m++) {
       if (isBlack(m)) key.set(m, { m, black: true, x: i * w - w * 0.29, w: w * 0.58, h: kh * 0.6, cx: i * w });
@@ -50,7 +50,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     const bar = S.song.time[0] * 4 / S.song.time[1], beats = clamp(bar * 1.7, 4.2, 7.5), L = S.layout;
     // Auch kurze Töne sollen ihren Namen tragen können
     const ds = S.tones.map((t) => t.d).sort((a, b) => a - b), short = ds[Math.floor(ds.length * 0.06)] || 1;
-    geo = { lo, hi, n, w, kh, top, key, ppb: clamp((low ? 32 : 44) / short, top / beats, top / Math.min(beats, low ? 2.4 : 3.3)) };
+    geo = { first: lo, final: hi, n, w, kh, strip, top, key, ppb: clamp((low ? 32 : 44) / short, top / beats, top / Math.min(beats, low ? 2.4 : 3.3)) };
     if (L) {
       [geo.lo, geo.hi] = extent(L); const tall = geo.hi - geo.lo;
       geo.paged = S.H > S.W * 1.05; S.rows = null;
@@ -185,7 +185,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     L.beams.forEach((b) => { if (!vis(b.pts[0][0], 14)) return; c.globalAlpha = a * fade(b.t, b.ns && b.ns[0]); c.beginPath(); b.pts.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](sx(x), sy(y))); c.closePath(); c.fill(); });
     L.curves.forEach((q) => { if (!vis(q.x1, 24)) return; c.globalAlpha = a * fade(q.t, q.ns && q.ns[0]); const dir = q.cy > q.y1 ? 1 : -1, mx = (sx(q.x1) + sx(q.x2)) / 2, top2 = 2 * sy(q.cy) - (sy(q.y1) + sy(q.y2)) / 2; c.beginPath(); c.moveTo(sx(q.x1), sy(q.y1)); c.quadraticCurveTo(mx, top2, sx(q.x2), sy(q.y2)); c.quadraticCurveTo(mx, top2 - dir * sp * 0.3, sx(q.x1), sy(q.y1)); c.fill(); });
     glyphs(L.glyphs, a, sx, vis, off);
-    L.texts.forEach((x) => { if (!vis(x.x) || (!x.hyphen && off(x.t))) return; const now = S.expected.some((e) => Math.abs(S.song.notes[e.n].t - x.t) < 0.01); if (x.role === 'finger' && S.help < 3) return; c.globalAlpha = a * fade(x.t, x.n); c.fillStyle = x.role === 'finger' ? col.mute : col.ink; c.textBaseline = 'alphabetic'; c.font = `${now ? 700 : 500} ${sp * (x.role === 'finger' ? L.fingerSize || 1 : (L.lyricSize || 1.2) * 0.98)}px Figtree, sans-serif`; c.fillText(x.str, sx(x.x), sy(x.y)); });
+    L.texts.forEach((x) => { if (!vis(x.x) || (!x.hyphen && off(x.t))) return; const now = S.expected.some((e) => Math.abs(S.song.notes[e.n].t - x.t) < 0.01); const finger = x.role === 'finger', hand = finger && S.song.notes[x.n]?.h; if (finger && !S.fingers) return; c.globalAlpha = a * fade(x.t, x.n); c.fillStyle = finger ? (hand === 'l' ? col.l : col.r) : col.ink; c.textBaseline = 'alphabetic'; c.font = `${now || finger ? 700 : 500} ${sp * (x.role === 'finger' ? (L.fingerSize || 1) * 1.08 : (L.lyricSize || 1.2) * 0.98)}px Figtree, sans-serif`; c.fillText(x.str, sx(x.x), sy(x.y)); });
     c.globalAlpha = 1; c.textBaseline = 'middle';
   }
   function glyphs(list, a, fx, vis, off) {
@@ -227,12 +227,20 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
       if (hollow && m > 0) { const p = Math.max(1.8, sp * 0.13); c.globalAlpha = a * m; c.fillStyle = isNow ? (n.h === 'r' ? col.rs : col.ls) : col.bg; c.beginPath(); c.ellipse(0, 0, w / 2 - p, H / 2 - p * 0.8, 0, 0, 7); c.fill(); }
       c.restore();
       if (S.pulses.length) for (const p of S.pulses) if (p.n === n.n && m > 0) { const q = (now - p.t0) / 620; if (q < 1) { c.globalAlpha = (1 - q) * 0.7 * m; c.strokeStyle = base; c.lineWidth = 3 * (1 - q) + 0.5; c.beginPath(); c.ellipse(x, y, w / 2 + q * 24, H / 2 + q * 24, 0, 0, 7); c.stroke(); } }
-      if (names && w > 15.5 && (on || m > 0.5)) {
+      if (names && w > (m < 0.35 ? 8 : 15.5) && (on || m > 0.5)) {
         const name = S.named.get(n.n), z = lerp(clamp(w * 0.44, 13, 32), L.headRy * 2 * sp * 0.8, m) * (name.length > 1 ? 0.8 : 1);
         if (m > 0.5 || H > z) {
           c.globalAlpha = a; c.fillStyle = hollow && m > 0.5 ? (isNow ? base : col.ink) : col.on; c.font = `700 ${z}px Figtree, sans-serif`;
-          const off = lerp(rh / 2 - Math.min(z * 0.95, rh / 2), 0, m); c.fillText(name, x, y + off + z * 0.04);
-          const word = S.song.notes[n.n].w; if (word && m < 0.35 && H > z * 2.3) { c.globalAlpha = a * (1 - m / 0.35); c.font = `500 ${clamp(w * 0.24, 13, 19)}px Figtree, sans-serif`; if (c.measureText(word).width < (w - 6) * 1.25) c.fillText(word, x, y + off - z * 0.98, w - 6); }
+          const off = lerp(rh / 2 - Math.min(z * 0.95, rh / 2), 0, m), f = m < 0.35 && S.fingers && S.song.notes[n.n].f, tight = m < 0.35 && name.length > 1 && w < 18, ring = w >= 26, q = ring ? clamp(w * 0.3, 9, 17) : 7;
+          const over = f && H > z * 1.45 + q * 2 + 4, beside = f && !over && w >= 30, fa = a * (1 - m / 0.35); if (!tight) c.fillText(name, x - (beside ? w * 0.2 : 0), y + off + z * 0.04); // „Dis“ passt nicht in schmale Balken: dann zählt der Finger
+          // Der Finger steht gleich im Balken, bei sehr kurzen Tönen daneben
+          if (f) {
+            const fx = over ? x : beside ? x + w * 0.24 : x + w / 2 + 8, fy = tight && over ? y + off : over ? y + off - z * 0.62 - q - 1 : y + off, plate = ring && over; c.globalAlpha = fa;
+            if (plate) { c.beginPath(); c.arc(fx, fy, q, 0, 7); c.fillStyle = col.on; c.fill(); }
+            c.fillStyle = plate || !(over || beside) ? base : col.on; c.font = `700 ${plate ? q * 1.3 : beside ? Math.min(z * 0.86, H * 0.8) : 13}px Figtree, sans-serif`; c.fillText(f, fx, fy + 1); c.fillStyle = col.on;
+          }
+          const lift = over ? q * 2 + 4 : 0;
+          const word = S.song.notes[n.n].w; if (word && m < 0.35 && H > z * 2.3 + lift) { c.globalAlpha = a * (1 - m / 0.35); c.font = `500 ${clamp(w * 0.24, 13, 19)}px Figtree, sans-serif`; if (c.measureText(word).width < (w - 6) * 1.25) c.fillText(word, x, y + off - z * 0.98 - lift, w - 6); }
         }
       }
     }
@@ -258,13 +266,28 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
         const z = Math.min(k.w * (nm.length > 1 ? 0.42 : 0.54), 40, h * 0.37); c.globalAlpha = S.glow; c.fillStyle = col.on;
         const foot = y + h - z * 0.8;
         if (S.help > 0) { c.font = `700 ${z}px Figtree, sans-serif`; c.fillText(nm, k.cx, foot); }
-        if (S.help === 3 && e.f) { const q = Math.min(k.w * 0.3, 21, h * 0.2); c.beginPath(); c.arc(k.cx, foot - z * 0.75 - q, q, 0, 7); c.fillStyle = col.on; c.fill(); c.fillStyle = base; c.font = `700 ${q * 1.25}px Figtree, sans-serif`; c.fillText(e.f, k.cx, foot - z * 0.75 - q + 1); }
+        if (S.fingers && e.f) { const q = Math.min(k.w * 0.3, 21, h * 0.2); c.beginPath(); c.arc(k.cx, foot - z * 0.75 - q, q, 0, 7); c.fillStyle = col.on; c.fill(); c.fillStyle = base; c.font = `700 ${q * 1.25}px Figtree, sans-serif`; c.fillText(e.f, k.cx, foot - z * 0.75 - q + 1); }
         c.globalAlpha = 1;
-      } else if (!k.black && (S.help >= 2 || k.m % 12 === 0 || (down && !p?.good)) && w > 20) { c.fillStyle = col.name; c.font = `${k.m % 12 === 0 ? 700 : 500} ${clamp(w * 0.26, 12, 19)}px Figtree, sans-serif`; c.fillText(nm, k.cx, y + h - 19); }
+      } else if (!k.black && (S.help >= 2 || k.m % 12 === 0 || (down && !p?.good)) && w > 15) { c.fillStyle = col.name; c.font = `${k.m % 12 === 0 ? 700 : 500} ${clamp(w * 0.26, w > 20 ? 12 : 10.5, 19)}px Figtree, sans-serif`; c.fillText(nm, k.cx, y + h - 19); }
     };
     for (const k of key.values()) if (!k.black) paint(k);
     for (const k of key.values()) if (k.black) paint(k);
     c.fillStyle = col.ink; c.globalAlpha = 0.1; c.fillRect(0, top, W, 3); c.globalAlpha = 1;
+    whole(want);
+  }
+
+  // Das ganze Klavier mit 88 Tasten: Der helle Teil ist oben groß zu sehen, die nächsten Töne leuchten
+  function whole(want) {
+    const { first: lo, final: hi, kh, top, strip } = geo, { W } = S, y = top + kh, gap = strip > 20 ? 7 : 4, h = strip - gap - 1, w = (W - 12) / 52;
+    c.fillStyle = col.bg; c.fillRect(0, y, W, strip); let i = 0; const black = [];
+    const tint = (m) => { const e = want.get(m); return e && S.glow > 0 ? (e.h === 'r' ? col.r : col.l) : null; };
+    for (let m = 21; m <= 108; m++) {
+      if (isBlack(m)) { black.push([m, 6 + i * w]); continue; }
+      const on = m >= lo && m <= hi, t = tint(m); c.fillStyle = on ? col.edge : col.mute; c.globalAlpha = on ? 1 : 0.2; c.fillRect(6 + i * w, y + gap, w - 0.8, h); if (on) { c.fillStyle = col.white; c.fillRect(6 + i * w + 0.5, y + gap + 0.5, w - 1.8, h - 1); }
+      if (t) { c.globalAlpha = S.glow; c.fillStyle = t; c.fillRect(6 + i * w, y + gap, w - 0.8, h); } i++;
+    }
+    for (const [m, x] of black) { const t = tint(m); c.globalAlpha = m >= lo && m <= hi ? 1 : 0.4; c.fillStyle = m >= lo && m <= hi ? col.black : col.mute; c.fillRect(x - w * 0.3 - 0.4, y + gap, w * 0.6, h * 0.6); if (t) { c.globalAlpha = S.glow; c.fillStyle = t; c.fillRect(x - w * 0.3 - 0.4, y + gap, w * 0.6, h * 0.6); } }
+    c.globalAlpha = 1;
   }
 
   // --- Berührung der Tasten
@@ -286,7 +309,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     sounding(pos) { return S.tones.filter((n) => active(n.h) && inside(n.t) && n.t <= pos + 0.03 && pos < n.t + Math.max(0.2, n.d - 0.06)); },
     setView(v, animate = true) { if (v === S.view && !S.morphT0) { S.morph = v === 'score' ? 1 : 0; return; } S.view = v; if (animate) { S.morphFrom = S.morph; S.morphT0 = performance.now(); } else { S.morph = v === 'score' ? 1 : 0; S.morphT0 = 0; } },
     setSection(from, to) { S.from = from; S.to = to; S.lastT = Math.max(from, ...S.tones.filter((n) => inside(n.t)).map((n) => n.t)); S.marks.clear(); S.pulses = []; const cam = S.cam; measure(); if (!S.rows) S.cam = cam; },
-    setHands(h) { S.hands = h; }, setHelp(h) { S.help = h; }, setGlow(g) { S.glow = g; },
+    setHands(h) { S.hands = h; }, setHelp(h) { S.help = h; }, setGlow(g) { S.glow = g; }, setFingers(v) { S.fingers = v; },
     // Am Klavier dient die Klaviatur nur zur Orientierung: im Handy-Querformat wird sie schmal und die Noten werden größer
     setSlim(v) { if (S.slim === v) return; S.slim = v; if (S.H < 420) { const cam = S.cam; measure(); if (!S.rows) S.cam = cam; } },
     setPos(t) { S.pos = t; }, setExpected(e) { S.expected = e; }, mark(n, how) { S.marks.set(n, how); },

@@ -42,11 +42,12 @@ export function openPractice(el, ctx) {
     x.ses = createSession({ song, from: st.from, to: st.to, hands: st.hands, mode: listen ? 'listen' : st.mode, tempo: st.tempo, accompany: settings.accompany });
     x.demo = demo; x.tape = []; x.stuck = 0; x.first = true; x.done = false; x.go = null; x.wants = '';
     x.help = settings.help === 'auto' ? (listen ? 3 : st.help) : +settings.help; x.fade = settings.help === 'auto' && !listen ? fadeStart(x.help) : null; x.glow = x.help >= 3 ? 1 : 0; x.glowAt = now();
-    stage.setSection(st.from, st.to); stage.setHands(st.hands); stage.setHelp(x.help); stage.setGlow(x.glow); stage.setExpected([]); stage.setPos(st.from);
+    stage.setSection(st.from, st.to); stage.setHands(st.hands); stage.setHelp(x.help); stage.setFingers(settings.help === 'auto' || settings.help === '3'); stage.setGlow(x.glow); stage.setExpected([]); stage.setPos(st.from);
     $('#p-step', el).textContent = (demo ? 'Zum Zuhören: ' : '') + ctx.stepName(st);
     hearButton(listen); $('#p-skip', el).style.visibility = listen || st.mode === 'steady' ? 'hidden' : '';
     x.ses.start(now()); if (document.hidden) x.pause();
-    say(listen ? (demo ? '' : 'Hör erst einmal zu.') : st.mode === 'steady' ? 'Ein Takt zum Einzählen, dann los.' : earState === 'on' ? 'Spiel einfach los. Ich höre zu und warte auf dich.' : 'Spiel einfach los. Ich warte auf dich.', listen ? 2600 : 3600);
+    if (!demo && innerWidth < 600 && innerHeight > innerWidth && (settings.quer || 0) < 3) { saveSettings({ quer: (settings.quer || 0) + 1 }); say('Dreh das Handy quer, dann siehst du mehr vom Klavier.', 4600); }
+    else say(listen ? (demo ? '' : 'Hör erst einmal zu.') : st.mode === 'steady' ? 'Ein Takt zum Einzählen, dann los.' : earState === 'on' ? 'Spiel einfach los. Ich höre zu und warte auf dich.' : 'Spiel einfach los. Ich warte auf dich.', listen ? 2600 : 3600);
   }
   const hearButton = (on) => { const b = $('#p-hear', el); b.innerHTML = icon(on ? 'stop' : 'play') + `<span>${on ? 'Stopp' : 'Vorspielen'}</span>`; b.setAttribute('aria-label', on ? 'Stopp' : 'Vorspielen'); };
 
