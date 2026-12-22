@@ -6,9 +6,10 @@ import { board, stageStep, finaleStep, BAND } from './spiel.js';
 import { $, $$, icon, esc, dialog, closeDialog, seg, onSeg } from './ui.js';
 import { openPractice, leavePractice } from './practice.js';
 import { openTry, leaveTry } from './anspielen.js';
+import { gruss, verschenken, sichern, leise } from './post.js';
 
 const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer'];
-const app = { index: [], songs: new Map(), own: read('own', null) || {}, progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Alle', q: '' };
+const app = { index: [], songs: new Map(), own: read('own', null) || {}, progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Alle', q: '', tapes: {} };
 const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const ownMeta = () => Object.values(app.own).flatMap((s) => { try { const { notes, bars, ...m } = s; return [{ ...m, category: 'Eigene', bars: bars.length, preview: preview(unpack(s)) }]; } catch { return []; } });
 const prog = (id) => app.progress.songs?.[id];
@@ -35,12 +36,12 @@ function start() {
   $('#filter').innerHTML = cats.map((k) => `<button data-k="${k}" aria-pressed="${k === app.filter}">${NAME[k] || k}</button>`).join('') + `<button class="add" id="plus">${icon('plus')}Noten importieren</button>`;
   $('#plus').onclick = () => $('#datei').click();
   $$('#filter [data-k]').forEach((b) => (b.onclick = () => { app.filter = b.dataset.k; start(); }));
-  app.tag = day(); const ideas = today(all, app.progress, app.tag).filter((x) => all.some((s) => s.id === x.songId)), day0 = ideas[0], hero = all.find((s) => s.id === (day0?.songId || app.progress.last || 'stille-nacht')) || all[0];
+  app.tag = day(); const ideas = today(all, app.progress, app.tag).filter((x) => all.some((s) => s.id === x.songId)), day0 = ideas[0], gr = read('gruss', null), von = gr && !prog(gr.lied) && all.find((s) => s.id === gr.lied), hero = von || all.find((s) => s.id === (day0?.songId || app.progress.last || 'stille-nacht')) || all[0];
   const q = norm(app.q) || app.q.trim(); $('#leeren').hidden = !app.q; $('#weiter').hidden = !!q; $('#filter').hidden = !!q;
   $('#heute').hidden = !!q || ideas.length < 2;
   if (hero && !q) {
-    const k = pct(hero), SAID = { weiter: 'Weiter geht’s', auffrischen: 'Kurz auffrischen', neu: 'Neu für dich' }, said = SAID[day0?.reason] || (prog(hero.id) ? 'Weiter geht’s' : 'Für heute');
-    $('#weiter').innerHTML = `<button class="next"><span class="words"><span class="mute">${said}</span><h2>${esc(hero.title)}</h2><span class="mute">${esc(hero.composer)}</span><span class="btn">${icon('play')}${prog(hero.id) ? 'Weiterspielen' : 'Anfangen'}</span></span><span class="art">${known(melodyArt(hero.preview, { w: 620, h: 210, pad: 14 }), k)}</span></button>`;
+    const k = pct(hero), SAID = { weiter: 'Weiter geht’s', auffrischen: 'Kurz auffrischen', neu: 'Neu für dich' }, said = von ? (gr.von ? `Von ${gr.von} für dich` : 'Für dich ausgesucht') : SAID[day0?.reason] || (prog(hero.id) ? 'Weiter geht’s' : 'Für heute');
+    $('#weiter').innerHTML = `<button class="next"><span class="words"><span class="mute">${esc(said)}</span><h2>${esc(hero.title)}</h2><span class="mute">${esc(hero.composer)}</span><span class="btn">${icon('play')}${prog(hero.id) ? 'Weiterspielen' : 'Anfangen'}</span></span><span class="art">${known(melodyArt(hero.preview, { w: 620, h: 210, pad: 14 }), k)}</span></button>`;
     $('#weiter button').onclick = () => go('lied-' + hero.id);
     $('#heute').innerHTML = ideas.slice(1, 3).map((x) => { const s = all.find((o) => o.id === x.songId); return `<button class="auch" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><span><span class="mute">${SAID[x.reason]}</span><b>${esc(s.title)}</b></span></button>`; }).join('');
   }
@@ -56,10 +57,15 @@ $('#anspielen').onclick = () => go('anspielen');
 $('#heute').addEventListener('click', (e) => { const b = e.target.closest('.auch'); if (b) go('lied-' + b.dataset.id); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#start').hidden && app.tag && app.tag !== day()) start(); }); // über Nacht offen geblieben
 $('#liste').addEventListener('click', (e) => { const b = e.target.closest('.song'); if (b) go('lied-' + b.dataset.id); });
-$('#suche').addEventListener('input', (e) => { app.q = e.target.value; clearTimeout(app.tippt); app.tippt = setTimeout(start, 90); });
+$('#suche').addEventListener('input', (e) => { const g = /gruss-1[\w-]+/.exec(e.target.value); if (g) { app.q = e.target.value = ''; e.target.blur(); return go(g[0]); } app.q = e.target.value; clearTimeout(app.tippt); app.tippt = setTimeout(start, 90); });
 $('#suche').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
 $('#leeren').addEventListener('click', () => { app.q = $('#suche').value = ''; start(); $('#suche').focus(); });
 
+$('#sichern').onclick = () => sichern({ progress: app.progress, own: app.own, day: day(), onLoad: (o) => {
+  const p = mergeProgress(app.progress, { ...cleanProgress(o.progress), last: o.progress.last }); app.progress = { ...p, last: app.progress.last || o.progress.last };
+  for (const [id, s] of Object.entries(o.own || {})) if (/^eigen-[\w-]+$/.test(id) && !app.own[id]) try { preview(unpack(s)); app.own[id] = { ...s, id }; } catch {}
+  write('own', app.own); write('progress', app.progress); start();
+} });
 $('#quellen').onclick = () => { dialog(`<h2>Quellen und Lizenzen</h2><p>Alle Stücke sind gemeinfreie Werke. Die einfachen Fassungen der Lieder sind eigens für diese App gesetzt. Die übrigen Noten stammen aus dem Mutopia Project und der Sammlung PDMX, sie wurden für die App angepasst. Die meisten sind gemeinfrei oder CC0, einige stehen unter CC BY oder CC BY-SA. Notensetzer, Lizenz und Quelle stehen bei jedem Lied ganz unten.</p><p>Klavierklang: Salamander Grand Piano V3 von Alexander Holm, CC BY 3.0, Auswahl gekürzt. Schriften: Figtree und Bravura, SIL Open Font License.</p><div class="acts"><button class="btn">Schließen</button></div>`).querySelector('.btn').onclick = closeDialog; };
 
 // ---------- Lied und Lernweg
@@ -89,7 +95,8 @@ async function lied(id) {
   <div class="wahl">${seg('Modus', play ? 'spiel' : 'lernen', [['lernen', 'Lernen'], ['spiel', 'Spielen']])}<p class="mute">${play ? 'Vorspielen, nachspielen, und die Reihe wächst. Mit jeder Etappe kommt ein Instrument dazu.' : 'Schritt für Schritt, erst jede Hand für sich, dann zusammen.'}</p></div>
   ${play ? gameHtml : `<div class="path"><div style="grid-template-columns:var(--name) repeat(${cols},minmax(${cols > 6 ? 132 : 110}px,1fr))"><span></span>${s.sections.map((x, i) => `<span class="art ${now.section === i && now.kind !== 'concert' ? 'now' : ''}">${doneSec(i) ? known(art(x), 1) : art(x)}</span>`).join('')}<span class="rowname" style="height:auto"></span>${s.sections.map((x) => `<span class="takt">${takte(s, x.from, x.to)}</span>`).join('')}
   ${rows.map(([name, lane], r) => `<span class="rowname" style="grid-row:${r + 3};grid-column:1">${name}</span>` + lane.map(({ x, i, a, b }) => `<span class="cell ${b > a ? 'wide' : ''}" style="grid-row:${r + 3};grid-column:${a + 2}/${b + 3}"><button data-i="${i}" class="${x === now ? 'now' : x.state}" aria-label="${esc(stepName(s, x))}${x.state === 'done' ? ', geschafft' : ''}"><i>${x === now ? icon('play') : x.state === 'done' ? icon('check') : ''}</i></button></span>`).join('')).join('')}</div></div>`}
-  <p class="credit">${esc(s.credit || '')}</p></div></div>`;
+  ${app.own[id] ? '' : '<button class="schenk" id="schenk">Dieses Lied verschicken</button>'}<p class="credit">${esc(s.credit || '')}</p></div></div>`;
+  if ($('#schenk')) $('#schenk').onclick = () => verschenken(s, app.tapes[id]);
   $('#zur').onclick = () => go('start');
   const run = (x) => { app.step = x; go('ueben-' + id); };
   onSeg(el, 'Modus', (v) => { saveSettings({ modus: v }); lied(id); });
@@ -119,9 +126,10 @@ $('#datei').addEventListener('change', async (e) => {
 // ---------- Wege
 export const go = (h) => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
 async function route() {
-  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { h = ''; } const [, where, id] = /^(lied|ueben)-(.+)$/.exec(h ||= 'start') || [null, h === 'anspielen' ? 'spiel' : 'start'];
-  closeDialog(); if (where !== 'ueben') leavePractice(); if (where !== 'spiel') leaveTry(); write('ort', { h, t: Date.now() });
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { h = ''; } const [, where, id] = /^(lied|ueben|gruss)-(.+)$/.exec(h ||= 'start') || [null, h === 'anspielen' ? 'spiel' : 'start'];
+  closeDialog(); if (where !== 'ueben') leavePractice(); if (where !== 'spiel') leaveTry(); if (where !== 'gruss') leise(); write('ort', { h, t: Date.now() });
   $$('.screen').forEach((x) => (x.hidden = x.id !== where));
+  if (where === 'gruss') return gruss($('#gruss'), h, { index: app.index, go, day });
   if (where === 'lied') return lied(id);
   if (where === 'spiel') return openTry($('#spiel'), {
     prints: async () => ({ ...(await (await fetch('songs/erkennung/melodien.json')).json()), ...Object.fromEntries(await Promise.all(Object.keys(app.own).map(async (id) => [id, (await import('./erkennen.js')).print(await song(id))]))) }),
@@ -133,7 +141,7 @@ async function route() {
   if (where === 'ueben') {
     const at = location.hash, given = app.given?.id === id ? app.given : null; app.given = null; let s = given?.s; if (!s) { try { s = await song(id); } catch {} if (location.hash !== at) return; } if (!s) return missing();
     const steps = plan(s, prog(id)), step = app.step || steps.find((x) => x.state === 'now') || steps[0]; app.step = null;
-    return openPractice($('#ueben'), { song: s, step, enter: given?.enter, enterText: given?.enterText, getProgress: () => prog(id), saveProgress: (p) => save(id, p), day, stepName: (x) => stepName(s, x), leave: () => location.replace('#lied-' + id), nextSteps: () => plan(s, prog(id)) });
+    return openPractice($('#ueben'), { song: s, step, enter: given?.enter, enterText: given?.enterText, getProgress: () => prog(id), saveProgress: (p) => save(id, p), day, keepTape: (t) => (app.tapes[id] = t), gruss: app.own[id] ? null : () => verschenken(s, app.tapes[id]), stepName: (x) => stepName(s, x), leave: () => location.replace('#lied-' + id), nextSteps: () => plan(s, prog(id)) });
   }
   start();
 }
@@ -159,7 +167,7 @@ function hint() {
 (async () => {
   try { app.index = await (await fetch('songs/index.json')).json(); } catch { app.index = []; }
   // Beim Erlauben des Mikrofons kann die Seite neu laden: dann dort weitermachen
-  const ort = read('ort', null); if (!location.hash.slice(1) && ort && Date.now() - ort.t < 120000 && ort.h !== 'start') history.replaceState(null, '', '#' + ort.h);
+  const ort = read('ort', null); if (!location.hash.slice(1) && ort && Date.now() - ort.t < 120000 && /^(lied|ueben)-/.test(ort.h)) history.replaceState(null, '', '#' + ort.h);
   await route();
   connect(({ progress, own }) => { app.progress = { ...cleanProgress(progress), last: progress.last }; app.own = own; if (!$('#start').hidden) start(); });
   if (!app.index.length && !ownMeta().length) $('#liste').innerHTML = '<p class="mute">Die Lieder konnten nicht geladen werden. Prüf die Verbindung und öffne die App noch einmal.</p>';
