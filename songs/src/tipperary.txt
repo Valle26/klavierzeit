@@ -1,0 +1,22 @@
+title: It’s a Long Way to Tipperary
+composer: Jack Judge und Harry Williams (1912)
+lyricist: Jack Judge und Harry Williams
+category: Welt
+level: 2
+key: G
+time: 4/4
+pickup: 1
+bpm: 120
+search: tipperary, das boot, marschlied, irland, england, erster weltkrieg, music hall, peanuts, snoopy
+sections: 4 4 4 4
+credit: Satz: eigene Bearbeitung (Refrain)
+R: B3:e@1 C4:e@2 | D4:q@3 D4:q.@3 D4:e@3 E4:e@1 F#4:e@2 | G4:q@3 B4:h@5 B4:e@5 A4:e@4 | G4:q@3 E4:h@1 G4:q@5 | D4:h.@2 B3:e@1 C4:e@2
+R: D4:q@3 D4:q.@3 D4:e@3 E4:e@1 F#4:e@2 | G4:q@3 B4:h@5 G4:e@3 G#4:e@4 | A4:q@5 E4:q@2 F#4:q@3 G4:q@4 | A4:h.@5 r:q
+R: D4:q@1 D4:h@1 E4:e@2 F#4:e@3 | G4:q@4 B4:h.@5 | E4+C5:q@1+5 E4:q@1 G4:q@3 A4:q@4 | D#4+B4:h.@1+5 G4:e@3 A4:e@4
+R: D4+B4:q@1+5 B4:q@5 B4:e@5 G4:e@3 A4:e@4 G4:e@3 | E4:h@2 D4:q@1 G4:q@3 | D4+B4:q@1+5 G4:h@3 C4+A4:q@1+5 | B3+G4:h.@1+4
+L: r:q | G2:q@5 D3+G3:q@3+1 B2:q@5 D3+G3:q@3+1 | E3:q@5 G3+D4:q@5+1 D3:q@4 G3:q@1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | G2:q@5 D3+B3:q@5+1 G3:q@2 F#3:q@3
+L: G2:q@5 D3+G3:q@3+1 B2:q@5 D3+G3:q@3+1 | G2:q@5 D3+B3:q@5+1 D3:q@5 G3+B3:q@2+1 | A2:q@5 G3+C#4:q@3+1 E3:q@5 G3+C#4:q@3+1 | D3:q@3 E3:q@2 F#3:q@1 D3:q@2
+L: G2:q@5 D3+B3:q@5+1 B2:q@5 D3+B3:q@5+1 | G2:q@5 F3+D4:q@5+1 F2:q@5 F3+D4:q@5+1 | E3:q@1 C3:q@3 E3:q@1 C3:q@3 | B2:q@5 F#3+A3:q@3+1 B2:q@3 D#3:q@1
+L: G3:q@1 D3:q@2 B2:q@3 G2:q@5 | C3:q@4 E3+G3:q@2+1 B2:q@5 G3:q@1 | D3:q@5 G3+B3:q@2+1 D3:q@5 F#3:q@3 | G2:q@5 D3:q@1 G2:q@5
+T: It's a long way to Tip-per-ar-y, it's a long way to go. It's a long way to Tip-per-ar-y, to the sweet-est girl I know.
+T: Good-bye, Pic-ca-dil-ly, fare-well, Leices-ter Square. It's a long, long way to Tip-per-ar-y, but my heart's right there.

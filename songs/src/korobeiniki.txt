@@ -1,0 +1,22 @@
+title: Korobeiniki (Russisches Volkslied)
+composer: Traditionell (Russland)
+category: Welt
+level: 3
+key: Am
+time: 4/4
+bpm: 120
+search: korobeiniki, korobuschka, korobushka, tetris melodie, russland, russisches volkslied, die hausierer, nekrassow, computerspiel
+sections: 4 4 4 4 4 4
+credit: Satz: eigene Bearbeitung nach der Volksweise
+R: E5:q@5 B4:e@2 C5:e@3 D5:q@4 C5:e@3 B4:e@2 | A4:q@1 A4:e@1 C5:e@3 E5:q@5 D5:e@4 C5:e@3 | B4:q.@2 C5:e@3 D5:q@4 E5:q@5 | C5:q@3 A4:q@1 A4:h@1
+R: D5:q.@2 F5:e@3 A5:q@5 G5:e@4 F5:e@3 | E5:q.@2 C5:e@1 E5:q@4 D5:e@3 C5:e@2 | B4:q@1 B4:e@1 C5:e@2 D5:q@3 E5:q@4 | C5:q@2 A4:q@1 A4:h@1
+R: E5:q@5 B4:e@2 C5:e@3 D5:q@4 C5:e@3 B4:e@2 | A4:q@1 A4:e@1 C5:e@3 E5:q@5 D5:e@4 C5:e@3 | B4:q.@2 C5:e@3 D5:q@4 E5:q@5 | C5:q@3 A4:q@1 A4:h@1
+R: D5:q.@2 F5:e@3 A5:q@5 G5:e@4 F5:e@3 | E5:q.@2 C5:e@1 E5:q@4 D5:e@3 C5:e@2 | B4:q@1 B4:e@1 C5:e@2 D5:q@3 E5:q@4 | C5:q@2 A4:q@1 A4:h@1
+R: G#4+E5:q@1+5 B4:e@3 C5:e@4 G#4+D5:q@2+5 C5:e@5 B4:e@4 | C4+A4:q@1+4 A4:e@1 C5:e@3 C5+E5:q@3+5 D5:e@4 C5:e@3 | G#4+B4:q.@1+2 C5:e@3 G#4+D5:q@1+4 G#4+E5:q@1+5 | A4+C5:q@3+5 C4+A4:q@1+5 C4+A4:h@1+5
+R: F4+D5:q.@1+5 F5:e@1 F5+A5:q@1+3 G5:e@2 F5:e@1 | G4+E5:q.@1+5 C5:e@3 G4+E5:q@1+5 D5:e@4 C5:e@3 | G#4+B4:q@1+3 B4:e@3 C5:e@4 G#4+D5:q@2+5 G#4+E5:q@2+5 | A4+C5:q@3+5 E4+A4:q@1+3 C4+E4+A4:h@1+2+5
+L: E3:h@4 G#3:h@2 | A3:h@1 E3:h@4 | G#3:h@2 E3:h@4 | A3:q@1 E3:q@2 A2:h@5
+L: D3:h@3 F3:h@1 | C3:h@4 G3:h@1 | E3:h@4 G#3:h@2 | A3:q@1 E3:q@2 A2:h@5
+L: E3:q@5 G#3+B3:q@3+1 E3:q@5 G#3+B3:q@3+1 | A2:q@5 E3+A3:q@4+1 A2:q@5 E3+A3:q@4+1 | E3:q@5 G#3+B3:q@3+1 E3:q@5 G#3+B3:q@3+1 | A2:q@5 E3+A3:q@4+1 A2:q@5 E3+A3:q@4+1
+L: D3:q@5 F3+A3:q@3+1 D3:q@5 F3+A3:q@3+1 | C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | E3:q@5 G#3+B3:q@3+1 E3:q@5 G#3+B3:q@3+1 | A2:q@5 E3+A3:q@4+1 A2:h@5
+L: E2:q@5 B2:q@2 E3:q@1 B2:q@4 | A2:q@5 E3:q@2 A3:q@1 E3:q@2 | E2:q@5 B2:q@2 E3:q@1 B2:q@4 | A2:q@5 E3:q@2 A3:q@1 E3:q@4
+L: D3:q@5 A3:q@1 D3:q@5 A3:q@1 | C3:q@5 G3:q@1 C3:q@5 G3:q@1 | E2:q@5 B2:q@2 E3:q@1 E2:q@5 | A2:q@3 E3:q@1 A2:h@3

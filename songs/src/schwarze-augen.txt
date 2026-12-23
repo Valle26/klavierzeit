@@ -1,0 +1,19 @@
+title: Schwarze Augen (Otschi tschornyje)
+composer: Florian Hermann (1879)
+category: Welt
+level: 3
+key: Am
+time: 3/4
+pickup: 2
+bpm: 116
+search: otschi tschornyje, ochi chyornye, dark eyes, russland, russische romanze, jazz manouche, django reinhardt, walzer, balalaika
+sections: 8 8 8 8
+credit: Satz: eigene Bearbeitung
+R: D#4:q@2 E4:q@3 | F4:h@4 E4:q@3 | r:q D#4:q@2 E4:q@3 | F4:h@4 E4:q@3 | r:q E4:q@1 A4:q@3 | A4:h@3 G#4:q@2 | r:q B4:q@3 B4:q@3 | B4:h@3 A4:q@2 | r:q C5:q@4 C5:q@4
+R: C5:h@4 B4:q@3 | r:q B4:q@3 B4:q@3 | B4:h@3 A4:q@2 | r:q D#4:q@2 E4:q@3 | F4:h@4 E4:q@3 | r:q C5:q@3 B4:q@2 | A4:h.@1~ | A4:q@1 D#5:q@2 E5:q@3
+R: D5+F5:h@2+4 E5:q@3 | r:q D#5:q@2 E5:q@3 | C5+F5:h@1+4 E5:q@3 | r:q E5:q@2 A5:q@5 | D5+A5:h@1+5 G#5:q@4 | r:q B5:q@5 B5:q@5 | D5+B5:h@1+5 A5:q@3 | r:q C6:q@5 C6:q@5
+R: F5+C6:h@1+5 B5:q@5 | r:q B5:q@5 B5:q@5 | E5+B5:h@1+5 A5:q@5 | r:q D#5:q@2 E5:q@3 | D5+F5:h@2+4 E5:q@3 | r:q C5:q@2 B4:q@1 | C4+E4+A4:h.@1+2+5~ | C4+E4+A4:q@1+2+5
+L: r:h | E3:q@5 B3:q@1 B3:q@1 | E3:q@5 G#3:q@3 B3:q@1 | A2:q@5 A3:q@1 A3:q@1 | A2:q@5 C3:q@3 E3:q@1 | B2:q@5 G#3+D4:q@4+1 G#3+D4:q@4+1 | E3:q@5 G#3+D4:q@4+1 G#3+D4:q@4+1 | F3:q@5 A3+C4:q@3+1 A3+C4:q@3+1 | F3:q@3 E3:q@4 F3:q@3
+L: D3:q@5 F3+B3:q@3+1 F3+B3:q@3+1 | D3:q@5 F3:q@3 B3:q@1 | C3:q@5 A3+C4:q@3+1 A3+C4:q@3+1 | A2:q@5 C3:q@3 E3:q@1 | E2:q@5 B2:q@2 G#3:q@1 | E3:q@5 G#3+D4:q@4+1 E3:q@5 | A2:q@5 C3:q@4 E3:q@2 | A3:q@1 r:h
+L: E2:e@5 B2:e@2 E3:e@1 G#3:e@3 B3:e@1 G#3:e@3 | E2:q@5 E3+G#3+B3:q@5+3+1 E3+G#3+B3:q@5+3+1 | A2:e@5 E3:e@2 A3:e@1 C4:e@3 E4:e@1 C4:e@3 | A2:q@5 E3+A3+C4:q@5+2+1 E3+A3+C4:q@5+2+1 | E2:e@5 B2:e@2 E3:e@1 G#3:e@3 B3:e@1 G#3:e@3 | E2:q@5 E3+G#3+B3:q@5+3+1 E3+G#3+B3:q@5+3+1 | F2:e@5 C3:e@2 F3:e@1 A3:e@3 C4:e@1 A3:e@3 | F2:q@5 F3+A3+C4:q@5+3+1 F3+A3+C4:q@5+3+1
+L: D3:e@5 F3:e@4 B3:e@2 D4:e@1 B3:e@2 F3:e@4 | D3:q@5 F3+B3+D4:q@5+2+1 F3+B3+D4:q@5+2+1 | A2:e@5 E3:e@2 A3:e@1 C4:e@3 E4:e@1 C4:e@3 | A2:q@5 E3+A3+C4:q@5+2+1 E3+A3+C4:q@5+2+1 | E2:e@5 B2:e@2 E3:e@1 G#3:e@3 B3:e@1 G#3:e@3 | E2:q@5 G#3+D4:q@4+1 E3:q@5 | A2:q@5 E3:q@2 A3:q@1 | A2:q@5

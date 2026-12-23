@@ -1,0 +1,23 @@
+title: What Shall We Do with the Drunken Sailor
+composer: Traditionell (Shanty, 19. Jh.)
+category: Welt
+level: 2
+key: Dm
+time: 4/4
+bpm: 138
+search: drunken sailor, betrunkener matrose, shanty, seemannslied, piraten, irland, what shall we do with a drunken sailor, hooray and up she rises, early in the morning
+sections: 4 4 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: A4:q@5 A4:e@5 A4:e@5 A4:q@5 A4:e@5 A4:e@5 | A4:q@5 D4:q@1 F4:q@2 A4:q@4 | G4:q@3 G4:e@3 G4:e@3 G4:q@3 G4:e@3 G4:e@3 | G4:q@3 C4:q@1 E4:q@2 G4:q@4 | A4:q@5 A4:e@2 A4:e@2 A4:q@2 A4:e@2 A4:e@2 | A4:q@2 B4:q@3 C5:q@4 D5:q@5 | C5:q@4 A4:q@2 G4:q@1 E4:q@2 | D4:h@1 D4:h@1
+R: A4:h@5 A4:q.@5 A4:e@5 | A4:q@5 D4:q@1 F4:q@3 A4:q@5 | G4:h@4 G4:q.@4 G4:e@4 | G4:q@4 C4:q@1 E4:q@2 G4:q@4
+R: A4:h@5 A4:q.@2 A4:e@2 | A4:q@2 B4:q@3 C5:q@4 D5:q@5 | C5:q@4 A4:q@2 G4:q@1 E4:q@2 | D4:h@1 D4:h@1
+R: F4+A4:q@3+5 A4:e@5 A4:e@5 F4+A4:q@3+5 A4:e@5 A4:e@5 | F4+A4:q@3+5 D4:q@1 F4:q@3 A4:q@5 | E4+G4:q@2+4 G4:e@4 G4:e@4 E4+G4:q@2+4 G4:e@4 G4:e@4 | E4+G4:q@2+4 C4:q@1 E4:q@2 G4:q@4
+R: F4+A4:q@3+5 A4:e@3 A4:e@3 F4+A4:q@1+3 A4:e@2 A4:e@2 | A4:q@2 B4:q@3 C5:q@4 D5:q@5 | C5:q@4 A4:q@2 G4:q@1 E4:q@2 | D4:q@1 A4:q@5 F4+A4+D5:h@1+2+5
+L: D3:q@5 F3+A3:q@3+1 A2:q@5 F3+A3:q@3+1 | D3:q@5 F3+A3:q@3+1 A2:q@5 F3+A3:q@3+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | D3:q@5 F3+A3:q@3+1 A2:q@5 F3+A3:q@3+1 | D3:q@5 F3:q@4 A3:q@2 B3:q@1 | A3+C4:q@3+1 A3+C4:q@3+1 C3+G3:q@5+1 C3+G3:q@5+1 | D3:q@5 A3:q@1 D3:h@5
+L: D3+A3:h@5+1 D3+A3:h@5+1 | D3:q@5 E3:q@4 F3:q@3 D3:q@5 | C3+G3:h@5+1 C3+G3:h@5+1 | C3:q@5 D3:q@4 E3:q@3 C3:q@5
+L: D3+A3:h@5+1 D3+A3:h@5+1 | D3:q@5 G3:q@3 A3:q@2 B3:q@1 | A3+C4:h@3+1 C3+G3:h@5+1 | D3:q@2 A2:q@5 D3:h@2
+L: D3:q@2 A3:q@1 D3:q@5 A3:q@1 | D3:q@5 A3:q@1 D3:q@5 A3:q@1 | C3:q@5 G3:q@1 C3:q@5 G3:q@1 | C3:q@5 G3:q@1 C3:q@5 G3:q@1
+L: D3:q@4 A3:q@1 D3:q@5 A3:q@1 | D3:q@5 G3:q@3 A3:q@2 B3:q@1 | A3+C4:q@3+1 A3+C4:q@3+1 C3+G3:q@5+1 C3+G3:q@5+1 | D3:q@1 A2:q@4 D2+A2:h@5+1
+T: What shall we do with the drun-ken sai-lor, what shall we do with the drun-ken sai-lor, what shall we do with the drun-ken sai-lor ear-ly in the mor-ning?
+T: Hoo-ray and up she ri-ses, hoo-ray and up she ri-ses, hoo-ray and up she ri-ses ear-ly in the mor-ning.
+T: Put him in the long-boat till he's so-ber, put him in the long-boat till he's so-ber, put him in the long-boat till he's so-ber, ear-ly in the mor-ning. _

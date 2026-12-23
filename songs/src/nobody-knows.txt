@@ -1,0 +1,20 @@
+title: Nobody Knows the Trouble I’ve Seen
+composer: Traditionell (Spiritual)
+category: Welt
+level: 3
+key: G
+time: 4/4
+bpm: 80
+search: nobody knows the trouble i've seen, spiritual, gospel, negro spiritual, louis armstrong, glory hallelujah, trost
+sections: 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: B4:e@5 D4:q@1 E4:e@2 G4:q.@3 A4:e@4 | B4:e@5 B4:e@5 B4:q@5 B4:h@5 | B4:e@5 D4:q@1 E4:e@2 G4:q.@4 G4:e@4 | E4:e@2 D4:e@1~ D4:h.@1
+R: B4:e@5 D4:q@1 E4:e@2 G4:q.@3 A4:e@4 | B4:e@5 B4:e@5 B4:q@5 A4:e@3 G4:q.@1 | D5:q.@5 G4:e@1 B4:e@3 A4:q@2 A4:e@2 | G4:w@1
+R: D4+B4:e@1+5 D4:q@1 E4:e@2 B3+G4:q.@1+4 A4:e@5 | D4+B4:e@1+5 B4:e@5 D4+B4:q@1+5 D4+B4:h@1+5 | D4+B4:e@1+5 D4:q@1 E4:e@2 B3+G4:q.@1+4 G4:e@4 | E4:e@2 D4:e@1~ D4:h.@1
+R: D4+B4:e@1+5 D4:q@1 E4:e@2 B3+G4:q.@1+4 A4:e@5 | D#4+B4:e@1+5 B4:e@5 D#4+B4:q@1+5 A4:e@3 E4+G4:q.@1+2 | G4+D5:q.@1+5 G4:e@1 E4+B4:e@1+5 C4+A4:q@1+5 A4:e@5 | B3+D4+G4:w@1+2+5
+L: G2:e@5 D3:e@2 G3:e@1 D3:e@4 C3:e@5 G3:e@1 E3:e@3 G3:e@1 | G2:e@5 D3:e@2 G3:e@1 D3:e@5 E3:e@4 G3:e@2 B3:e@1 G3:e@2 | G2:e@5 D3:e@2 G3:e@1 D3:e@3 C3:e@4 E3:e@2 G3:e@1 E3:e@2 | B2:e@5 D3:e@3 G3:e@2 D3:e@5 D3:e@5 F#3:e@3 C4:e@1 F#3:e@3
+L: G2:e@5 D3:e@2 G3:e@1 D3:e@4 C3:e@5 G3:e@1 E3:e@3 G3:e@1 | B2:e@5 D3:e@3 G3:e@1 D3:e@4 E3:e@3 G3:e@2 B3:e@1 G3:e@2 | C3:e@5 E3:e@4 G3:e@2 C4:e@1 D3:e@5 F#3:e@3 C4:e@1 F#3:e@3 | G2:e@5 D3:e@2 G3:e@1 A3:e@4 B3:h@3
+L: G2:q@5 G3:q@1 C3:q@5 E3+G3:q@3+1 | G2:q@5 D3+G3:q@5+2 E3:q@4 G3+B3:q@2+1 | B2:q@5 D3+G3:q@3+1 C3:q@4 E3+G3:q@2+1 | G2:q@5 D3+B3:q@5+1 D3:q@5 F#3+C4:q@4+1
+L: G2:q@5 G3:q@1 C3:q@5 E3+G3:q@3+1 | B2:q@5 F#3+A3:q@4+2 E3:q@5 G3+B3:q@3+1 | C3:e@5 E3:e@3 G3:e@2 C4:e@1 D3:q@4 F#3:q@2 | C3+G3:h@5+1 G2+D3:h@5+1
+T: No-bod-y knows the trou-ble I've seen, no-bod-y knows my sor-row. No-bod-y knows the trou-ble I've seen, _ glo-ry, hal-le-lu-jah!
+T: No-bod-y knows the trou-ble I've seen, no-bod-y knows my sor-row. No-bod-y knows the trou-ble I've seen, _ glo-ry, hal-le-lu-jah!

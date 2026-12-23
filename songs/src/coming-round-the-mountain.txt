@@ -1,0 +1,20 @@
+title: She’ll Be Coming ’Round the Mountain
+composer: Traditionell (USA)
+category: Welt
+level: 2
+key: C
+time: 4/4
+pickup: 2
+bpm: 138
+search: she'll be coming round the mountain, von den blauen bergen kommen wir, cowboy, western, eisenbahn, lagerfeuer, englisch lernen, kinderlied
+sections: 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: G4:q@2 A4:q@3 | C5:q@5 C5:q@5 C5:q@5 C5:q@5 | A4:q@3 G4:q@2 E4:q@1 G4:q@2 | C5:w@5~ | C5:h@5 C5:q@1 D5:q@2
+R: E5:q@3 E5:q@3 E5:q@3 E5:q@3 | G5:q@5 E5:q@3 D5:q@2 C5:q@1 | D5:w@2~ | D5:h@2 G5:q@5 F5:q@4
+R: E5:q@3 E5:q@3 E5:q@3 E5:q@3 | D5:q@2 C5:q@1 C5:q@1 C5:q@4 | A4:q@2 A4:q@2 A4:q@2 A4:q@2 | D5:q@5 C5:q@4 B4:q@3 A4:q@2
+R: G4:q@1 G4:q@1 C5:q@3 D5:q@4 | E5:q@5 D5:q@4 A4:q@1 B4:q@2 | C5:w@3~ | C5:h@3
+L: r:h | C3:h@5 E3+G3:h@3+1 | C3:h@5 E3+G3:h@3+1 | C3:q@5 G3:q@2 A3:q@1 G3:q@2 | C3:q@2 G2:q@5 A2:q@4 B2:q@3
+L: C3:h@5 E3+G3:h@3+1 | C3:h@5 E3+G3:h@3+1 | G2:q@5 A2:q@4 B2:q@3 D3:q@1 | G2:h@5 F3+B3:h@4+1
+L: C3:h@5 E3+G3:h@3+1 | C3:h@5 Bb3:h@1 | F3:h@5 A3+C4:h@3+1 | D3:h@5 F#3+C4:h@4+1
+L: G3:q@2 C4:q@1 E3:q@3 C3:q@5 | D3:h@1 G2:h@5 | C3:q@2 G3:q@1 E3:q@3 G3:q@1 | C3+G3:h@5+1
+T: She'll be com-ing round the moun-tain when she comes, she'll be com-ing round the moun-tain when she comes, she'll be com-ing round the moun-tain, she'll be com-ing round the moun-tain, she'll be com-ing round the moun-tain when she comes.

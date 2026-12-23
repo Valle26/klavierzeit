@@ -1,0 +1,21 @@
+title: Bill Bailey, Won’t You Please Come Home
+composer: Hughie Cannon (1902)
+lyricist: Hughie Cannon
+category: Welt
+level: 3
+key: G
+time: 4/4
+bpm: 168
+search: bill bailey, dixieland, jazz, ragtime, louis armstrong, ella fitzgerald, new orleans, swing
+sections: 8 8 8 8
+credit: Satz: eigene Bearbeitung (Refrain)
+R: D4:q@1 E4:h@2 G4:q@1 | B4:q.@3 A#4:e@2 B4:q@3 D5:q@5 | D4:q@1 E4:h@2 G4:q@3 | B4:w@5 | D4:q@1 E4:h@2 G4:q@1 | B4:h@3 D5:h@5 | D5:q@5 F#4:h.@2~ | F#4:w@2
+R: D4:q@1 F#4:h@2 A4:q@3 | C5:q@4 B4:q@3 C5:q@4 D5:q@5 | D4:q@1 F#4:h@2 A4:q@3 | C5:w@5 | D4:q@1 F#4:h@2 A4:q@1 | D5:h@4 E5:h@5 | E5:q@5 B4:h.@3~ | B4:w@3
+R: D4:q@1 E4:h@2 G4:q@1 | B4:q.@3 A#4:e@2 B4:q@3 D5:q@5 | D4:q@1 E4:h@2 G4:q@3 | B4:h.@5 D4:q@1 | D4:q@1 D4:q@1 G4:q@2 B4:q@1 | D5:h@3 F5:h@5 | E5:w@4~ | E5:h.@4 G4:q@1
+R: G4:q@1 G4:h@1 G4:q@1 | A4:h@2 G4:h@1 | D5:q@4 D5:h@4 E5:q@5 | G#4+B4:h.@1+3 B4:q@3 | B4:q@3 A4:q@2 G#4:q@1 A4:q@2 | F#4+D5:h@1+5 F#4+B4:h@2+5 | G4:w@3~ | G4:q@3 D4+B4:q@1+5 B3+G4:h@1+5
+L: B2:q@5 D3+G3:q@3+1 D3:q@3 D3+G3:q@3+1 | G2:q@5 A2:q@4 B2:q@3 D3:q@1 | B2:q@5 D3+G3:q@3+1 D3:q@3 D3+G3:q@3+1 | G3:q@1 F#3:q@2 E3:q@3 D3:q@4 | B2:q@5 D3+G3:q@3+1 D3:q@3 D3+G3:q@3+1 | G2:q@5 G3+B3:q@3+1 G#2:q@5 G#3+B3:q@3+1 | A2:q@5 F#3+C4:q@4+1 D3:q@5 F#3+C4:q@4+1 | D3:q@1 C3:q@2 B2:q@3 A2:q@4
+L: D3:q@5 F#3+C4:q@4+1 A2:q@5 F#3+C4:q@4+1 | D3:q@5 E3:q@4 F#3:q@3 D3:q@5 | D3:q@5 F#3+C4:q@4+1 A2:q@5 F#3+C4:q@4+1 | D3:q@1 A2:q@4 B2:q@3 C3:q@2 | D3:q@5 F#3+C4:q@4+1 A2:q@5 F#3+C4:q@4+1 | D3:q@5 F#3+C4:q@4+1 D3:q@5 F#3+C4:q@4+1 | G2:q@5 D3+B3:q@5+1 D3:q@5 G3+B3:q@2+1 | G3:q@1 F#3:q@2 E3:q@3 D3:q@4
+L: B2:q@5 D3+G3:q@3+1 D3:q@3 D3+G3:q@3+1 | G2:q@5 A2:q@4 B2:q@3 D3:q@1 | B2:q@5 D3+G3:q@3+1 D3:q@3 D3+G3:q@3+1 | G2:q@5 D3+B3:q@5+1 D3:q@5 G3+B3:q@2+1 | B2:q@5 G3:q@1 G2:q@5 G3:q@1 | B2:q@5 G3+B3:q@3+1 B2:q@5 G#3+D4:q@4+1 | A2:q@5 E3+C4:q@5+1 G#2:q@5 E3+C4:q@5+1 | G2:q@5 E3+C4:q@5+1 A2:q@2 B2:q@1
+L: C3:q@5 E3+C4:q@5+1 G2:q@5 E3+C4:q@5+1 | C#3:q@5 E3+A3:q@3+2 C#3:q@5 E3+Bb3:q@3+1 | D3:q@5 G3+B3:q@2+1 B2:q@5 G3+B3:q@3+1 | E3:q@5 G#3+D4:q@4+1 B2:q@5 G#3+D4:q@4+1 | A2:q@5 G3+C#4:q@3+1 E3:q@5 G3+C#4:q@3+1 | D3:q@5 C4:q@1 D3:q@5 C4:q@1 | G2:q@5 B2:q@4 C3:q@3 C#3:q@2 | D3:q@1 D3:q@1 G2:h@5
+T: Won't you come home, Bill Bai-ley, won't you come home? She moans the whole day long. _ I'll do the cook-ing, dar-ling, I'll pay the rent, I know I've done you wrong. _
+T: 'Mem-ber that rain-y eve-ning I drove you out with noth-ing but a fine tooth comb? I know I'm to blame, well, ain't that a shame? Bill Bai-ley, won't you please come home? _ _

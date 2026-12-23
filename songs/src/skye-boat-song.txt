@@ -1,0 +1,26 @@
+title: Skye Boat Song
+composer: Traditionell (Schottland)
+lyricist: Harold Boulton
+category: Welt
+level: 3
+key: G
+time: 6/8
+bpm: 80
+search: outlander, titelmelodie, schottland, speed bonnie boat, sing me a song of a lass that is gone, isle of skye, bonnie prince charlie, wiegenlied
+sections: 4 4 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: D4:e.@1 E4:s@2 D4:e@1 G4:q@2 G4:s@2 G4:s@2 | A4:e.@3 B4:s@4 A4:e@3 D5:q.@5 | B4:e.@3 A4:s@2 B4:e@3 E4:q@1 E4:e@2 | D4:q.@1~ D4:q.@1
+R: D4:e.@1 E4:s@2 D4:e@1 G4:q@2 G4:e@2 | A4:e.@3 B4:s@4 A4:e@3 D5:q.@5 | B4:e.@3 A4:s@2 B4:e@3 E4:q@1 F#4:e@2 | G4:q.@3~ G4:q.@3
+R: B4:e.@5 G4:s@3 B4:e@5 B4:q.@5 | A4:e.@4 E4:s@1 A4:e@4 A4:q.@4 | G4:e.@3 E4:s@1 G4:e@3 G4:q@3 F#4:e@2 | E4:q.@1~ E4:q.@1
+R: B4:e.@5 G4:s@3 B4:e@5 B4:q.@5 | A4:e.@4 E4:s@1 A4:e@4 A4:q.@4 | G4:e.@3 E4:s@1 G4:e@3 G4:q@5 F#4:e@4 | E4:q.@3 D4:q.@2
+R: B3+D4:e.@1+2 E4:s@2 D4:e@1 D4+G4:q@1+3 G4:s@3 G4:s@3 | E4+A4:e.@1+4 B4:s@4 A4:e@3 F#4+D5:q.@1+5 | D4+B4:e.@1+5 A4:s@4 B4:e@5 C4+E4:q@1+2 E4:e@2 | B3+D4:q.@1+2~ B3+D4:q.@1+2
+R: B3+D4:e.@1+2 E4:s@2 D4:e@1 D4+G4:q@1+3 G4:e@3 | E4+A4:e.@1+4 B4:s@4 A4:e@3 F#4+D5:q.@1+5 | D4+B4:e.@1+5 A4:s@4 B4:e@5 C4+E4:q@1+2 C4+F#4:e@1+4 | B3+D4+G4:q.@1+2+5~ B3+D4+G4:q.@1+2+5
+L: G2:e@5 D3:e@2 G3:e@1 E3:e@5 B3:e@1 G3:e@3 | A2:e@5 E3:e@4 C4:e@1 D3:e@5 A3:e@2 F#3:e@3 | G2:e@5 D3:e@2 G3:e@1 C3:e@5 G3:e@1 E3:e@3 | D3:e@4 G3:e@2 B3:e@1 D3:e@5 A3:e@2 C4:e@1
+L: G2:e@5 D3:e@2 G3:e@1 E3:e@5 B3:e@1 G3:e@3 | A2:e@5 E3:e@4 C4:e@1 D3:e@5 A3:e@2 F#3:e@3 | G2:e@5 D3:e@2 G3:e@1 C3:e@4 D3:e@3 A3:e@1 | G2:e@5 D3:e@2 G3:e@3 B3:q.@1
+L: E3:e@5 G3:e@3 B3:e@1 E3:e@5 G3:e@3 B3:e@1 | A2:e@5 E3:e@2 C4:e@1 A2:e@5 E3:e@2 C4:e@1 | C3:e@5 G3:e@2 C4:e@1 B2:e@5 F#3:e@2 B3:e@1 | E3:e@5 G3:e@3 B3:e@1 E3:q.@5
+L: E3:e@5 G3:e@3 B3:e@1 E3:e@5 G3:e@3 B3:e@1 | A2:e@5 E3:e@2 C4:e@1 A2:e@5 E3:e@2 C4:e@1 | C3:e@5 G3:e@2 C4:e@1 B2:e@5 F#3:e@2 B3:e@1 | E3:e@5 G3:e@3 B3:e@1 D3:e@5 A3:e@2 C4:e@1
+L: G2:e@5 D3:e@2 G3:e@1 E3:e@3 G3:e@1 D3:e@2 | A2:e@5 E3:e@4 C4:e@1 D3:e@5 A3:e@2 F#3:e@3 | G2:e@5 D3:e@2 G3:e@1 C3:e@3 G3:e@1 C3:e@3 | G2:e@5 D3:e@2 G3:e@1 D3:e@2 C3:e@3 B2:e@4
+L: G2:e@5 D3:e@2 G3:e@1 E3:e@3 G3:e@1 D3:e@2 | A2:e@5 E3:e@4 C4:e@1 D3:e@5 A3:e@2 F#3:e@3 | G2:e@5 D3:e@2 G3:e@1 C3:e@3 D3:q@2 | G2:q.@5~ G2:q.@5
+T: Speed, bon-nie boat, like a bird on the wing; “On-ward,” the sail-ors cry. Car-ry the lad that's born to be king o-ver the sea to Skye.
+T: Loud the winds howl, loud the waves roar, thun-der-claps rend the air; baf-fled our foes stand on the shore, fol-low they will not dare. _
+T: Speed, bon-nie boat, like a bird on the wing; “On-ward,” the sail-ors cry. Car-ry the lad that's born to be king o-ver the sea to Skye.

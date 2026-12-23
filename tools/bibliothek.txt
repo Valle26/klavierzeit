@@ -1,13 +1,11 @@
 # Nummer | Kürzel | Titel | Komponist | Kategorie | Stufe | Viertel pro Minute | Suchwörter
 2734|entertainer-leicht|The Entertainer (leicht)|Scott Joplin|G|3|120|ragtime klavier der clou the sting filmmusik saloon eiswagen joplin
 2642|entertainer|The Entertainer|Scott Joplin|G|5|132|ragtime der clou the sting filmmusik saloon joplin original
-1142|auld-lang-syne|Auld Lang Syne|Schottische Volksweise|G|3|92|nehmt abschied brüder silvester neujahr abschied schottland robert burns should auld acquaintance be forgot
 654|joy-to-the-world|Joy to the World|Lowell Mason|W|4|88|freue dich welt weihnachtslied england amerika händel antioch
 4809|go-tell-it-on-the-mountain|Go, Tell It on the Mountain|Spiritual|W|4|104|gospel spiritual weihnachten go tell it komm sag es allen weiter
 4146|one-horse-open-sleigh|Jingle Bells (Urfassung von 1857)|James Lord Pierpont|W|4|100|one horse open sleigh jingle bells original schlitten weihnachten winter
 641|up-on-the-housetop|Up on the Housetop|Benjamin Hanby|W|2|112|weihnachtslied amerika nikolaus santa claus dach kinder
 5855|stars-and-stripes-forever|The Stars and Stripes Forever|John Philip Sousa|G|5|200|marsch amerika usa sousa zirkus parade unabhängigkeitstag
-597|down-by-the-riverside|Down by the Riverside|Spiritual|G|4|168|gospel spiritual study war no more dixieland jazz
 1320|mary-had-a-little-lamb|Mary Had a Little Lamb|Volksweise aus Amerika|Z|1|108|kinderlied englisch lamm schaf merrily we roll along anfänger
 973|bingo|Bingo|Volksweise aus England|Z|2|112|kinderlied englisch hund farmer there was a farmer had a dog
 4192|ich-steh-an-deiner-krippen-hier|Ich steh an deiner Krippen hier|Johann Sebastian Bach|W|3|76|krippe weihnachten choral paul gerhardt kirchenlied schemelli bwv 469

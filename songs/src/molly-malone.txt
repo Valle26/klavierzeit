@@ -1,0 +1,19 @@
+title: Molly Malone (Cockles and Mussels)
+composer: James Yorkston (1884) / traditionell
+category: Welt
+level: 2
+key: G
+time: 3/4
+pickup: 1
+bpm: 108
+search: cockles and mussels, in dublin's fair city, irland, dublin, irisch, pub, st. patrick's day, dubliners, alive alive oh
+sections: 8 8 8
+credit: Satz: eigene Bearbeitung
+R: D4:q@1 | G4:e@2 G4:q.@2 G4:q@2 | G4:e@2 B4:q.@4 G4:e@2 G4:e@2 | A4:q@3 A4:q@3 A4:q@3 | A4:e@3 C5:q.@5 A4:q@3 | B4:q@4 A4:q@3 G4:q@1 | D5:q@5 C5:q@4 B4:q@3 | B4:e@3 A4:q.@2~ A4:e@2 G4:e@1 | A4:h@2 D4:e@1 D4:e@1
+R: G4:q@2 G4:q@2 G4:q@2 | G4:e@2 B4:q.@4 G4:q@1 | A4:q@2 A4:q@2 A4:q@2 | A4:e@2 C5:q.@4 A4:e@2 A4:e@2 | B4:e@3 D5:q.@5 C5:q@4 | B4:e@3 D5:q.@5 C5:q@4 | B4:q.@3 G4:e@1 A4:q@3 | G4:h@2 D4:q@1
+R: G4:q.@2 G4:e@2 G4:q@2 | G4:e@2 B4:q.@4 G4:q@2 | A4:q.@3 A4:e@3 A4:q@3 | A4:e@3 C5:q.@5 A4:e@3 A4:e@3 | B4:e@4 G4+D5:q.@1+5 F#4+C5:q@1+4 | B4:e@3 G4+D5:q.@1+5 F#4+C5:q@2+5 | D4+B4:q.@1+5 G4:e@3 C4+A4:q@1+5 | B3+G4:h@1+4
+L: r:q | G2:q@5 D3+B3:q@5+1 D3+B3:q@5+1 | E3:q@5 G3+B3:q@3+1 G3+B3:q@3+1 | A2:q@5 E3+C4:q@5+1 E3+C4:q@5+1 | D3:q@5 F#3+C4:q@4+1 F#3+C4:q@4+1 | G2:q@5 D3+B3:q@5+1 D3+B3:q@5+1 | B2:q@5 G3+D4:q@5+1 G3+D4:q@5+1 | A2:q@5 G3+C#4:q@4+1 G3+C#4:q@4+1 | D3:q@3 E3:q@2 F#3:q@1
+L: G2:q@5 D3+B3:q@5+1 D3+B3:q@5+1 | E3:q@5 G3+B3:q@3+1 G3+B3:q@3+1 | A2:q@5 E3+C4:q@5+1 E3+C4:q@5+1 | D3:q@5 F#3+C4:q@4+1 F#3+C4:q@4+1 | G2:q@5 D3+B3:q@5+1 D3+B3:q@5+1 | E3:q@5 G3+B3:q@3+1 G3+B3:q@3+1 | D3:q@5 G3+B3:q@2+1 F#3+C4:q@4+1 | G2:q@5 D3:q@1 r:q
+L: G2:q@5 D3:q@2 B3:q@1 | E3:q@5 G3:q@3 B3:q@1 | A2:q@5 E3:q@2 C4:q@1 | D3:q@5 A3:q@1 C4:q@3 | G2:q@3 D3:q@5 B3:q@1 | E3:q@3 G3:q@1 C3:q@5 | D3:q@5 G3+B3:q@2+1 D3+F#3:q@5+3 | G2+D3:h@5+1
+T: In Dub-lin's fair ci-ty, where the girls are so pret-ty, I first set my eyes on sweet Mol-ly Ma-lone, as she wheeled her wheel-bar-row, through streets broad and nar-row, cry-ing cock-les and mus-sels, a-live, a-live, oh!
+T: A-live, a-live, oh, _ a-live, a-live, oh, _ cry-ing cock-les and mus-sels, a-live, a-live, oh!

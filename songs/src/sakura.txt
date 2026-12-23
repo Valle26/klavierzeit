@@ -1,0 +1,19 @@
+title: Sakura, Sakura (Kirschblüten)
+composer: Traditionell (Japan)
+category: Welt
+level: 1
+key: Am
+time: 4/4
+bpm: 84
+search: sakura sakura, kirschblüte, japan, koto, frühling, japanisch, hanami
+sections: 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: A4:q@2 A4:q@2 B4:h@3 | A4:q@2 A4:q@2 B4:h@3 | A4:q@2 B4:q@3 C5:q@4 B4:q@3 | A4:q@2 B4:e@3 A4:e@2 F4:h@1
+R: E4:q@4 C4:q@2 E4:q@4 F4:q@5 | E4:q@4 E4:e@4 C4:e@2 B3:h@1 | A4:q@3 B4:q@4 C5:q@5 B4:q@4 | A4:q@3 B4:e@4 A4:e@3 F4:h@1
+R: E4:q@4 C4:q@2 E4:q@4 F4:q@5 | E4:q@4 E4:e@4 C4:e@2 B3:h@1 | A4:q@4 A4:q@4 B4:h@5 | A4:q@4 A4:q@4 B4:h@5
+R: E4:q@1 F4:q@2 B4:e@5 A4:e@4 F4:q@2 | E4:w@1 | E4:q@1 F4:q@2 B4:e@5 A4:e@4 F4:q@2 | B3+E4:w@1+2
+L: A2:q@5 E3:q@2 A3:h@1 | A2:q@5 E3:q@2 A3:h@1 | F3:q@2 E3:q@3 C3:q@5 E3:q@3 | F3:q@1 C3:q@3 A2:h@5
+L: A2:h@5 C3:h@3 | A2:q@5 E3:q@1 E2:q@5 B2:q@2 | F3:q@1 E3:q@2 C3:q@4 E3:q@2 | F3:q@1 C3:q@3 A2:h@5
+L: A2:h@5 C3:h@3 | A2:q@5 E3:q@1 E2:q@5 B2:q@1 | A2:e@5 E3:e@2 A3:e@1 E3:e@2 E3:h@1 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 E3:h@1
+L: C3:q@2 A2:q@1 F2:h@3 | E2:e@5 B2:e@2 E3:e@1 F3:e@3 B3:h@1 | C3:q@1 A2:q@2 F2:h@4 | E2:q@5 B2:q@2 E3:q@1 r:q
+T: Sa-ku-ra, sa-ku-ra, ya-yo-i no so-ra _ wa, mi-wa-ta-su ka-gi-_-ri, ka-su-mi ka ku-mo _ ka, ni-o-i zo i-zu-_-ru, i-za-ya, i-za-ya, mi ni yu-_-ka-n, mi ni yu-_-ka-n.

@@ -1,0 +1,22 @@
+title: Glory, Glory, Hallelujah (Battle Hymn of the Republic)
+composer: Traditionell (USA, um 1856), William Steffe zugeschrieben
+lyricist: Julia Ward Howe
+category: Welt
+level: 3
+key: C
+time: 4/4
+pickup: 0.5
+bpm: 104
+search: glory glory hallelujah, john brown's body, mine eyes have seen the glory, fußball, stadion, gospel, amerika, marsch
+sections: 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: G4:e@4 | G4:e.@4 G4:s@4 G4:e.@4 F4:s@3 E4:e.@2 G4:s@1 C5:e.@3 D5:s@4 | E5:e.@5 E5:s@5 E5:e.@5 D5:s@4 C5:q@3 C5:e.@3 B4:s@2 | A4:e.@1 A4:s@1 A4:e.@1 B4:s@4 C5:e.@5 B4:s@4 C5:e.@5 A4:s@3 | G4:e.@2 A4:s@3 G4:e.@2 E4:s@1 G4:q@3 G4:e.@3 G4:s@3
+R: G4:e.@3 G4:s@3 G4:e.@3 F4:s@2 E4:e.@1 G4:s@1 C5:e.@2 D5:s@3 | E5:e.@4 E5:s@4 E5:e.@4 D5:s@3 C5:q@2 C5:q@2 | D5:q@3 D5:q@3 C5:q@2 B4:q@1 | C5:h.@2 r:q
+R: E4+G4:q.@1+3 F4:e@2 E4:e.@1 G4:s@2 C5:e.@4 D5:s@5 | G4+E5:h@1+5 E4+C5:h@1+5 | C4+A4:q.@1+4 B4:e@4 C5:e.@5 B4:s@4 C5:e.@5 A4:s@3 | E4+G4:h@1+3 C4+E4:h@1+2
+R: E4+G4:q.@2+4 F4:e@2 E4:e.@1 G4:s@2 C5:e.@4 D5:s@5 | G4+E5:h@1+5 E4+C5:q@1+5 C5:q@5 | F4+D5:q@1+5 F4+D5:q@1+5 E4+C5:q@1+5 D4+B4:q@1+4 | E4+C5:h.@1+5 r:e
+L: r:e | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 C3:q@5 E3:q@3 | F3:q@5 A3+C4:q@3+1 C3:q@5 A3:q@1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1
+L: C3:q@4 E3+G3:q@2+1 B2:q@5 D3+G3:q@3+1 | A2:q@5 E3+A3:q@4+1 A2:q@5 G3:q@5 | F3:q@1 D3:q@3 G3:q@1 G2:q@5 | C3:e@3 G3:e@1 E3:e@3 G3:e@1 C3:q@2 G2:q@5
+L: C3:e@2 G3:e@1 E3:e@3 G3:e@1 C3:e@5 G3:e@1 E3:e@3 G3:e@1 | C3:e@3 G3:e@1 E3:e@2 G3:e@1 C3:e@2 B2:e@1 A2:e@2 G2:e@3 | F2:e@5 C3:e@2 F3:e@1 C3:e@4 A3:e@1 F3:e@2 C3:e@5 F3:e@2 | C3:e@5 G3:e@1 E3:e@3 G3:e@1 C3:e@5 G3:e@1 E3:e@3 G3:e@1
+L: C3:e@5 G3:e@1 E3:e@3 G3:e@1 B2:e@5 G3:e@1 D3:e@3 G3:e@1 | A2:e@5 E3:e@2 A3:e@1 E3:e@2 A2:q@1 G2:q@2 | F2:q@5 D3:q@1 G2:q@5 G3:q@1 | C3:q@2 G2:q@5 C3:q@2 r:e
+T: Mine eyes have seen the glo-ry of the com-ing of the Lord; He is tramp-ling out the vin-tage where the grapes of wrath are stored; He hath loosed the fate-ful light-ning of His ter-ri-ble swift sword; His truth is march-ing on.
+T: Glo-ry, glo-ry, hal-le-lu-jah! Glo-ry, glo-ry, hal-le-lu-jah! Glo-ry, glo-ry, hal-le-lu-jah! His truth is march-ing on.
