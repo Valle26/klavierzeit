@@ -27,7 +27,8 @@ const WHO = {
   offe: 'Jacques Offenbach', ocar: 'Turlough O’Carolan', fost: 'Stephen Foster', trad: 'Volksweise',
 };
 // PDMX-Nummer | Kürzel | Titel | Komponist | Kategorie | Stufe | Viertel pro Minute | Suchwörter
-const PIECES = `
+// Weitere Stücke im selben Format stehen in tools/bibliothek.txt
+const PIECES = (`
 2374|menuett-g-dur-petzold|Menuett in G-Dur|petz|K|3|112|minuet g major bwv anh 114 bach notenbüchlein anna magdalena
 5646|menuett-g-moll-petzold|Menuett in g-Moll|petz|K|3|108|minuet g minor bwv anh 115 bach notenbüchlein anna magdalena
 1597|menuett-g-dur-anh116|Menuett in G-Dur (BWV Anh. 116)|amb|K|3|112|minuet g major bach notenbüchlein
@@ -233,7 +234,7 @@ const PIECES = `
 4939|il-est-ne|Il est né, le divin enfant|trad|W|3|108|frankreich noël
 2720|lulajze-jezuniu|Lulajże, Jezuniu|trad|W|2|88|polen wiegenlied kolęda
 4044|herbei-o-ihr-glaeubigen|Herbei, o ihr Gläubigen|John Francis Wade|W|2|100|adeste fideles o come all ye faithful
-`.trim().split('\n').map((l) => { const [id, slug, title, who, cat, level, bpm, search] = l.split('|'); return { id: +id, slug, title, composer: WHO[who] || who, category: CAT[cat], level: +level, bpm: +bpm, search }; });
+`.trim() + '\n' + readFileSync(new URL('bibliothek.txt', import.meta.url), 'utf8').trim()).split('\n').filter((l) => l && !l.startsWith('#')).map((l) => { const [id, slug, title, who, cat, level, bpm, search] = l.split('|'); return { id: +id, slug, title, composer: WHO[who] || who, category: CAT[cat], level: +level, bpm: +bpm, search }; });
 
 // Vorlagen ohne (oder mit falschem) Vorzeichen am Zeilenanfang: [Quinten, Moll]
 const KEY = { 765: [1, false], 3016: [1, false], 4458: [2, true], 4680: [1, true] };

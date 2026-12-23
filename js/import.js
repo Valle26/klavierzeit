@@ -15,7 +15,11 @@ export async function importFile(name, arrayBuffer, opts = {}) {
     if (!b.length) fail('Die Datei ist leer. Lade sie am besten noch einmal herunter.');
     const head = String.fromCharCode(...b.subarray(0, 4));
     if (head === 'MThd' || head === 'RIFF') return parseMidi(b, opts);
-    if (head.startsWith('PK')) return parseMusicXML(await readMxl(b), opts);
+    if (head.startsWith('PK')) {
+      const own = (e) => !/^(META-INF|__MACOSX)\//i.test(e.name) && !/(^|\/)\./.test(e.name), mid = zipEntries(b).filter(own).find((e) => /\.(midi?|kar)$/i.test(e.name)); // Läden packen MIDI-Dateien oft als ZIP
+      if (mid && !zipEntries(b).some((e) => own(e) && /\.(musicxml|xml|mxl)$/i.test(e.name))) return parseMidi(await zipRead(b, mid), { ...opts, fileTitle: mid.name.replace(/^.*[\\/]/, '').replace(/\.\w+$/, '').replace(/_+/g, ' ').trim() || fileTitle });
+      return parseMusicXML(await readMxl(b), opts);
+    }
     if (head === '%PDF') fail('Das ist eine PDF-Datei, also ein Bild der Noten. Ich brauche MusicXML (.musicxml, .mxl) oder MIDI (.mid). In MuseScore findest du das unter „Datei – Exportieren“.');
     const xml = decodeText(b);
     if (/^\s*(<\?xml|<!DOCTYPE|<!--|<score-)/i.test(xml)) return parseMusicXML(xml, opts);
@@ -294,7 +298,7 @@ export function parseMidi(buf, opts = {}) {
   }
   const playing = tracks.flatMap((tr) => { const by = new Map(); for (const n of tr.notes) { if (n.ch === 9) continue; const k = format === 0 ? n.ch : 0; if (!by.has(k)) by.set(k, { name: tr.name, program: tr.programs[n.ch] ?? 0, notes: [] }); by.get(k).notes.push(n); } return [...by.values()]; });
   if (!playing.length) fail('In dieser MIDI-Datei stehen keine Töne.');
-  let { notes, hint, split } = midiHands(playing); if (hint) report.push(hint);
+  let { notes, hint, split } = midiHands(playing, sigs); if (hint) report.push(hint);
 
   // Raster: je Viertel Sechzehntel oder Triolen
   const beatsMap = new Map(); for (const n of notes) { const k = Math.floor(n.t + 0.06); if (!beatsMap.has(k)) beatsMap.set(k, []); beatsMap.get(k).push(n.t - k); }
@@ -350,10 +354,12 @@ function readTrack(b, p, end, ppq, g) {
   return { name, notes, programs };
 }
 
-function midiHands(tr) {
+function midiHands(tr, sigs = []) {
   const avg = (x) => mean(x.notes.map((n) => n.m)), take = (x, h) => x.notes.map((n) => ({ ...n, h }));
   const L = tr.find((x) => /\b(left|links?|lh|l\.h\.|bass clef|linke hand)\b/i.test(x.name)), R = tr.find((x) => x !== L && /\b(right|rechts?|rh|r\.h\.|treble|rechte hand)\b/i.test(x.name));
   if (L && R) return { notes: [...take(R, 'r'), ...take(L, 'l')], hint: tr.length > 2 ? 'Nur die Klavierspuren wurden übernommen.' : '' };
+  // Ganze Band: aus Melodie, Bass und Akkorden wird ein einfacher Klaviersatz
+  if (tr.length > 2) { const m = melodyTrack(tr), rest = tr.filter((x) => x !== m); if (m) { const l = accompany(m, rest, sigs); if (l.length) return { notes: [...tune(m), ...l], hint: 'Aus der ganzen Band habe ich einen einfachen Klaviersatz gemacht: rechts die Melodie, links die Akkorde.' }; } }
   let use = tr; const keys = tr.filter((x) => x.program <= 7);
   if (tr.length > 2 && keys.length && keys.length < tr.length) use = keys;
   const hint = use.length < tr.length ? 'Nur die Klavierspuren wurden übernommen.' : '';
@@ -361,6 +367,47 @@ function midiHands(tr) {
   if (use.length <= 2) return { notes: use.flatMap((x) => take(x)), hint, split: true };
   const named = use.find((x) => /melod|vocal|voice|gesang|lead|sing/i.test(x.name)), top = named || use.reduce((a, x) => (avg(x) > avg(a) ? x : a)), low = use.filter((x) => x !== top).reduce((a, x) => (avg(x) < avg(a) ? x : a));
   return { notes: [...take(top, 'r'), ...take(low, 'l')], hint: 'Viele Instrumente: Ich habe die Melodie nach rechts und die tiefste Stimme nach links gelegt.' };
+}
+
+const SUNG = /melod|vocal|voice|voc\b|vox|gesang|stimme|lead|sing/i, BACK = /back|chor|choir|harmon|2nd|zweite/i;
+/** Die Spur mit der Gesangsmelodie: am Namen erkannt, sonst an Lage, Einstimmigkeit und dem üblichen Kanal 4 */
+function melodyTrack(tr) {
+  const end = Math.max(...tr.flatMap((x) => x.notes.map((n) => n.t + n.d)));
+  const rate = (x) => {
+    if (x.notes.length < 8) return -9; const a = mean(x.notes.map((n) => n.m)), on = new Set(x.notes.map((n) => n.t.toFixed(2))).size, solo = on / x.notes.length, there = new Set(x.notes.map((n) => Math.floor(n.t / 4))).size / Math.max(1, end / 4);
+    return (SUNG.test(x.name) && !BACK.test(x.name) ? 4 : 0) - (/bass|drum|pad|string|guit|chord|akkord/i.test(x.name) ? 2 : 0) + (x.notes[0].ch === 3 ? 1.2 : 0) + solo * 2 + Math.min(1, there * 1.4) - Math.abs(a - 69) / 9 - (x.program >= 32 && x.program < 40 ? 4 : 0) - (x.program >= 88 && x.program < 104 ? 1 : 0);
+  };
+  const best = tr.map((x) => [rate(x), x]).sort((a, b) => b[0] - a[0])[0]; return best[0] > 1.2 ? best[1] : null;
+}
+/** Nur die oberste Stimme, in eine Lage gebracht, in der die rechte Hand bequem liegt */
+function tune(m) {
+  const top = new Map(); for (const n of [...m.notes].sort((a, b) => a.t - b.t || b.m - a.m)) { const k = Math.round(n.t * 8); if (!top.has(k)) top.set(k, n); }
+  const line = [...top.values()].sort((a, b) => a.t - b.t), sh = 12 * Math.round((71 - mean(line.map((n) => n.m))) / 12);
+  return line.map((n, i) => ({ ...n, m: n.m + sh, d: Math.min(n.d, (line[i + 1]?.t ?? 1e9) - n.t), h: 'r' }));
+}
+const TRIADS = [[0, 4, 7], [0, 3, 7], [0, 3, 6], [0, 5, 7]];
+/** Je halbem Takt der Akkord der Band, gebrochen in Vierteln: Grundton, Quinte, Terz, Quinte */
+function accompany(m, rest, sigs) {
+  const all = rest.flatMap((x) => x.notes), low = rest.reduce((a, x) => (mean(x.notes.map((n) => n.m)) < mean(a.notes.map((n) => n.m)) ? x : a)), end = Math.max(...m.notes.map((n) => n.t + n.d)), ss = [...sigs].sort((a, b) => a.t - b.t);
+  const chord = (a, b) => {
+    const w = new Array(12).fill(0), add = (n, f) => { const d = Math.min(b, n.t + n.d) - Math.max(a, n.t); if (d > 0.02) w[n.m % 12] += Math.min(d, 1.5) * f; }; for (const n of all) add(n, 1); for (const n of m.notes) add(n, 0.3);
+    const sum = w.reduce((x, y) => x + y, 0); if (sum < 0.4) return null; const deep = low.notes.filter((n) => n.t < b - 0.05 && n.t + n.d > a + 0.05).sort((x, y) => Math.abs(x.t - a) - Math.abs(y.t - a) || x.m - y.m)[0]?.m % 12; let best = null;
+    for (let root = 0; root < 12; root++) TRIADS.forEach((t, k) => { const v = t.reduce((x, i) => x + w[(root + i) % 12], 0) / sum + (deep === root ? 0.28 : 0) - (k > 1 ? 0.12 : 0) - (t.some((i) => !w[(root + i) % 12]) ? 0.15 : 0); if (!best || v > best.v) best = { v, root, t }; });
+    return best;
+  };
+  const out = []; let old = 45, prev = null;
+  for (let t = 0, i = 0, no = 0; t < end - EPS && no < 5000; no++) {
+    while (ss[i + 1] && ss[i + 1].t <= t + 0.05) i++; const s = ss[i] && ss[i].t <= t + 0.05 ? ss[i] : { n: 4, d: 4 }, len = s.n * 4 / s.d, beat = s.d === 8 && s.n % 3 === 0 ? 1.5 : s.d === 2 ? 2 : 1, beats = Math.max(1, Math.round(len / beat)), part = beats === 4 ? 2 : beats;
+    for (let k = 0; k < beats; k += part) {
+      const a = t + k * beat, c = chord(a, a + part * beat) || (a + part * beat <= end ? prev : null); if (!c) continue;
+      let root = 36 + c.root; for (const r of [36 + c.root, 48 + c.root]) if (r >= 38 && r <= 53 && (Math.abs(r - old) < Math.abs(root - old) || root < 38)) root = r;
+      const same = prev && prev.root === c.root && prev.t === c.t && k > 0, tones = same ? [c.t[1], c.t[2]] : [0, c.t[2], c.t[1]]; old = root; prev = c;
+      if (a + part * beat > end - EPS && k + part >= beats) { for (const x of same ? [0, 7] : [0, c.t[2]]) out.push({ t: a, d: part * beat, m: root + x, h: 'l' }); continue; }
+      for (let q = 0; q < part; q++) out.push({ t: a + q * beat, d: beat, m: root + tones[q % tones.length], h: 'l' });
+    }
+    t += len;
+  }
+  return out;
 }
 
 // Wandernder Trennpunkt: jede Gruppe wird dort geteilt, wo beide Hände bequem und nah an ihrer letzten Lage bleiben

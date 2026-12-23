@@ -8,7 +8,7 @@ if (D === 'docs') writeFileSync('docs/.nojekyll', '');
 mkdirSync(`${D}/songs`); const index = JSON.parse(readFileSync('songs/index.json', 'utf8')); let pack = {}, size = 0, no = 1;
 const put = () => { if (size) writeFileSync(`${D}/songs/paket-${no++}.json`, JSON.stringify(pack)); pack = {}; size = 0; };
 for (const m of index) { const s = readFileSync(`songs/${m.id}.json`, 'utf8'); if (size + s.length > 120000) put(); pack[m.id] = JSON.parse(s); size += s.length; m.pack = `paket-${no}`; }
-cpSync('songs/erkennung', `${D}/songs/erkennung`, { recursive: true }); cpSync('songs/LIBRARY-CREDITS.md', `${D}/songs/QUELLEN.txt`); put(); writeFileSync(`${D}/songs/index.json`, JSON.stringify(index));
+cpSync('songs/erkennung', `${D}/songs/erkennung`, { recursive: true }); cpSync('songs/pop.json', `${D}/songs/pop.json`); cpSync('songs/LIBRARY-CREDITS.md', `${D}/songs/QUELLEN.txt`); put(); writeFileSync(`${D}/songs/index.json`, JSON.stringify(index));
 // Offline-Vorrat: alles, was die App laden kann, mit einer Fassung aus dem Inhalt
 const list = readdirSync(D, { recursive: true, withFileTypes: true }).filter((x) => x.isFile()).map((x) => `${x.parentPath}/${x.name}`.slice(D.length + 1)).filter((f) => !/^(sw\.js|\..*|.*OFL.*)$/.test(f)).sort();
 const hash = createHash('sha256'); for (const f of list) hash.update(f).update(readFileSync(`${D}/${f}`)); const sw = readFileSync('tools/sw.js', 'utf8'); hash.update(sw);

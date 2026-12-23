@@ -1,0 +1,1796 @@
+[
+{
+"t": "Clocks",
+"k": "Coldplay",
+"s": "treibend",
+"w": "uhren klavier intro"
+},
+{
+"t": "The Scientist",
+"k": "Coldplay",
+"s": "ballade",
+"w": "nobody said it was easy"
+},
+{
+"t": "Fix You",
+"k": "Coldplay",
+"s": "ballade",
+"w": "lights will guide you home trost"
+},
+{
+"t": "Viva la Vida",
+"k": "Coldplay",
+"s": "treibend",
+"w": "glocken streicher"
+},
+{
+"t": "Yellow",
+"k": "Coldplay",
+"s": "ballade",
+"w": "look at the stars sterne"
+},
+{
+"t": "Paradise",
+"k": "Coldplay",
+"s": "treibend",
+"w": "paradies"
+},
+{
+"t": "A Sky Full of Stars",
+"k": "Coldplay",
+"s": "treibend",
+"w": "avicii sterne himmel"
+},
+{
+"t": "Someone Like You",
+"k": "Adele",
+"s": "ballade",
+"w": "liebeskummer"
+},
+{
+"t": "Hello",
+"k": "Adele",
+"s": "ballade",
+"w": "hallo"
+},
+{
+"t": "Set Fire to the Rain",
+"k": "Adele",
+"s": "ballade",
+"w": "feuer regen"
+},
+{
+"t": "Rolling in the Deep",
+"k": "Adele",
+"s": "treibend",
+"w": "soul"
+},
+{
+"t": "Make You Feel My Love",
+"k": "Adele",
+"s": "ballade",
+"w": "bob dylan"
+},
+{
+"t": "Skyfall",
+"k": "Adele",
+"s": "melancholisch",
+"w": "james bond film 007"
+},
+{
+"t": "Easy on Me",
+"k": "Adele",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Perfect",
+"k": "Ed Sheeran",
+"s": "walzer",
+"w": "hochzeit hochzeitslied"
+},
+{
+"t": "Thinking Out Loud",
+"k": "Ed Sheeran",
+"s": "ballade",
+"w": "hochzeit hochzeitslied"
+},
+{
+"t": "Skinny Love",
+"k": "Birdy",
+"s": "melancholisch",
+"w": "bon iver"
+},
+{
+"t": "If I Ain’t Got You",
+"k": "Alicia Keys",
+"s": "walzer",
+"w": "soul"
+},
+{
+"t": "Fallin’",
+"k": "Alicia Keys",
+"s": "melancholisch",
+"w": "falling soul"
+},
+{
+"t": "No One",
+"k": "Alicia Keys",
+"s": "ballade",
+"w": "soul"
+},
+{
+"t": "All of Me",
+"k": "John Legend",
+"s": "ballade",
+"w": "hochzeit hochzeitslied"
+},
+{
+"t": "When I Was Your Man",
+"k": "Bruno Mars",
+"s": "ballade",
+"w": "liebeskummer"
+},
+{
+"t": "Just the Way You Are",
+"k": "Bruno Mars",
+"s": "froehlich",
+"w": "amazing"
+},
+{
+"t": "Die with a Smile",
+"k": "Lady Gaga & Bruno Mars",
+"s": "walzer",
+"w": "duett"
+},
+{
+"t": "Shallow",
+"k": "Lady Gaga & Bradley Cooper",
+"s": "ballade",
+"w": "a star is born film duett"
+},
+{
+"t": "Always Remember Us This Way",
+"k": "Lady Gaga",
+"s": "ballade",
+"w": "a star is born film"
+},
+{
+"t": "A Thousand Miles",
+"k": "Vanessa Carlton",
+"s": "treibend",
+"w": "klavier intro"
+},
+{
+"t": "A Thousand Years",
+"k": "Christina Perri",
+"s": "walzer",
+"w": "twilight film hochzeit"
+},
+{
+"t": "Apologize",
+"k": "OneRepublic",
+"s": "melancholisch",
+"w": "timbaland"
+},
+{
+"t": "Counting Stars",
+"k": "OneRepublic",
+"s": "treibend",
+"w": "sterne"
+},
+{
+"t": "Stay with Me",
+"k": "Sam Smith",
+"s": "ballade",
+"w": "gospel"
+},
+{
+"t": "Someone You Loved",
+"k": "Lewis Capaldi",
+"s": "ballade",
+"w": "liebeskummer"
+},
+{
+"t": "What Was I Made For?",
+"k": "Billie Eilish",
+"s": "ballade",
+"w": "barbie film"
+},
+{
+"t": "No Time to Die",
+"k": "Billie Eilish",
+"s": "melancholisch",
+"w": "james bond film 007 keine zeit zu sterben"
+},
+{
+"t": "Drivers License",
+"k": "Olivia Rodrigo",
+"s": "ballade",
+"w": "liebeskummer führerschein"
+},
+{
+"t": "Love Story",
+"k": "Taylor Swift",
+"s": "froehlich",
+"w": "romeo juliet"
+},
+{
+"t": "Flowers",
+"k": "Miley Cyrus",
+"s": "treibend",
+"w": "blumen"
+},
+{
+"t": "Chandelier",
+"k": "Sia",
+"s": "treibend",
+"w": ""
+},
+{
+"t": "Snowman",
+"k": "Sia",
+"s": "walzer",
+"w": "weihnachten schneemann winter"
+},
+{
+"t": "Stay",
+"k": "Rihanna feat. Mikky Ekko",
+"s": "ballade",
+"w": "duett"
+},
+{
+"t": "Diamonds",
+"k": "Rihanna",
+"s": "treibend",
+"w": "diamanten"
+},
+{
+"t": "Halo",
+"k": "Beyoncé",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Hallelujah",
+"k": "Leonard Cohen",
+"s": "walzer",
+"w": "halleluja jeff buckley shrek hochzeit trauer"
+},
+{
+"t": "Let Her Go",
+"k": "Passenger",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "Another Love",
+"k": "Tom Odell",
+"s": "melancholisch",
+"w": "klavier"
+},
+{
+"t": "Take Me to Church",
+"k": "Hozier",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "Summertime Sadness",
+"k": "Lana Del Rey",
+"s": "melancholisch",
+"w": "sommer"
+},
+{
+"t": "Video Games",
+"k": "Lana Del Rey",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "Somebody That I Used to Know",
+"k": "Gotye feat. Kimbra",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "Demons",
+"k": "Imagine Dragons",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Wake Me Up",
+"k": "Avicii",
+"s": "treibend",
+"w": "aloe blacc"
+},
+{
+"t": "Blinding Lights",
+"k": "The Weeknd",
+"s": "treibend",
+"w": ""
+},
+{
+"t": "Sign of the Times",
+"k": "Harry Styles",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Dancing on My Own",
+"k": "Calum Scott",
+"s": "ballade",
+"w": "robyn"
+},
+{
+"t": "Bad Day",
+"k": "Daniel Powter",
+"s": "froehlich",
+"w": ""
+},
+{
+"t": "Don’t Know Why",
+"k": "Norah Jones",
+"s": "ballade",
+"w": "jazz"
+},
+{
+"t": "Mad World",
+"k": "Gary Jules",
+"s": "melancholisch",
+"w": "tears for fears donnie darko film"
+},
+{
+"t": "My Immortal",
+"k": "Evanescence",
+"s": "melancholisch",
+"w": "trauer"
+},
+{
+"t": "Numb",
+"k": "Linkin Park",
+"s": "treibend",
+"w": "rock"
+},
+{
+"t": "Boulevard of Broken Dreams",
+"k": "Green Day",
+"s": "melancholisch",
+"w": "rock"
+},
+{
+"t": "Chasing Cars",
+"k": "Snow Patrol",
+"s": "ballade",
+"w": "grey's anatomy"
+},
+{
+"t": "Somewhere Only We Know",
+"k": "Keane",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "You’re Beautiful",
+"k": "James Blunt",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Angels",
+"k": "Robbie Williams",
+"s": "ballade",
+"w": "engel"
+},
+{
+"t": "Back for Good",
+"k": "Take That",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "You Raise Me Up",
+"k": "Josh Groban",
+"s": "ballade",
+"w": "westlife secret garden trauer hochzeit"
+},
+{
+"t": "Time to Say Goodbye",
+"k": "Andrea Bocelli & Sarah Brightman",
+"s": "ballade",
+"w": "con te partirò abschied trauer"
+},
+{
+"t": "My Heart Will Go On",
+"k": "Céline Dion",
+"s": "ballade",
+"w": "titanic film"
+},
+{
+"t": "I Will Always Love You",
+"k": "Whitney Houston",
+"s": "ballade",
+"w": "bodyguard dolly parton film"
+},
+{
+"t": "Hero",
+"k": "Mariah Carey",
+"s": "ballade",
+"w": "held"
+},
+{
+"t": "All I Want for Christmas Is You",
+"k": "Mariah Carey",
+"s": "froehlich",
+"w": "weihnachten"
+},
+{
+"t": "Last Christmas",
+"k": "Wham!",
+"s": "froehlich",
+"w": "weihnachten george michael"
+},
+{
+"t": "Driving Home for Christmas",
+"k": "Chris Rea",
+"s": "froehlich",
+"w": "weihnachten"
+},
+{
+"t": "Happy Xmas (War Is Over)",
+"k": "John Lennon & Yoko Ono",
+"s": "walzer",
+"w": "weihnachten frieden"
+},
+{
+"t": "Imagine",
+"k": "John Lennon",
+"s": "ballade",
+"w": "beatles frieden"
+},
+{
+"t": "Let It Be",
+"k": "The Beatles",
+"s": "ballade",
+"w": "trost"
+},
+{
+"t": "Yesterday",
+"k": "The Beatles",
+"s": "melancholisch",
+"w": "gestern"
+},
+{
+"t": "Hey Jude",
+"k": "The Beatles",
+"s": "ballade",
+"w": "na na na"
+},
+{
+"t": "Here Comes the Sun",
+"k": "The Beatles",
+"s": "froehlich",
+"w": "sonne george harrison"
+},
+{
+"t": "Eleanor Rigby",
+"k": "The Beatles",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "All You Need Is Love",
+"k": "The Beatles",
+"s": "froehlich",
+"w": "liebe hochzeit"
+},
+{
+"t": "Bohemian Rhapsody",
+"k": "Queen",
+"s": "ballade",
+"w": "rock freddie mercury mama"
+},
+{
+"t": "We Are the Champions",
+"k": "Queen",
+"s": "walzer",
+"w": "fußball sieg rock"
+},
+{
+"t": "Don’t Stop Me Now",
+"k": "Queen",
+"s": "treibend",
+"w": "rock"
+},
+{
+"t": "Love of My Life",
+"k": "Queen",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Who Wants to Live Forever",
+"k": "Queen",
+"s": "melancholisch",
+"w": "highlander film"
+},
+{
+"t": "Your Song",
+"k": "Elton John",
+"s": "ballade",
+"w": "moulin rouge"
+},
+{
+"t": "Candle in the Wind",
+"k": "Elton John",
+"s": "ballade",
+"w": "lady diana trauer kerze"
+},
+{
+"t": "Rocket Man",
+"k": "Elton John",
+"s": "ballade",
+"w": "rakete"
+},
+{
+"t": "I’m Still Standing",
+"k": "Elton John",
+"s": "treibend",
+"w": "sing film"
+},
+{
+"t": "Can You Feel the Love Tonight",
+"k": "Elton John",
+"s": "ballade",
+"w": "könig der löwen disney film kann es wirklich liebe sein"
+},
+{
+"t": "Circle of Life",
+"k": "Elton John",
+"s": "ballade",
+"w": "könig der löwen disney film ewiger kreis"
+},
+{
+"t": "Piano Man",
+"k": "Billy Joel",
+"s": "walzer",
+"w": "mundharmonika"
+},
+{
+"t": "She’s Always a Woman",
+"k": "Billy Joel",
+"s": "walzer",
+"w": ""
+},
+{
+"t": "Honesty",
+"k": "Billy Joel",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Dancing Queen",
+"k": "ABBA",
+"s": "treibend",
+"w": "mamma mia"
+},
+{
+"t": "The Winner Takes It All",
+"k": "ABBA",
+"s": "melancholisch",
+"w": "mamma mia"
+},
+{
+"t": "Mamma Mia",
+"k": "ABBA",
+"s": "treibend",
+"w": "musical film"
+},
+{
+"t": "Thank You for the Music",
+"k": "ABBA",
+"s": "froehlich",
+"w": "danke für die lieder mamma mia"
+},
+{
+"t": "I Have a Dream",
+"k": "ABBA",
+"s": "ballade",
+"w": "ich hab einen traum mamma mia"
+},
+{
+"t": "Chiquitita",
+"k": "ABBA",
+"s": "froehlich",
+"w": ""
+},
+{
+"t": "Money, Money, Money",
+"k": "ABBA",
+"s": "treibend",
+"w": "geld mamma mia"
+},
+{
+"t": "Super Trouper",
+"k": "ABBA",
+"s": "treibend",
+"w": "mamma mia"
+},
+{
+"t": "Waterloo",
+"k": "ABBA",
+"s": "treibend",
+"w": "eurovision grand prix"
+},
+{
+"t": "Hello",
+"k": "Lionel Richie",
+"s": "ballade",
+"w": "hallo is it me you're looking for"
+},
+{
+"t": "Against All Odds",
+"k": "Phil Collins",
+"s": "ballade",
+"w": "take a look at me now film"
+},
+{
+"t": "In the Air Tonight",
+"k": "Phil Collins",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "Another Day in Paradise",
+"k": "Phil Collins",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "You’ll Be in My Heart",
+"k": "Phil Collins",
+"s": "ballade",
+"w": "tarzan disney film dir gehört mein herz"
+},
+{
+"t": "Tears in Heaven",
+"k": "Eric Clapton",
+"s": "melancholisch",
+"w": "trauer himmel"
+},
+{
+"t": "Wonderful Tonight",
+"k": "Eric Clapton",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Fields of Gold",
+"k": "Sting",
+"s": "ballade",
+"w": "eva cassidy"
+},
+{
+"t": "Shape of My Heart",
+"k": "Sting",
+"s": "melancholisch",
+"w": "léon der profi film"
+},
+{
+"t": "Every Breath You Take",
+"k": "The Police",
+"s": "ballade",
+"w": "sting"
+},
+{
+"t": "With or Without You",
+"k": "U2",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Everybody Hurts",
+"k": "R.E.M.",
+"s": "walzer",
+"w": "trost"
+},
+{
+"t": "Losing My Religion",
+"k": "R.E.M.",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "Nothing Else Matters",
+"k": "Metallica",
+"s": "walzer",
+"w": "rock ballade"
+},
+{
+"t": "November Rain",
+"k": "Guns N’ Roses",
+"s": "ballade",
+"w": "rock"
+},
+{
+"t": "Stairway to Heaven",
+"k": "Led Zeppelin",
+"s": "ballade",
+"w": "rock himmel"
+},
+{
+"t": "Hotel California",
+"k": "Eagles",
+"s": "melancholisch",
+"w": "rock"
+},
+{
+"t": "Wind of Change",
+"k": "Scorpions",
+"s": "ballade",
+"w": "wende mauerfall pfeifen"
+},
+{
+"t": "Still Loving You",
+"k": "Scorpions",
+"s": "ballade",
+"w": "rock"
+},
+{
+"t": "The Final Countdown",
+"k": "Europe",
+"s": "treibend",
+"w": "rock"
+},
+{
+"t": "Africa",
+"k": "Toto",
+"s": "ballade",
+"w": "afrika"
+},
+{
+"t": "Don’t Stop Believin’",
+"k": "Journey",
+"s": "treibend",
+"w": "glee rock"
+},
+{
+"t": "Take On Me",
+"k": "a-ha",
+"s": "treibend",
+"w": "achtziger"
+},
+{
+"t": "How Deep Is Your Love",
+"k": "Bee Gees",
+"s": "ballade",
+"w": "saturday night fever film"
+},
+{
+"t": "You’ve Got a Friend",
+"k": "Carole King",
+"s": "ballade",
+"w": "james taylor freundschaft"
+},
+{
+"t": "Lean on Me",
+"k": "Bill Withers",
+"s": "ballade",
+"w": "freundschaft"
+},
+{
+"t": "Stand by Me",
+"k": "Ben E. King",
+"s": "froehlich",
+"w": "film"
+},
+{
+"t": "Unchained Melody",
+"k": "The Righteous Brothers",
+"s": "walzer",
+"w": "ghost nachricht von sam film"
+},
+{
+"t": "Bridge over Troubled Water",
+"k": "Simon & Garfunkel",
+"s": "ballade",
+"w": "trost"
+},
+{
+"t": "The Sound of Silence",
+"k": "Simon & Garfunkel",
+"s": "melancholisch",
+"w": "disturbed reifeprüfung film"
+},
+{
+"t": "A Whiter Shade of Pale",
+"k": "Procol Harum",
+"s": "ballade",
+"w": "orgel"
+},
+{
+"t": "Can’t Help Falling in Love",
+"k": "Elvis Presley",
+"s": "walzer",
+"w": "hochzeit"
+},
+{
+"t": "Always on My Mind",
+"k": "Elvis Presley",
+"s": "ballade",
+"w": "willie nelson pet shop boys"
+},
+{
+"t": "My Way",
+"k": "Frank Sinatra",
+"s": "ballade",
+"w": "comme d'habitude trauer so leb dein leben"
+},
+{
+"t": "New York, New York",
+"k": "Frank Sinatra",
+"s": "froehlich",
+"w": "liza minnelli theme from"
+},
+{
+"t": "Strangers in the Night",
+"k": "Frank Sinatra",
+"s": "ballade",
+"w": "bert kaempfert"
+},
+{
+"t": "Fly Me to the Moon",
+"k": "Frank Sinatra",
+"s": "froehlich",
+"w": "jazz swing mond"
+},
+{
+"t": "What a Wonderful World",
+"k": "Louis Armstrong",
+"s": "ballade",
+"w": "wunderbare welt"
+},
+{
+"t": "Georgia on My Mind",
+"k": "Ray Charles",
+"s": "ballade",
+"w": "jazz"
+},
+{
+"t": "Take Five",
+"k": "The Dave Brubeck Quartet",
+"s": "treibend",
+"w": "jazz"
+},
+{
+"t": "Take Me Home, Country Roads",
+"k": "John Denver",
+"s": "froehlich",
+"w": "west virginia hermes house band"
+},
+{
+"t": "Sweet Caroline",
+"k": "Neil Diamond",
+"s": "froehlich",
+"w": "fußball"
+},
+{
+"t": "Father and Son",
+"k": "Cat Stevens",
+"s": "ballade",
+"w": "yusuf vater sohn"
+},
+{
+"t": "Morning Has Broken",
+"k": "Cat Stevens",
+"s": "walzer",
+"w": "yusuf danke morgen kirche morgenlicht leuchtet"
+},
+{
+"t": "Blowin’ in the Wind",
+"k": "Bob Dylan",
+"s": "ballade",
+"w": "frieden"
+},
+{
+"t": "Knockin’ on Heaven’s Door",
+"k": "Bob Dylan",
+"s": "ballade",
+"w": "guns n' roses"
+},
+{
+"t": "California Dreamin’",
+"k": "The Mamas & the Papas",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "Angie",
+"k": "The Rolling Stones",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Sailing",
+"k": "Rod Stewart",
+"s": "ballade",
+"w": "segeln"
+},
+{
+"t": "Living Next Door to Alice",
+"k": "Smokie",
+"s": "froehlich",
+"w": "tür an tür mit alice howard carpendale"
+},
+{
+"t": "I Want to Know What Love Is",
+"k": "Foreigner",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Total Eclipse of the Heart",
+"k": "Bonnie Tyler",
+"s": "ballade",
+"w": "totale finsternis tanz der vampire musical"
+},
+{
+"t": "Time After Time",
+"k": "Cyndi Lauper",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "The Power of Love",
+"k": "Jennifer Rush",
+"s": "ballade",
+"w": "céline dion"
+},
+{
+"t": "Nothing Compares 2 U",
+"k": "Sinéad O’Connor",
+"s": "melancholisch",
+"w": "prince liebeskummer"
+},
+{
+"t": "All by Myself",
+"k": "Eric Carmen",
+"s": "ballade",
+"w": "céline dion bridget jones rachmaninow"
+},
+{
+"t": "Forever Young",
+"k": "Alphaville",
+"s": "ballade",
+"w": "abitur"
+},
+{
+"t": "Lemon Tree",
+"k": "Fools Garden",
+"s": "froehlich",
+"w": "zitronenbaum"
+},
+{
+"t": "Zombie",
+"k": "The Cranberries",
+"s": "melancholisch",
+"w": "rock"
+},
+{
+"t": "Wonderwall",
+"k": "Oasis",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Only Time",
+"k": "Enya",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Moonlight Shadow",
+"k": "Mike Oldfield",
+"s": "froehlich",
+"w": "maggie reilly"
+},
+{
+"t": "Walking in Memphis",
+"k": "Marc Cohn",
+"s": "treibend",
+"w": "cher"
+},
+{
+"t": "Golden",
+"k": "Huntr/x",
+"s": "treibend",
+"w": "kpop demon hunters film ejae netflix"
+},
+{
+"t": "La Vie en rose",
+"k": "Édith Piaf",
+"s": "ballade",
+"w": "chanson französisch"
+},
+{
+"t": "Non, je ne regrette rien",
+"k": "Édith Piaf",
+"s": "treibend",
+"w": "chanson französisch"
+},
+{
+"t": "Les Champs-Élysées",
+"k": "Joe Dassin",
+"s": "froehlich",
+"w": "chanson französisch paris aux"
+},
+{
+"t": "Ne me quitte pas",
+"k": "Jacques Brel",
+"s": "walzer",
+"w": "chanson französisch bitte geh nicht fort"
+},
+{
+"t": "Je veux",
+"k": "Zaz",
+"s": "froehlich",
+"w": "chanson französisch"
+},
+{
+"t": "Les feuilles mortes",
+"k": "Yves Montand",
+"s": "melancholisch",
+"w": "autumn leaves herbst jazz chanson"
+},
+{
+"t": "Azzurro",
+"k": "Adriano Celentano",
+"s": "froehlich",
+"w": "italienisch die toten hosen"
+},
+{
+"t": "Felicità",
+"k": "Al Bano & Romina Power",
+"s": "froehlich",
+"w": "italienisch"
+},
+{
+"t": "Ti amo",
+"k": "Umberto Tozzi",
+"s": "ballade",
+"w": "italienisch howard carpendale"
+},
+{
+"t": "River Flows in You",
+"k": "Yiruma",
+"s": "ballade",
+"w": "klavier instrumental twilight"
+},
+{
+"t": "Kiss the Rain",
+"k": "Yiruma",
+"s": "ballade",
+"w": "klavier instrumental"
+},
+{
+"t": "Comptine d’un autre été, l’après-midi",
+"k": "Yann Tiersen",
+"s": "melancholisch",
+"w": "die fabelhafte welt der amélie film klavier"
+},
+{
+"t": "La Valse d’Amélie",
+"k": "Yann Tiersen",
+"s": "walzer",
+"w": "die fabelhafte welt der amélie film"
+},
+{
+"t": "Nuvole Bianche",
+"k": "Ludovico Einaudi",
+"s": "melancholisch",
+"w": "klavier instrumental wolken"
+},
+{
+"t": "Una Mattina",
+"k": "Ludovico Einaudi",
+"s": "melancholisch",
+"w": "ziemlich beste freunde film klavier"
+},
+{
+"t": "Experience",
+"k": "Ludovico Einaudi",
+"s": "melancholisch",
+"w": "klavier instrumental"
+},
+{
+"t": "Ballade pour Adeline",
+"k": "Richard Clayderman",
+"s": "ballade",
+"w": "klavier instrumental"
+},
+{
+"t": "Merry Christmas, Mr. Lawrence",
+"k": "Ryuichi Sakamoto",
+"s": "melancholisch",
+"w": "furyo film klavier"
+},
+{
+"t": "Bella’s Lullaby",
+"k": "Carter Burwell",
+"s": "melancholisch",
+"w": "twilight bis zum morgengrauen film wiegenlied klavier"
+},
+{
+"t": "Mia & Sebastian’s Theme",
+"k": "Justin Hurwitz",
+"s": "walzer",
+"w": "la la land film klavier"
+},
+{
+"t": "City of Stars",
+"k": "Ryan Gosling & Emma Stone",
+"s": "melancholisch",
+"w": "la la land film"
+},
+{
+"t": "Feather Theme",
+"k": "Alan Silvestri",
+"s": "ballade",
+"w": "forrest gump film feder klavier"
+},
+{
+"t": "Married Life",
+"k": "Michael Giacchino",
+"s": "walzer",
+"w": "oben up pixar disney film"
+},
+{
+"t": "Interstellar (Main Theme)",
+"k": "Hans Zimmer",
+"s": "melancholisch",
+"w": "cornfield chase film orgel"
+},
+{
+"t": "Time",
+"k": "Hans Zimmer",
+"s": "melancholisch",
+"w": "inception film"
+},
+{
+"t": "Now We Are Free",
+"k": "Hans Zimmer & Lisa Gerrard",
+"s": "ballade",
+"w": "gladiator film"
+},
+{
+"t": "He’s a Pirate",
+"k": "Klaus Badelt",
+"s": "treibend",
+"w": "fluch der karibik pirates of the caribbean film hans zimmer jack sparrow"
+},
+{
+"t": "Hedwig’s Theme",
+"k": "John Williams",
+"s": "walzer",
+"w": "harry potter film"
+},
+{
+"t": "Star Wars (Main Theme)",
+"k": "John Williams",
+"s": "treibend",
+"w": "krieg der sterne film"
+},
+{
+"t": "Schindlers Liste (Thema)",
+"k": "John Williams",
+"s": "melancholisch",
+"w": "schindler's list film geige"
+},
+{
+"t": "Concerning Hobbits",
+"k": "Howard Shore",
+"s": "froehlich",
+"w": "herr der ringe auenland film lord of the rings"
+},
+{
+"t": "Game of Thrones (Titelmelodie)",
+"k": "Ramin Djawadi",
+"s": "treibend",
+"w": "serie main title"
+},
+{
+"t": "Spiel mir das Lied vom Tod",
+"k": "Ennio Morricone",
+"s": "melancholisch",
+"w": "western film once upon a time in the west"
+},
+{
+"t": "Gabriel’s Oboe",
+"k": "Ennio Morricone",
+"s": "ballade",
+"w": "mission film"
+},
+{
+"t": "Speak Softly, Love",
+"k": "Andy Williams",
+"s": "melancholisch",
+"w": "der pate the godfather nino rota film"
+},
+{
+"t": "Where Do I Begin",
+"k": "Andy Williams",
+"s": "melancholisch",
+"w": "love story film francis lai"
+},
+{
+"t": "Weißt du wohin? (Laras Lied)",
+"k": "Karel Gott",
+"s": "walzer",
+"w": "doktor schiwago lara's theme schiwago melodie somewhere my love maurice jarre film"
+},
+{
+"t": "Der rosarote Panther",
+"k": "Henry Mancini",
+"s": "treibend",
+"w": "pink panther film paulchen"
+},
+{
+"t": "Moon River",
+"k": "Audrey Hepburn",
+"s": "walzer",
+"w": "frühstück bei tiffany film henry mancini"
+},
+{
+"t": "As Time Goes By",
+"k": "Dooley Wilson",
+"s": "ballade",
+"w": "casablanca film"
+},
+{
+"t": "Over the Rainbow",
+"k": "Judy Garland",
+"s": "ballade",
+"w": "zauberer von oz israel kamakawiwoole somewhere"
+},
+{
+"t": "(I’ve Had) The Time of My Life",
+"k": "Bill Medley & Jennifer Warnes",
+"s": "treibend",
+"w": "dirty dancing film"
+},
+{
+"t": "Take My Breath Away",
+"k": "Berlin",
+"s": "ballade",
+"w": "top gun film"
+},
+{
+"t": "Die Schöne und das Biest",
+"k": "Céline Dion & Peabo Bryson",
+"s": "ballade",
+"w": "beauty and the beast disney film"
+},
+{
+"t": "A Whole New World",
+"k": "Peabo Bryson & Regina Belle",
+"s": "ballade",
+"w": "aladdin disney film in meiner welt"
+},
+{
+"t": "Lass jetzt los",
+"k": "Willemijn Verkaik",
+"s": "ballade",
+"w": "let it go eiskönigin frozen elsa disney film idina menzel"
+},
+{
+"t": "How Far I’ll Go",
+"k": "Auli’i Cravalho",
+"s": "ballade",
+"w": "vaiana moana disney film ich bin bereit"
+},
+{
+"t": "Du hast ’n Freund in mir",
+"k": "Randy Newman",
+"s": "froehlich",
+"w": "you've got a friend in me toy story disney film klaus lage"
+},
+{
+"t": "Probier’s mal mit Gemütlichkeit",
+"k": "Edgar Ott",
+"s": "froehlich",
+"w": "dschungelbuch balu disney film bare necessities"
+},
+{
+"t": "Küss mich, halt mich, lieb mich",
+"k": "Ella Endlich",
+"s": "ballade",
+"w": "drei haselnüsse für aschenbrödel karel svoboda film weihnachten"
+},
+{
+"t": "Memory",
+"k": "Elaine Paige",
+"s": "walzer",
+"w": "cats musical erinnerung andrew lloyd webber"
+},
+{
+"t": "Das Phantom der Oper",
+"k": "Sarah Brightman & Steve Harley",
+"s": "treibend",
+"w": "musical phantom of the opera andrew lloyd webber"
+},
+{
+"t": "The Music of the Night",
+"k": "Michael Crawford",
+"s": "ballade",
+"w": "phantom der oper musik der nacht musical andrew lloyd webber"
+},
+{
+"t": "Don’t Cry for Me Argentina",
+"k": "Julie Covington",
+"s": "ballade",
+"w": "evita musical madonna wein nicht um mich argentinien"
+},
+{
+"t": "I Dreamed a Dream",
+"k": "Anne Hathaway",
+"s": "ballade",
+"w": "les misérables musical film ich hab geträumt vor langer zeit"
+},
+{
+"t": "Ich gehör nur mir",
+"k": "Pia Douwes",
+"s": "ballade",
+"w": "elisabeth musical sisi"
+},
+{
+"t": "Gold von den Sternen",
+"k": "Mozart! (Musical)",
+"s": "ballade",
+"w": "levay kunze"
+},
+{
+"t": "Defying Gravity",
+"k": "Idina Menzel & Kristin Chenoweth",
+"s": "treibend",
+"w": "wicked musical frei und schwerelos"
+},
+{
+"t": "Edelweiß",
+"k": "Christopher Plummer",
+"s": "walzer",
+"w": "the sound of music musical film meine lieder meine träume edelweiss"
+},
+{
+"t": "My Favorite Things",
+"k": "Julie Andrews",
+"s": "walzer",
+"w": "the sound of music musical film"
+},
+{
+"t": "Summertime",
+"k": "Ella Fitzgerald & Louis Armstrong",
+"s": "melancholisch",
+"w": "porgy and bess gershwin jazz sommer"
+},
+{
+"t": "99 Luftballons",
+"k": "Nena",
+"s": "treibend",
+"w": "achtziger ndw"
+},
+{
+"t": "Irgendwie, irgendwo, irgendwann",
+"k": "Nena",
+"s": "treibend",
+"w": "achtziger ndw jan delay"
+},
+{
+"t": "Major Tom (völlig losgelöst)",
+"k": "Peter Schilling",
+"s": "treibend",
+"w": "fußball achtziger ndw"
+},
+{
+"t": "Mensch",
+"k": "Herbert Grönemeyer",
+"s": "ballade",
+"w": "deutschpop"
+},
+{
+"t": "Der Weg",
+"k": "Herbert Grönemeyer",
+"s": "melancholisch",
+"w": "trauer abschied"
+},
+{
+"t": "Flugzeuge im Bauch",
+"k": "Herbert Grönemeyer",
+"s": "melancholisch",
+"w": "liebeskummer oli p."
+},
+{
+"t": "Halt mich",
+"k": "Herbert Grönemeyer",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Freiheit",
+"k": "Marius Müller-Westernhagen",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Hinterm Horizont",
+"k": "Udo Lindenberg",
+"s": "ballade",
+"w": "musical"
+},
+{
+"t": "Durch die schweren Zeiten",
+"k": "Udo Lindenberg",
+"s": "ballade",
+"w": "trost"
+},
+{
+"t": "Über sieben Brücken musst du gehn",
+"k": "Karat",
+"s": "ballade",
+"w": "peter maffay ostrock"
+},
+{
+"t": "Als ich fortging",
+"k": "Karussell",
+"s": "melancholisch",
+"w": "ostrock"
+},
+{
+"t": "Du hast den Farbfilm vergessen",
+"k": "Nina Hagen",
+"s": "froehlich",
+"w": "ostrock merkel"
+},
+{
+"t": "Nessaja",
+"k": "Peter Maffay",
+"s": "ballade",
+"w": "tabaluga ich wollte nie erwachsen sein"
+},
+{
+"t": "Du",
+"k": "Peter Maffay",
+"s": "ballade",
+"w": "schlager"
+},
+{
+"t": "Ohne dich (schlaf ich heut Nacht nicht ein)",
+"k": "Münchener Freiheit",
+"s": "ballade",
+"w": "schlager"
+},
+{
+"t": "Tage wie diese",
+"k": "Die Toten Hosen",
+"s": "treibend",
+"w": "fußball"
+},
+{
+"t": "Westerland",
+"k": "Die Ärzte",
+"s": "treibend",
+"w": "sylt"
+},
+{
+"t": "Alles nur geklaut",
+"k": "Die Prinzen",
+"s": "froehlich",
+"w": ""
+},
+{
+"t": "Dieser Weg",
+"k": "Xavier Naidoo",
+"s": "ballade",
+"w": "fußball"
+},
+{
+"t": "Das Beste",
+"k": "Silbermond",
+"s": "ballade",
+"w": "hochzeit"
+},
+{
+"t": "Irgendwas bleibt",
+"k": "Silbermond",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Liebe ist alles",
+"k": "Rosenstolz",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Gib mir Sonne",
+"k": "Rosenstolz",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Vom selben Stern",
+"k": "Ich + Ich",
+"s": "froehlich",
+"w": "adel tawil annette humpe"
+},
+{
+"t": "So soll es bleiben",
+"k": "Ich + Ich",
+"s": "ballade",
+"w": "adel tawil annette humpe"
+},
+{
+"t": "Lieder",
+"k": "Adel Tawil",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Geboren um zu leben",
+"k": "Unheilig",
+"s": "ballade",
+"w": "trauer"
+},
+{
+"t": "Haus am See",
+"k": "Peter Fox",
+"s": "treibend",
+"w": ""
+},
+{
+"t": "Ein Kompliment",
+"k": "Sportfreunde Stiller",
+"s": "ballade",
+"w": ""
+},
+{
+"t": "Applaus, Applaus",
+"k": "Sportfreunde Stiller",
+"s": "froehlich",
+"w": ""
+},
+{
+"t": "Perfekte Welle",
+"k": "Juli",
+"s": "treibend",
+"w": ""
+},
+{
+"t": "Durch den Monsun",
+"k": "Tokio Hotel",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "Auf uns",
+"k": "Andreas Bourani",
+"s": "treibend",
+"w": "fußball feuerwerk"
+},
+{
+"t": "Au revoir",
+"k": "Mark Forster feat. Sido",
+"s": "treibend",
+"w": ""
+},
+{
+"t": "80 Millionen",
+"k": "Max Giesinger",
+"s": "ballade",
+"w": "fußball"
+},
+{
+"t": "Nur noch kurz die Welt retten",
+"k": "Tim Bendzko",
+"s": "treibend",
+"w": ""
+},
+{
+"t": "Ich lass für dich das Licht an",
+"k": "Revolverheld",
+"s": "ballade",
+"w": "hochzeit"
+},
+{
+"t": "Barfuß am Klavier",
+"k": "AnnenMayKantereit",
+"s": "melancholisch",
+"w": ""
+},
+{
+"t": "Oft gefragt",
+"k": "AnnenMayKantereit",
+"s": "melancholisch",
+"w": "vater"
+},
+{
+"t": "Wie schön du bist",
+"k": "Sarah Connor",
+"s": "ballade",
+"w": "kind"
+},
+{
+"t": "Griechischer Wein",
+"k": "Udo Jürgens",
+"s": "froehlich",
+"w": "schlager"
+},
+{
+"t": "Merci, Chérie",
+"k": "Udo Jürgens",
+"s": "ballade",
+"w": "schlager eurovision grand prix abschied"
+},
+{
+"t": "Ich war noch niemals in New York",
+"k": "Udo Jürgens",
+"s": "ballade",
+"w": "schlager musical"
+},
+{
+"t": "Aber bitte mit Sahne",
+"k": "Udo Jürgens",
+"s": "froehlich",
+"w": "schlager"
+},
+{
+"t": "Mit 66 Jahren",
+"k": "Udo Jürgens",
+"s": "froehlich",
+"w": "schlager geburtstag"
+},
+{
+"t": "Über den Wolken",
+"k": "Reinhard Mey",
+"s": "froehlich",
+"w": "fliegen liedermacher"
+},
+{
+"t": "Gute Nacht, Freunde",
+"k": "Reinhard Mey",
+"s": "ballade",
+"w": "abschied liedermacher"
+},
+{
+"t": "Für mich soll’s rote Rosen regnen",
+"k": "Hildegard Knef",
+"s": "walzer",
+"w": "chanson"
+},
+{
+"t": "Lili Marleen",
+"k": "Lale Andersen",
+"s": "ballade",
+"w": "marlene dietrich"
+},
+{
+"t": "Sag mir, wo die Blumen sind",
+"k": "Marlene Dietrich",
+"s": "melancholisch",
+"w": "pete seeger frieden where have all the flowers gone"
+},
+{
+"t": "Marmor, Stein und Eisen bricht",
+"k": "Drafi Deutscher",
+"s": "treibend",
+"w": "schlager"
+},
+{
+"t": "Ein bisschen Frieden",
+"k": "Nicole",
+"s": "ballade",
+"w": "schlager eurovision grand prix"
+},
+{
+"t": "Atemlos durch die Nacht",
+"k": "Helene Fischer",
+"s": "treibend",
+"w": "schlager"
+},
+{
+"t": "Er gehört zu mir",
+"k": "Marianne Rosenberg",
+"s": "treibend",
+"w": "schlager"
+},
+{
+"t": "Santa Maria",
+"k": "Roland Kaiser",
+"s": "froehlich",
+"w": "schlager"
+},
+{
+"t": "Wahnsinn",
+"k": "Wolfgang Petry",
+"s": "treibend",
+"w": "schlager hölle"
+},
+{
+"t": "Ein Bett im Kornfeld",
+"k": "Jürgen Drews",
+"s": "froehlich",
+"w": "schlager"
+},
+{
+"t": "Tränen lügen nicht",
+"k": "Michael Holm",
+"s": "ballade",
+"w": "schlager"
+},
+{
+"t": "Ganz in Weiß",
+"k": "Roy Black",
+"s": "ballade",
+"w": "schlager hochzeit"
+},
+{
+"t": "Rote Lippen soll man küssen",
+"k": "Cliff Richard",
+"s": "froehlich",
+"w": "schlager"
+},
+{
+"t": "Zwei kleine Italiener",
+"k": "Conny Froboess",
+"s": "froehlich",
+"w": "schlager"
+},
+{
+"t": "Junge, komm bald wieder",
+"k": "Freddy Quinn",
+"s": "ballade",
+"w": "schlager seemann"
+},
+{
+"t": "Weiße Rosen aus Athen",
+"k": "Nana Mouskouri",
+"s": "ballade",
+"w": "schlager"
+},
+{
+"t": "Capri-Fischer",
+"k": "Rudi Schuricke",
+"s": "ballade",
+"w": "schlager italien wenn bei capri die rote sonne im meer versinkt"
+},
+{
+"t": "Ein Stern (… der deinen Namen trägt)",
+"k": "DJ Ötzi & Nik P.",
+"s": "froehlich",
+"w": "schlager"
+},
+{
+"t": "I Am from Austria",
+"k": "Rainhard Fendrich",
+"s": "ballade",
+"w": "österreich austropop"
+},
+{
+"t": "Weus’d a Herz hast wia a Bergwerk",
+"k": "Rainhard Fendrich",
+"s": "ballade",
+"w": "österreich austropop weil du ein herz hast wie ein bergwerk"
+},
+{
+"t": "Alperose",
+"k": "Polo Hofer & die SchmetterBand",
+"s": "ballade",
+"w": "schweiz mundart"
+},
+{
+"t": "Ewigi Liebi",
+"k": "Mash",
+"s": "ballade",
+"w": "schweiz mundart"
+}
+]

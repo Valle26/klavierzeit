@@ -1,0 +1,28 @@
+title: Barfuß ans Wasser
+composer: Klavierzeit
+category: Pop
+level: 2
+key: C
+time: 4/4
+bpm: 112
+search: pop, sommer, sommerhit, fröhlich, gute laune, urlaub, strand, tanz, modern
+sections: 2 4 4 4 4 4 4 4 2
+credit: Eigenes Stück für Klavierzeit
+R: r:w | E5:e@3 D5:e@2 C5:h@1 r:q
+R: G4:q.@3 E4:e@1 G4:e@3 A4:q.@4 | G4:h.@3 r:q | A4:q.@3 F4:e@1 A4:e@3 C5:q.@5 | B4:q@4 A4:q@3 G4:h@2
+R: G4:q.@2 E4:e@1 G4:e@2 C5:q.@5 | B4:q.@4 C5:e@5 A4:h@3 | A4:e@3 A4:e@3 C5:q@5 A4:q@3 G4:q@2 | G4:h.@2 r:q
+R: C5:q.@3 A4:q.@1 C5:q@3 | D5:q.@4 B4:q.@2 D5:q@4 | E5:q.@5 B4:q.@2 D5:q@4 | C5:h.@3 r:q
+R: C5:q.@3 A4:q.@1 C5:q@3 | D5:q.@4 B4:q.@2 D5:q@4 | E5:e@5 D5:e@4 C5:e@3 D5:e@4 C5:h@3 | r:w
+R: A4:e@1 C5:e@3 A4:e@1 C5:e@3 E5:q@5 C5:q@3 | G4:e@1 B4:e@2 G4:e@1 B4:e@2 E5:q@5 B4:q@2 | A4:e@1 C5:e@3 A4:e@1 C5:e@2 F5:q@5 C5:q@2 | B4:e@1 D5:e@3 B4:e@1 D5:e@3 G5:h@5
+R: C5:q.@3 A4:q.@1 C5:q@3 | D5:q.@4 B4:q.@2 D5:q@4 | E5:q.@5 B4:q.@2 D5:q@4 | C5:h.@3 r:q
+R: C5:q.@3 A4:q.@1 C5:q@3 | D5:q.@4 B4:q.@2 D5:q@4 | E5:q.@5 D5:q.@4 C5:q@3 | C5:h.@3 r:q
+R: E5:e@3 D5:e@2 C5:h@1 r:q | C5+E5:h.@1+3 r:q
+L: C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1
+L: C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | E3:q@5 G3+B3:q@3+1 E3:q@5 G3+B3:q@3+1 | F3:q@5 A3+C4:q@3+1 F3:q@5 A3+C4:q@3+1 | G3:q@5 B3+D4:q@3+1 G3:q@5 B3+D4:q@3+1
+L: C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | A2:q@5 C3+E3:q@3+1 A2:q@5 C3+E3:q@3+1 | F3:q@5 A3+C4:q@3+1 F3:q@5 A3+C4:q@3+1 | G3:q@5 B3+D4:q@3+1 G3:q@5 B3+D4:q@3+1
+L: F3:q.@5 A3+C4:q.@3+1 A3+C4:q@3+1 | G3:q.@5 B3+D4:q.@3+1 B3+D4:q@3+1 | E3:q.@5 G3+B3:q.@3+1 G3+B3:q@3+1 | A2:q.@5 C3+E3:q.@3+1 C3+E3:q@3+1
+L: F3:q.@5 A3+C4:q.@3+1 A3+C4:q@3+1 | G3:q.@5 B3+D4:q.@3+1 B3+D4:q@3+1 | C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 C3:q@3 B2:q@4
+L: A2:h@5 E3:h@2 | E3:h@1 B2:h@4 | F3:h@1 C3:h@4 | G2:h@5 B2:h@3
+L: F3:q.@5 A3+C4:q.@3+1 A3+C4:q@3+1 | G3:q.@5 B3+D4:q.@3+1 B3+D4:q@3+1 | E3:q.@5 G3+B3:q.@3+1 G3+B3:q@3+1 | A2:q.@5 C3+E3:q.@3+1 C3+E3:q@3+1
+L: F3:q.@5 A3+C4:q.@3+1 A3+C4:q@3+1 | G3:q.@5 B3+D4:q.@3+1 B3+D4:q@3+1 | C3:q.@5 E3+G3:q.@3+1 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1
+L: C3:q.@5 E3+G3:q.@3+1 E3+G3:q@3+1 | C3+G3:h.@5+1 r:q

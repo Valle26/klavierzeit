@@ -8,10 +8,11 @@ import { openPractice, leavePractice } from './practice.js';
 import { openTry, leaveTry } from './anspielen.js';
 import { openTour, leaveTour, tourAtStart } from './rundgang.js';
 import { tips, closeTips, known as knownTips, freshTips } from './tipps.js';
+import { openWish, wishRows, findWishes } from './wunsch.js';
 import { gruss, verschenken, sichern, leise } from './post.js';
 
 const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer'];
-const app = { index: [], songs: new Map(), own: read('own', null) || {}, progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Alle', q: '', tapes: {} };
+const app = { index: [], songs: new Map(), own: read('own', null) || {}, progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Beliebt', open: new Set(), pop: [], q: '', tapes: {} };
 const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const ownMeta = () => Object.values(app.own).flatMap((s) => { try { const { notes, bars, ...m } = s; return [{ ...m, category: 'Eigene', bars: bars.length, preview: preview(unpack(s)) }]; } catch { return []; } });
 const prog = (id) => app.progress.songs?.[id];
@@ -32,12 +33,12 @@ const pct = (s) => { const p = prog(s.id), full = app.songs.get(s.id); return p 
 
 // ---------- Start
 function start() {
-  const all = [...ownMeta(), ...app.index], cats = ['Alle', ...['Weihnachten', 'Volkslied', 'Kinderlied', 'Klassik', 'Welt', 'Eigene'].filter((k) => all.some((s) => s.category === k))];
+  const all = [...ownMeta(), ...app.index], cats = ['Beliebt', ...['Pop', 'Weihnachten', 'Volkslied', 'Kinderlied', 'Klassik', 'Welt'].filter((k) => all.some((s) => s.category === k)), 'Alle', ...(all.some((s) => s.category === 'Eigene') ? ['Eigene'] : [])];
   const NAME = { Volkslied: 'Volkslieder', Kinderlied: 'Kinderlieder', Welt: 'Aus aller Welt', Eigene: 'Deine Noten' };
-  if (!cats.includes(app.filter)) app.filter = 'Alle';
+  if (!cats.includes(app.filter)) app.filter = 'Beliebt';
   $('#filter').innerHTML = cats.map((k) => `<button data-k="${k}" aria-pressed="${k === app.filter}">${NAME[k] || k}</button>`).join('') + `<button class="add" id="plus">${icon('plus')}Noten importieren</button>`;
-  $('#plus').onclick = () => $('#datei').click();
-  $$('#filter [data-k]').forEach((b) => (b.onclick = () => { app.filter = b.dataset.k; start(); }));
+  $('#plus').onclick = () => pick();
+  $$('#filter [data-k]').forEach((b) => (b.onclick = () => { app.filter = b.dataset.k; app.open.clear(); start(); }));
   app.tag = day(); const ideas = today(all, app.progress, app.tag).filter((x) => all.some((s) => s.id === x.songId)), day0 = ideas[0], gr = read('gruss', null), von = gr && !prog(gr.lied) && all.find((s) => s.id === gr.lied), hero = von || all.find((s) => s.id === (day0?.songId || app.progress.last || 'stille-nacht')) || all[0];
   const q = norm(app.q) || app.q.trim(); $('#leeren').hidden = !app.q; $('#weiter').hidden = !!q; $('#filter').hidden = !!q;
   $('#heute').hidden = !!q || ideas.length < 2;
@@ -47,18 +48,26 @@ function start() {
     $('#weiter button').onclick = () => go('lied-' + hero.id);
     $('#heute').innerHTML = ideas.slice(1, 3).map((x) => { const s = all.find((o) => o.id === x.songId); return `<button class="auch" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><span><span class="mute">${SAID[x.reason]}</span><b>${esc(s.title)}</b></span></button>`; }).join('');
   }
-  let list = all.filter((s) => (q ? true : app.filter === 'Alle' || s.category === app.filter));
+  let list = all.filter((s) => (q ? true : app.filter === 'Alle' || (app.filter === 'Beliebt' ? s.hit || s.category === 'Eigene' : s.category === app.filter)));
   let exact = true; if (app.q.trim()) { const r = norm(app.q) ? search(all, app.q) : { list: [], exact: true }; list = r.list; exact = r.exact; }
-  const el = $('#liste');
-  if (!list.length) { el.className = ''; el.innerHTML = `<div class="none"><h2>Dazu habe ich noch keine Noten.</h2><p class="mute">Neuere Lieder sind geschützt, deshalb findest du hier vor allem alte Weisen, Weihnachtslieder und Klassik. Wenn du das Stück als MusicXML- oder MIDI-Datei hast, kannst du es importieren. Die App macht daraus einen Lernweg wie bei jedem anderen Lied.</p><button class="btn">${icon('plus')}Noten importieren</button></div>`; $('button', el).onclick = () => $('#datei').click(); return; }
-  const lib = (s) => s.id.startsWith('lib-') ? 1 : 0, heads = !q && app.filter !== 'Eigene'; let level = 0;
-  if (heads) list = [...list].sort((a, b) => a.level - b.level || lib(a) - lib(b)); // nach Schwierigkeit gegliedert, einfache Fassungen zuerst
-  el.className = 'grid'; el.innerHTML = (exact ? '' : '<p class="stufe mute">Meintest du das hier?</p>') + list.map((s) => (heads && s.level !== level ? `<h2 class="stufe">${LEVEL[level = s.level]}</h2>` : '') + `<button class="song" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><b>${esc(s.title)}</b><span class="by">${esc(s.composer)}</span>${heads ? '' : `<span class="by">${LEVEL[s.level] || ''}</span>`}</button>`).join('');
+  const el = $('#liste'), wishes = q ? findWishes(app.pop, app.q) : app.filter === 'Pop' ? app.pop : [];
+  if (!list.length && !wishes.length) { el.className = ''; el.innerHTML = `<div class="none"><h2>Dazu habe ich noch keine Noten.</h2><p class="mute">Vielleicht steht es unter einem anderen Titel. Wenn du das Stück als MusicXML- oder MIDI-Datei hast, kannst du es importieren. Die App macht daraus einen Lernweg wie bei jedem anderen Lied.</p><button class="btn">${icon('plus')}Noten importieren</button></div>`; $('button', el).onclick = () => pick(); return; }
+  const lib = (s) => s.id.startsWith('lib-') ? 1 : 0, heads = !q && app.filter !== 'Eigene', FEW = 8;
+  const card = (s) => `<button class="song" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><b>${esc(s.title)}</b><span class="by">${esc(s.composer)}</span>${heads ? '' : `<span class="by">${LEVEL[s.level] || ''}</span>`}</button>`;
+  // Nach Schwierigkeit gegliedert, Bekanntes zuerst. Lange Gruppen zeigen erst einen Anfang.
+  const more = (k, n) => (app.open.has(k) ? '' : `<button class="mehr" data-mehr="${k}">Alle ${n} zeigen</button>`);
+  const groups = heads ? LEVEL.map((name, l) => [name, l, list.filter((s) => s.level === l).sort((a, b) => (a.hit || 999) - (b.hit || 999) || lib(a) - lib(b))]).filter((g) => g[2].length) : [];
+  const songsHtml = heads ? groups.map(([name, l, g]) => { const cut = app.filter !== 'Beliebt' && g.length > FEW + 4 && !app.open.has('' + l); return `<h2 class="stufe">${name}${cut ? more('' + l, g.length) : ''}</h2>` + (cut ? g.slice(0, FEW) : g).map(card).join(''); }).join('') : list.map(card).join('');
+  el.className = 'grid'; el.innerHTML = (exact || !list.length || wishes.length ? '' : '<p class="stufe mute">Meintest du das hier?</p>') + (exact || !wishes.length ? songsHtml : '') + wishRows(wishes, { q, open: app.open.has('pop') });
 }
 $('#anspielen').onclick = () => go('anspielen');
 $('#heute').addEventListener('click', (e) => { const b = e.target.closest('.auch'); if (b) go('lied-' + b.dataset.id); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#start').hidden && app.tag && app.tag !== day()) start(); }); // über Nacht offen geblieben
-$('#liste').addEventListener('click', (e) => { const b = e.target.closest('.song'); if (b) go('lied-' + b.dataset.id); });
+$('#liste').addEventListener('click', (e) => {
+  const b = e.target.closest('.song'), m = e.target.closest('[data-mehr]'), w = e.target.closest('[data-wunsch]');
+  if (b) go('lied-' + b.dataset.id); else if (m) { app.open.add(m.dataset.mehr); start(); }
+  else if (w) openWish(app.pop[+w.dataset.wunsch], { songs: app.index, go, pick });
+});
 $('#suche').addEventListener('input', (e) => { const g = /gruss-1[\w-]+/.exec(e.target.value); if (g) { app.q = e.target.value = ''; e.target.blur(); return go(g[0]); } app.q = e.target.value; clearTimeout(app.tippt); app.tippt = setTimeout(start, 90); });
 $('#suche').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
 $('#leeren').addEventListener('click', () => { app.q = $('#suche').value = ''; start(); $('#suche').focus(); });
@@ -121,13 +130,14 @@ async function lied(id) {
 }
 
 // ---------- Import
+const pick = (wish = null) => { app.wish = wish; $('#datei').click(); }; // wish: Popsong aus der Wunschliste, dessen Titel das Lied bekommt
 // Auf dem iPad graut die Dateiauswahl unbekannte Endungen aus, dort darf man alles antippen
 if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) $('#datei').removeAttribute('accept');
 $('#datei').addEventListener('change', async (e) => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
     const { importFile } = await import('./import.js'); const { pack } = await import('./music.js');
-    const s = await importFile(f.name, await f.arrayBuffer()); let id = 'eigen-' + (norm(s.title || f.name).replace(/ /g, '-').slice(0, 40) || 'lied'); while (app.own[id]) id += '-2';
+    const s = await importFile(f.name, await f.arrayBuffer()); if (app.wish) { s.title = app.wish.t; s.composer = app.wish.k; app.wish = null; } let id = 'eigen-' + (norm(s.title || f.name).replace(/ /g, '-').slice(0, 40) || 'lied'); while (app.own[id]) id += '-2';
     s.id = id; s.category = 'Eigene'; app.own[id] = pack(s); const kept = write('own', app.own); start();
     if (!kept) addEventListener('hashchange', () => setTimeout(() => dialog('<h2>Nur für jetzt gespeichert</h2><p>Dieses Gerät erlaubt gerade kein dauerhaftes Speichern. Das Lied bleibt da, bis du die App schließt.</p><div class="acts"><button class="btn">Verstanden</button></div>').querySelector('.btn').onclick = closeDialog, 50), { once: true });
     go('lied-' + id);
@@ -181,7 +191,8 @@ function hint() {
   el.hidden = false; el.onclick = async (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; if (a === 'weg') write('hinweis', 1); else { const p = install; install = null; await p?.prompt(); } el.hidden = true; };
 }
 (async () => {
-  try { app.index = await (await fetch('songs/index.json')).json(); } catch { app.index = []; }
+  const load = async (f) => { try { return await (await fetch(f)).json(); } catch { return []; } };
+  [app.index, app.pop] = await Promise.all([load('songs/index.json'), load('songs/pop.json')]); app.pop = app.pop.map((w, i) => ({ ...w, i }));
   // Beim Erlauben des Mikrofons kann die Seite neu laden: dann dort weitermachen
   const ort = read('ort', null); if (!location.hash.slice(1) && ort && Date.now() - ort.t < 120000 && /^(lied-|ueben-|rundgang$)/.test(ort.h)) history.replaceState(null, '', '#' + ort.h);
   if (/^#?(start)?$/.test(location.hash) && !settings.rundgang && app.index.length) history.replaceState(null, '', '#rundgang'); // beim ersten Mal

@@ -1,0 +1,30 @@
+title: Walzer im leeren Saal
+composer: Klavierzeit
+category: Pop
+level: 2
+key: Dm
+time: 3/4
+bpm: 96
+search: pop, walzer, langsam, filmmusik, melancholisch, dreivierteltakt, tanz
+sections: 4 4 4 4 4 4 4 4 4 4
+credit: Eigenes Stück für Klavierzeit
+R: r:h. | r:h. | A4:h@4 G4:q@3 | E4:h.@1
+R: D4:q@1 E4:q@2 A4:q@5 | G4:h@4 F4:q@1 | F4:q@1 G4:q@2 D5:q@5 | C5:h.@4
+R: Bb4:q@5 A4:q@4 G4:q@3 | A4:h@4 F4:q@2 | G4:q@3 F4:q@2 G4:q@3 | E4:h.@1
+R: D4:q@1 E4:q@2 A4:q@5 | G4:h@4 F4:q@1 | F4:q@1 G4:q@2 D5:q@5 | C5:h.@4
+R: Bb4:q@2 C5:q@3 D5:q@4 | E5:h@5 C#5:q@3 | D5:h.@4 | C5:h.@1
+R: A4:h@3 C5:q@5 | G4:h.@2 | F4:h@3 A4:q@5 | E4:h.@2
+R: D4:q@1 F4:q@2 Bb4:q@5 | A4:h@4 F4:q@2 | Bb4:q@5 A4:q@4 G4:q@3 | A4:h.@4
+R: A4:h@1 C5:q@3 | E5:h.@5 | D5:h@4 A4:q@1 | C5:h.@3
+R: D5:q@5 C5:q@4 Bb4:q@3 | A4:h@2 F4:q@1 | E4:h@4 C#4:q@2 | D4:h.@3
+R: D4:q@1 E4:q@2 A4:q@5 | G4:h@4 F4:q@3 | E4:h.@2 | D4:h.@1
+L: D3:q@5 F3+A3:h@3+1 | C3:q@5 F3+A3:h@2+1 | G2:q@5 Bb2+D3:h@3+1 | A2:q@5 C#3+E3:h@3+1
+L: D3:q@5 F3+A3:h@3+1 | C3:q@5 F3+A3:h@2+1 | Bb2:q@5 D3+F3:h@3+1 | A2:q@5 C3+F3:h@3+1
+L: G2:q@5 Bb2+D3:h@3+1 | D3:q@5 F3+A3:h@3+1 | E3:q@5 G3+Bb3:h@3+1 | A2:q@5 C#3+G3:h@3+1
+L: D3:q@5 F3+A3:h@3+1 | C3:q@5 F3+A3:h@2+1 | Bb2:q@5 D3+F3:h@3+1 | A2:q@5 C3+F3:h@3+1
+L: G2:q@5 Bb2+D3:h@3+1 | C#3:q@5 E3+G3:h@3+1 | D3:q@5 F3+A3:h@3+1 | C3:q@5 E3+Bb3:h@3+1
+L: F3:q@5 A3:q@3 C4:q@1 | E3:q@5 G3:q@3 C4:q@1 | D3:q@5 F3:q@3 A3:q@1 | C3:q@5 E3:q@3 A3:q@1
+L: Bb2:q@5 D3:q@3 F3:q@1 | A2:q@5 C3:q@3 F3:q@1 | G2:q@5 Bb2:q@3 D3:q@1 | A2:q@5 D3+G3:q@2+1 C#3+G3:q@3+1
+L: F3:q@5 A3:q@3 C4:q@1 | E3:q@5 G3:q@3 C4:q@1 | D3:q@5 F3:q@3 A3:q@1 | C3:q@5 E3:q@3 A3:q@1
+L: Bb2:q@5 D3+F3:h@3+1 | D3:q@5 F3+A3:h@3+1 | A2:q@5 C#3+G3:h@3+1 | D3:q@5 F3+A3:h@3+1
+L: D3:q@5 F3+A3:h@3+1 | Bb2:q@5 D3+F3:h@3+1 | A2:q@5 C#3+G3:h@3+1 | D3+A3:h.@5+1

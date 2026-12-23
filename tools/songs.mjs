@@ -65,6 +65,9 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     const { notes, bars, ...m } = r.song; index.push({ ...m, bars: bars.length, preview: preview(r.song) });
     console.log(`ok ${id}: ${bars.length} Takte, ${notes.length} Töne`);
   }
-  if (!only.length) { const lib = new URL('library-index.json', ROOT); const extra = existsSync(lib) ? JSON.parse(readFileSync(lib)) : []; writeFileSync(new URL('index.json', ROOT), JSON.stringify([...index, ...extra])); console.log(`index.json: ${index.length} eigene + ${extra.length} Bibliothek`); }
+  if (!only.length) { const lib = new URL('library-index.json', ROOT); const extra = existsSync(lib) ? JSON.parse(readFileSync(lib)) : [], all = [...index, ...extra];
+    // Die bekanntesten Lieder in Reihenfolge, je Zeile eine Kennung
+    const hits = readFileSync(new URL('beliebt.txt', ROOT), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')); hits.forEach((h, i) => { const s = all.find((x) => x.id === h); if (s) s.hit = i + 1; else console.log('! beliebt.txt: unbekannt ' + h); });
+    writeFileSync(new URL('index.json', ROOT), JSON.stringify(all)); console.log(`index.json: ${index.length} eigene + ${extra.length} Bibliothek`); }
   process.exitCode = bad ? 1 : 0;
 }

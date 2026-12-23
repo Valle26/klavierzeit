@@ -174,3 +174,24 @@ test('Bibliothek: jede Datei ist gültig und passt zum Verzeichnis', { skip: !ex
   }
   assert.ok(size < 6e6);
 });
+
+test('ZIP aus dem Notenladen: MIDI darin wird gefunden', async () => {
+  const te = midi(1, [on(0, 1, 60), on(0, 1, 48)]), raw = String.fromCharCode(...te), z = (() => { const enc = TextEncoder.prototype.encode; TextEncoder.prototype.encode = function (x) { return x === raw ? te : enc.call(this, x); }; try { return zip([['Lizenz.pdf', 'x', 0], ['__MACOSX/._Lied.mid', 'x', 0], ['Mein_Hit.mid', raw, 8]]); } finally { TextEncoder.prototype.encode = enc; } })();
+  const s = await importFile('kauf.zip', z.buffer, O); assert.equal(s.title, 'Mein Hit'); assert.deepEqual(s.notes.map((n) => n.m).sort(), [48, 60]);
+});
+
+test('MIDI mit ganzer Band: Melodie rechts, gebrochene Akkorde links', () => {
+  // Kanon-Folge in C: C G Am Em F C F G, je ein Takt
+  const roots = [[36, 0], [43, 0], [45, 1], [40, 1], [41, 0], [36, 0], [41, 0], [43, 0]], tuneNotes = [76, 74, 72, 71, 69, 67, 69, 71];
+  const track = (c, list) => list.flatMap(([t, d, m]) => on(t, d, m, c));
+  const melody = track(3, tuneNotes.flatMap((m, i) => [[i * 4, 1.9, m], [i * 4 + 2, 1.9, m]]));
+  const bass = track(1, roots.flatMap(([r], i) => [0, 1, 2, 3].map((k) => [i * 4 + k, 0.9, r])));
+  const pad = track(2, roots.flatMap(([r, mi], i) => [0, mi ? 3 : 4, 7].map((x) => [i * 4, 3.9, r + 12 + x])));
+  const bells = track(5, roots.flatMap(([r], i) => [[i * 4 + 3, 0.5, r + 48], [i * 4 + 3.5, 0.5, r + 55]]));
+  const drums = track(9, Array.from({ length: 64 }, (_, i) => [i / 2, 0.2, 42]));
+  const s = parseMidi(midi(1, [[meta(0x58, 4, 2, 24, 8)], drums, bass, pad, bells, melody]));
+  const R = s.notes.filter((n) => n.h === 'r'), L = s.notes.filter((n) => n.h === 'l');
+  assert.deepEqual(R.map((n) => n.m), tuneNotes.flatMap((m) => [m, m]));
+  roots.forEach(([r, mi], i) => { const bar = L.filter((n) => n.t >= i * 4 - 0.01 && n.t < i * 4 + 3.99).sort((a, b) => a.t - b.t || a.m - b.m); assert.equal(bar[0].m % 12, r % 12, 'Bass Takt ' + (i + 1)); assert.ok(bar.every((n) => [0, mi ? 3 : 4, 7].includes((n.m - r + 120) % 12)), 'Akkord Takt ' + (i + 1)); });
+  assert.ok(L.every((n) => n.m >= 36 && n.m <= 62)); assert.match(s.hint, /Klaviersatz/); assert.deepEqual(checkSong(s), []);
+});
