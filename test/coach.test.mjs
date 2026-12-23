@@ -5,7 +5,7 @@ import { unpack, struck } from '../js/music.js';
 import { emptyProgress, plan, record, weakSpots, today, percent, review, cleanProgress, cleanSong, quality, fade, fadeStart, INTERVALS } from '../js/coach.js';
 
 const dir = new URL('../songs/', import.meta.url);
-const songs = readdirSync(dir).filter((f) => f.endsWith('.json') && !/^(lib-|library-index|index)/.test(f)).map((f) => unpack(JSON.parse(readFileSync(new URL(f, dir)))));
+const songs = readdirSync(dir).filter((f) => f.endsWith('.json') && !/^(lib-|library-index|index|pop\.json)/.test(f)).map((f) => unpack(JSON.parse(readFileSync(new URL(f, dir)))));
 const S = (accuracy, flow = accuracy, perNote = {}) => ({ hits: 10, wrong: 0, missed: 0, skipped: 0, stuck: 0, accuracy, flow, took: 1000, perNote });
 const freeze = (x) => { if (x && typeof x === 'object') { Object.values(x).forEach(freeze); Object.freeze(x); } return x; };
 

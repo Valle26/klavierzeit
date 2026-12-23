@@ -5,7 +5,7 @@ import { createSession } from '../js/engine.js';
 import { struck, unpack } from '../js/music.js';
 
 const dir = new URL('../songs/', import.meta.url);
-const songs = readdirSync(dir).filter((f) => f.endsWith('.json') && !/^(lib-|library-index|index)/.test(f)).map((f) => unpack(JSON.parse(readFileSync(new URL(f, dir)))));
+const songs = readdirSync(dir).filter((f) => f.endsWith('.json') && !/^(lib-|library-index|index|pop\.json)/.test(f)).map((f) => unpack(JSON.parse(readFileSync(new URL(f, dir)))));
 
 const rng = (seed) => () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 // Kleiner Testsong: rechte Hand [t,m] bzw. [t,d,m], linke ebenso
