@@ -184,7 +184,7 @@ function hint() {
   try { app.index = await (await fetch('songs/index.json')).json(); } catch { app.index = []; }
   // Beim Erlauben des Mikrofons kann die Seite neu laden: dann dort weitermachen
   const ort = read('ort', null); if (!location.hash.slice(1) && ort && Date.now() - ort.t < 120000 && /^(lied-|ueben-|rundgang$)/.test(ort.h)) history.replaceState(null, '', '#' + ort.h);
-  if (!location.hash.slice(1) && !settings.rundgang && app.index.length) history.replaceState(null, '', '#rundgang'); // beim ersten Mal
+  if (/^#?(start)?$/.test(location.hash) && !settings.rundgang && app.index.length) history.replaceState(null, '', '#rundgang'); // beim ersten Mal
   await route();
   connect(({ progress, own }) => { app.progress = { ...cleanProgress(progress), last: progress.last }; app.own = own; if (settings.rundgang && tourAtStart()) location.replace('#start'); if (!$('#start').hidden) start(); });
   if (!app.index.length && !ownMeta().length) $('#liste').innerHTML = '<p class="mute">Die Lieder konnten nicht geladen werden. Prüf die Verbindung und öffne die App noch einmal.</p>';
