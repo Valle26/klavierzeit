@@ -1,0 +1,30 @@
+title: Radetzky-Marsch (Thema, leicht)
+composer: Johann Strauss (Vater)
+category: Klassik
+level: 4
+key: G
+time: 4/4
+bpm: 152
+search: neujahrskonzert, wien, mitklatschen, marsch, strauss, österreich, silvester, fußball
+sections: 4 4 4 4 4 4 4 4 4 5
+credit: Von D-Dur nach G-Dur versetzt und gekürzt; Satz: eigene Bearbeitung nach op. 228
+R: G4:e@1 G4:e@1 G4:q@1 G4:e@1 G4:e@1 G4:q@1 | B4:q@3 A4:q@2 G4:q.@1 F#4:e@3 | E4:e@2 D#4:e@1 E4:e@2 F#4:e@3 G4:q@4 A4:q@5 | D4:q@1 r:h B4:e@3 A#4:e@2
+R: B4:q@3 B4:e@3 A#4:e@2 B4:q@3 B4:e@3 A#4:e@2 | B4:q@3 A4:q@2 G4:q@1 B4:e@3 A#4:e@2 | B4:q@3 B4:e@3 A#4:e@2 B4:q@3 B4:e@3 A#4:e@2 | B4:q@3 E5:q@5 D5:q@4 D5:e@4 B4:e@2
+R: C5:q@3 E5:q@5 D5:q@4 D5:e@4 A4:e@1 | B4:q@2 E5:q@5 D5:q@4 D5:e@4 B4:e@2 | A4:q@1 F#5:q@5 G4:q@1 E5:q@5 | F#4:q@1 D5:e@4 C#5:e@3 D5:e@4 E5:e@5 D5:e@4 C5:e@3
+R: B4:q@2 B4:e@2 A#4:e@1 B4:q@3 B4:e@3 A#4:e@2 | B4:q@3 A4:q@2 G4:q@1 B4:e@3 A#4:e@2 | B4:q@3 B4:e@3 A#4:e@2 B4:q@3 B4:e@3 A#4:e@2 | B4:q@3 E5:q@5 D5:q@4 D5:e@4 B4:e@2
+R: C#5:q@1 B5:q@5 A5:h@4 | r:q A5:q@5 G5:h@4 | F#5:q.@3 E5:e@2 D5:e@1 C5:e@4 B4:e@3 A4:e@2 | G4:q@1 G4:e@1 G4:e@1 G4:q@1 G5:e@5 F#5:e@4
+R: G5:q@5 G5:e@3 F#5:e@2 G5:q@3 G5:e@3 F#5:e@2 | G5:q@3 C6:q@5 E5:q@1 G5:e@3 F#5:e@2 | G5:q@3 G5:e@3 F#5:e@2 G5:q@3 G5:e@3 F#5:e@2 | G5:q@3 B5:q@5 D5:q@1 D5:e@1 D5:e@2
+R: D5:h@2 C5:q@1 E5:e@3 E5:e@3 | E5:h@3 D5:q@2 G5:e@5 G5:e@5 | F#5:q@4 F#5:e@4 E5:e@3 D5:q@2 C5:q@1 | E5:q@4 E5:e@4 D5:e@3 C5:q@2 B4:q@1
+R: D5:h@2 C5:q@1 E5:e@3 E5:e@3 | E5:h@3 D5:q@2 G5:e@5 G5:e@5 | F#5:q@4 F#5:e@4 D#5:e@2 E5:q@3 G5:q@5 | F#5:q@4 F#5:e@4 D#5:e@2 E5:q@3 G5:q@5
+R: B4+B5:h@1+5 r:q B4:e@3 A#4:e@2 | B4:q@3 B4:e@3 A#4:e@2 B4:q@3 B4:e@3 A#4:e@2 | B4:q@3 A4:q@2 G4:q@1 B4:e@3 A#4:e@2 | B4:q@3 B4:e@3 A#4:e@2 B4:q@3 B4:e@3 A#4:e@2
+R: B4:q@3 E5:q@5 D5:q@4 D5:e@4 B4:e@2 | C#5:q@1 B5:q@5 A5:h@4 | r:q A5:q@5 G5:h@4 | F#5:q.@3 E5:e@2 D5:e@1 C5:e@4 B4:e@3 A4:e@2 | G4:q@1 G4:e@1 G4:e@1 G4:q@1 r:q
+L: G3:e@1 G3:e@1 G3:q@1 G3:e@1 G3:e@1 G3:q@1 | G3:q@1 F#3:q@2 E3:q.@3 D3:e@4 | C#3:h@5 C#3:q@2 C#3:q@2 | D3:q@1 r:h r:q
+L: G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@5 D3+G3:q@4+1
+L: D3:q@4 F#3+C4:q@4+1 A2:q@1 F#3+C4:q@4+1 | G2:q@4 D3+G3:q@4+1 B2:q@5 D3+G3:q@3+1 | A2:q@5 E3+G3:q@2+1 C#3:q@4 E3+G3:q@2+1 | D3+A3:h@4+1 F#3+C4:h@4+1
+L: G2:q@4 D3+G3:q@4+1 B2:q@5 D3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1
+L: A2+E3+G3:h.@5+2+1 A2:q@5 | G2+D3:h.@5+1 G2:q@5 | A2+E3:h@5+1 D3+F#3+C4:h@5+3+1 | G2:q@5 G2:e@5 G2:e@5 G2:q@5 r:q
+L: C3:q@3 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@5 D3+G3:q@4+1
+L: D3:q@4 F#3+C4:q@4+1 A2:q@1 F#3+C4:q@4+1 | G2:q@4 D3+G3:q@4+1 B2:q@5 D3+G3:q@3+1 | D3:q@1 D3:e@1 C3:e@2 B2:q@3 A2:q@4 | C3:q@2 C3:e@2 B2:e@3 A2:q@4 G2:q@5
+L: D3:q@1 F#3+C4:q@4+1 A2:q@1 F#3+C4:q@4+1 | G2:q@4 D3+G3:q@4+1 B2:q@5 D3+G3:q@4+1 | F#3:q@2 F#3:e@2 D#3:e@4 E3:q@3 G3:q@1 | F#3:q@2 F#3:e@2 D#3:e@4 E3:q@3 G3:q@1
+L: B2+B3:h@5+1 r:h | G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1 | G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1
+L: G2:q@5 D3+G3:q@2+1 B2:q@4 D3+G3:q@2+1 | A2+E3+G3:h.@5+2+1 A2:q@5 | G2+D3:h.@5+1 G2:q@5 | A2+E3:h@5+1 D3+F#3+C4:h@5+3+1 | G2:q@1 G2:e@1 G2:e@1 G2:q@1 r:q

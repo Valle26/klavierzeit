@@ -1,0 +1,29 @@
+title: Glühwürmchen-Idyll (Refrain, leicht)
+composer: Paul Lincke
+lyricist: Heinz Bolten-Baeckers
+category: Welt
+level: 3
+key: C
+time: 4/4
+bpm: 126
+search: glühwürmchen, glühwürmchen flimmre, glow worm, lysistrata, operette, berlin, lincke, gavotte
+sections: 2 4 4 4 4 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: r:w | r:w
+R: A4:q@3 G4:e@2 G4:e@2 F#4:q@1 G4:q@2 | G#4:q@3 A4:q@4 G#4:q@3 A4:q@4 | B4:q@5 A4:e@4 A4:e@2 G#4:q@1 A4:q@2 | B4:q@3 C5:q@4 B4:q@3 C5:q@4
+R: D5:q@5 C5:q@4 B4:q@3 C5:q@4 | B4:q@3 A4:q@2 G#4:q@1 A4:q@3 | C5:q@5 B4:q@4 Bb4:q@3 B4:q@4 | A4:q@3 G4:q@2 F#4:q@1 G4:q@2
+R: A4:q@3 G4:e@2 G4:e@2 F#4:q@1 G4:q@2 | G#4:q@3 A4:q@4 G#4:q@3 A4:q@4 | B4:q@5 A4:e@4 A4:e@4 G#4:q@3 A4:q@1 | B4:q@2 C5:q@3 B4:q@2 C5:q@3
+R: D5:q@4 C5:q@3 B4:q@2 C5:q@3 | B4:q@2 A4:q@1 D5:q.@4 C5:e@3 | C5:h.@3 r:q | r:h E4+G4+C5:h@1+2+5
+R: A5:q@3 G5:e@2 G5:e@2 F#5:q@1 G5:q@2 | G#5:q@3 A5:q@4 G#5:q@3 A5:q@4 | B5:q@5 A5:e@4 A5:e@2 G#5:q@1 A5:q@2 | B5:q@3 C6:q@4 B5:q@3 C6:q@4
+R: D6:q@5 C6:q@4 B5:q@3 C6:q@4 | B5:q@3 A5:q@2 G#5:q@1 A5:q@2 | C6:q@4 B5:q@3 Bb5:q@2 B5:q@3 | A5:q@2 G5:q@1 F#5:q@4 G5:q@5
+R: A4:q@1 G4:e@2 G4:e@2 F#4:q@1 G4:q@2 | G#4:q@3 A4:q@4 G#4:q@3 A4:q@4 | B4:q@5 A4:e@4 A4:e@4 G#4:q@3 A4:q@1 | B4:q@2 C5:q@3 B4:q@2 C5:q@3
+R: D5:q@4 C5:q@3 B4:q@2 C5:q@3 | B4:q@2 A4:q@1 D5:q.@4 C5:e@3 | C5:h.@3 r:q | r:h E4+G4+C5:h@1+2+5
+L: C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1
+L: C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1
+L: C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1
+L: C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1
+L: C3:q@5 E3+G3:q@3+1 G2:q@4 E3+G3:q@4+2 | D3:q@5 F3+A3:q@3+1 G2:q@1 F3+B3:q@3+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@2+1 | C3:q@2 G2:q@5 C3+G3:h@5+1
+L: C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1
+L: C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1
+L: C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | D3:q@4 F3+G3:q@2+1 G2:q@5 F3+G3:q@2+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1
+L: C3:q@5 E3+G3:q@3+1 G2:q@4 E3+G3:q@4+2 | D3:q@5 F3+A3:q@3+1 G2:q@1 F3+B3:q@3+1 | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@2+1 | C3:q@2 G2:q@5 C3+G3:h@5+1

@@ -1,0 +1,20 @@
+title: Eine kleine Nachtmusik (Thema, leicht)
+composer: Wolfgang Amadeus Mozart
+category: Klassik
+level: 3
+key: F
+time: 4/4
+bpm: 100
+search: mozart, serenade, kv 525, wecker, werbung, streicher, a little night music, allegro
+sections: 4 4 2 4 4
+credit: Hauptthema des 1. Satzes, von G-Dur nach F-Dur versetzt; Verzierungen vereinfacht; Satz: eigene Bearbeitung nach KV 525
+R: F4:q@4 r:e C4:e@1 F4:q@4 r:e C4:e@1 | F4:e@4 C4:e@1 F4:e@2 A4:e@4 C5:q@5 r:q | Bb4:q@4 r:e G4:e@2 Bb4:q@4 r:e G4:e@2 | Bb4:e@4 G4:e@2 E4:e@1 G4:e@3 C4:q@1 r:q
+R: F4:e@2 r:e F4:q.@2 A4:e@4 G4:e@3 F4:e@2 | F4:e@2 E4:e@1 E4:q.@1 G4:e@3 Bb4:e@5 E4:e@1 | G4:e@3 F4:e@2 F4:q.@2 A4:e@4 G4:e@3 F4:e@2 | F4:e@2 E4:e@1 E4:q.@1 G4:e@3 Bb4:e@5 E4:e@2
+R: F4:e@3 F4:e@3 F4:s@3 E4:s@2 D4:s@1 E4:s@2 F4:e@3 F4:e@3 A4:s@5 G4:s@4 F4:s@3 G4:s@4 | A4:e@5 A4:e@1 C5:s@3 Bb4:s@2 A4:s@1 Bb4:s@2 C5:q@3 r:q
+R: C5:h@3 D5:h@4 | C5:e@3 Bb4:e@2 Bb4:q@2 Bb4:e@2 A4:e@1 A4:q@1 | A4:e@5 G4:e@4 G4:q@4 F4:e@3 E4:e@2 D4:e@1 E4:e@2 | F4:e@3 r:e G4:e@1 r:e A4:e@2 r:e r:q
+R: C5:h@4 D5:h@5 | C5:e@4 Bb4:e@3 Bb4:e@3 Bb4:e@3 Bb4:e@3 A4:e@2 A4:e@2 A4:e@2 | A4:e@2 G4:e@1 G4:e@1 G4:e@5 F4:e@4 E4:e@3 D4:e@2 E4:e@3 | A3+C4+F4:h@1+2+5 r:h
+L: F3:q@2 r:e C3:e@5 F3:q@2 r:e C3:e@5 | F3:e@2 C3:e@5 F3:e@2 A3:e@1 C4:q@1 r:q | Bb3:q@2 r:e G3:e@4 Bb3:q@2 r:e G3:e@4 | Bb3:e@2 G3:e@4 E3:e@5 G3:e@1 C3:q@5 r:q
+L: F3+A3:q@5+3 F3+A3:q@5+3 F3+A3:q@5+3 F3+A3:q@5+3 | E3+Bb3:q@5+2 E3+Bb3:q@5+2 E3+Bb3:q@5+2 E3+Bb3:q@5+2 | F3+A3:q@4+2 F3+A3:q@4+2 F3+A3:q@4+2 F3+A3:q@4+2 | E3+Bb3:q@5+2 E3+Bb3:q@5+2 E3+Bb3:q@5+2 E3+Bb3:q@5+2
+L: F3+A3:q@4+2 E3+Bb3:q@5+2 F3+A3:q@4+2 E3+Bb3:q@5+2 | F3+A3:q@4+2 E3+Bb3:q@5+2 F3+A3:q@4+2 r:q
+L: F3+A3:h@2+1 Bb2+F3:h@5+1 | C3+E3+G3:h@5+3+1 D3+F3+A3:h@5+3+1 | Bb2+D3+F3:h@5+3+1 C3+Bb3:h@5+1 | F3:q@1 C3:q@2 F2:q@5 r:q
+L: F3:e@5 A3:e@3 C4:e@1 A3:e@3 F3:e@5 Bb3:e@2 D4:e@1 Bb3:e@2 | C3+E3+G3:h@5+3+1 D3+F3+A3:h@5+3+1 | Bb2+D3+F3:h@5+3+1 C3+Bb3:h@5+1 | F3:q@1 C3:q@2 F2:q@5 r:q

@@ -1,0 +1,24 @@
+title: Andante aus dem Klavierkonzert Nr. 21 (Thema, leicht)
+composer: Wolfgang Amadeus Mozart
+category: Klassik
+level: 3
+key: F
+time: 3/4
+bpm: 92
+search: mozart, kv 467, elvira madigan, klavierkonzert c-dur, 2. satz, entspannung, piano concerto 21
+sections: 2 4 4 4 4 4 4
+credit: Triolen als Achtel im 3/4-Takt notiert; Satz: eigene Bearbeitung nach KV 467
+R: r:h. | r:h.
+R: F5:h@4~ F5:e.@4 C5:s@1 | A5:h@3~ A5:e.@3 F5:s@1 | C6:h.@5 | r:q. Bb5:e.@4 A5:s@3 G5:s@2 F5:s@1
+R: F5:q.@1 G5:q.@2 | r:h. | C5:h.@1 | E5:q.@2 G5:q.@3
+R: Bb5:h.@5 | r:q. D6:e@5 C6:e@4 Bb5:e@3 | Ab5:e@1 A5:e@2 A5:h@2~ | A5:h.@2
+R: C6:h.@4~ | C6:h.@4 | Bb5:h.@3~ | Bb5:h.@3
+R: D6:h.@5~ | D6:h.@5 | C6:h.@4 | r:q. Bb5:e.@3 A5:s@2 G5:s@1 F5:s@3
+R: E5:h.@2~ | E5:h@2~ E5:e.@2 F5:s@3 | F5:h.@3 | A4+C5+F5:h.@1+2+5
+L: F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1 | F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1
+L: F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1 | F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1 | F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1 | F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1
+L: E3:e@5 G3:e@3 C4:e@1 E3:e@5 G3:e@3 C4:e@1 | E3:e@5 G3:e@3 C4:e@1 E3:e@5 G3:e@3 C4:e@1 | E3:e@5 G3:e@3 C4:e@1 E3:e@5 G3:e@3 C4:e@1 | E3:e@5 G3:e@3 C4:e@1 E3:e@5 G3:e@3 C4:e@1
+L: E3:e@5 G3:e@3 C4:e@1 E3:e@5 G3:e@3 C4:e@1 | E3:e@5 G3:e@3 C4:e@1 E3:e@5 G3:e@3 C4:e@1 | F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1 | F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1
+L: F3:e@5 A3:e@3 Eb4:e@1 F3:e@5 A3:e@3 Eb4:e@1 | A3:e@5 C4:e@3 Eb4:e@1 A3:e@5 C4:e@3 Eb4:e@1 | Bb3:e@4 D4:e@2 F4:e@1 Bb3:e@4 D4:e@2 F4:e@1 | F3:e@5 Bb3:e@2 D4:e@1 F3:e@5 Bb3:e@2 D4:e@1
+L: F3:e@5 B3:e@2 D4:e@1 F3:e@5 B3:e@2 D4:e@1 | G3:e@5 B3:e@3 D4:e@1 G3:e@5 B3:e@3 D4:e@1 | F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1 | F3:e@5 A3:e@3 C4:e@1 F3:e@5 A3:e@3 C4:e@1
+L: C3:e@5 E3:e@3 G3:e@1 C3:e@5 E3:e@3 G3:e@1 | C3:e@5 E3:e@3 Bb3:e@1 C3:e@5 E3:e@3 Bb3:e@1 | F3:e@4 A3:e@2 C4:e@1 F3:e@5 A3:e@3 C4:e@1 | F3+A3+C4:h.@5+3+1

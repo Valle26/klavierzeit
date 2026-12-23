@@ -1,0 +1,29 @@
+title: Polowetzer Tanz (Tanz der Mädchen, Thema, leicht)
+composer: Alexander Borodin
+category: Klassik
+level: 3
+key: F
+time: 4/4
+pickup: 2
+bpm: 96
+search: polowezer tänze, fürst igor, prince igor, borodin, stranger in paradise, polovtsian dances, ballett, tanz der mädchen
+sections: 4 4 4 4 4 4 4 3
+credit: Von A-Dur nach F-Dur versetzt und gekürzt; Satz: eigene Bearbeitung
+R: G4:q@1 G4:q@1
+R: D5:h.@5 C5:e@4 D5:e@5 | Bb4:q@3 A4:e@2 G4:e@1 A4:e@2 Bb4:e@3 C5:q@4~ | C5:h.@4 D5:q@5 | A4:q@2 G4:e@1 F4:e@3 D4:q@1 D4:q@1
+R: G4:h.@4 A4:q@5 | G4:q@4 F4:e@3 E4:e@2 F4:e@3 E4:e@2 D4:q@1~ | D4:h.@1 E4:q@2 | F4:q@3 A4:q@5 G4:q@1 G4:q@1
+R: Bb4:h.@3 C5:q@4 | Bb4:q@3 A4:e@2 G4:e@1 A4:e@2 Bb4:e@3 C5:q@4~ | C5:h.@4 Db5:q@5 | C5:q@4 A4:q@1 Db5:q@2 Db5:q@2
+R: F5:h.@4 G5:q@5 | F5:q@4 Eb5:e@3 Db5:e@2 C5:e@1 Bb4:e@3 A4:q@2~ | A4:h.@2 Bb4:q@3 | C5:q@4 Bb4:e@3 A4:e@2 G4:q@1 G4:q@1
+R: Bb4:h.@4 C5:q@5 | Bb4:q@4 A4:e@3 G4:e@2 F4:e@1 G4:e@2 A4:q@3~ | A4:h.@3 Bb4:q@4 | A4:q@3 F4:q@1 G4:q@2 G4:q@2
+R: D5:h.@5 C5:e@4 D5:e@5 | Bb4:q@3 A4:e@2 G4:e@1 A4:h@2~ | A4:w@2 | r:h G4:q@1 G4:q@1
+R: D5:h.@5 C5:e@4 D5:e@5 | Bb4:q@3 A4:e@2 G4:e@1 A4:e@2 Bb4:e@3 C5:q@4~ | C5:h.@4 D5:q@5 | A4:q@2 G4:e@1 F4:e@3 D4:q@1 D4:q@1
+R: G4:h.@4 A4:q@5 | G4:q@4 F4:e@3 E4:e@2 F4:e@3 E4:e@2 D4:q@1~ | D4:w@1
+L: r:h
+L: Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 | C3:e@5 E3:e@3 Bb3:e@1 E3:e@3 C3:e@5 G3:e@2 Bb3:e@1 G3:e@3 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 F3:e@3 C3:e@5 F3:e@2 C3:e@5 | F3:e@3 A3:e@2 C4:e@1 A3:e@2 F3:e@1 C3:e@2 F3:e@1 C3:e@2
+L: G2:e@5 D3:e@2 G3:e@1 D3:e@2 Bb2:e@4 D3:e@2 G3:e@1 D3:e@2 | G2:e@5 D3:e@2 G3:e@1 D3:e@2 Bb2:e@4 D3:e@2 G3:e@1 D3:e@4 | D3:e@4 A3:e@1 F3:e@3 A3:e@1 D3:e@5 A3:e@1 F3:e@3 A3:e@1 | D3:e@5 A3:e@1 F3:e@3 A3:e@1 D3:e@5 A3:e@1 F3:e@3 A3:e@1
+L: Db3:e@5 F3:e@3 Bb3:e@1 F3:e@3 Db3:e@5 F3:e@3 Bb3:e@1 F3:e@3 | Db3:e@5 F3:e@3 Bb3:e@1 F3:e@3 Db3:e@5 F3:e@3 Bb3:e@1 F3:e@4 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 F3:e@3 C3:e@5 F3:e@2 C3:e@5 | F3:e@3 A3:e@2 C4:e@1 A3:e@2 F3:e@1 C3:e@4 F3:e@1 C3:e@4
+L: Bb2:e@5 F3:e@2 G3:e@1 F3:e@2 Bb2:e@5 F3:e@2 G3:e@1 F3:e@2 | Bb2:e@5 F3:e@2 G3:e@1 F3:e@2 Bb2:e@5 F3:e@2 G3:e@1 F3:e@4 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 F3:e@3 C3:e@5 F3:e@2 C3:e@5 | F3:e@3 A3:e@2 C4:e@1 A3:e@2 F3:e@1 C3:e@4 F3:e@1 C3:e@4
+L: Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 | C3:e@5 E3:e@3 Bb3:e@1 E3:e@3 C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 | D3:e@5 A3:e@1 F3:e@3 A3:e@1 D3:e@5 A3:e@1 F3:e@3 A3:e@1 | D3:e@5 A3:e@1 F3:e@3 A3:e@1 D3:e@5 A3:e@1 F3:e@3 A3:e@1
+L: G2:e@5 D3:e@2 G3:e@1 D3:e@2 Bb2:e@4 D3:e@2 G3:e@1 D3:e@4 | C3:e@5 E3:e@3 Bb3:e@1 E3:e@3 C3:e@5 G3:e@1 Bb3:e@2 G3:e@1 | A2:e@5 E3:e@2 G3:e@1 E3:e@2 C#3:e@4 E3:e@2 G3:e@1 E3:e@2 | A2:e@5 E3:e@2 G3:e@1 E3:e@2 C#3:e@4 E3:e@2 G3:e@1 E3:e@2
+L: Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 | C3:e@5 E3:e@3 Bb3:e@1 E3:e@3 C3:e@5 G3:e@2 Bb3:e@1 G3:e@3 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 F3:e@3 C3:e@5 F3:e@2 C3:e@5 | F3:e@3 A3:e@2 C4:e@1 A3:e@2 F3:e@1 C3:e@2 F3:e@1 C3:e@2
+L: G2:e@5 D3:e@2 G3:e@1 D3:e@2 Bb2:e@4 D3:e@2 G3:e@1 D3:e@2 | G2:e@5 D3:e@2 G3:e@1 D3:e@2 Bb2:e@4 D3:e@2 G3:e@1 D3:e@3 | F2+C3:h@3+1 F3+A3:h@3+1

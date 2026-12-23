@@ -1,0 +1,18 @@
+title: Adagio cantabile aus der „Pathétique“ (Thema, leicht)
+composer: Ludwig van Beethoven
+category: Klassik
+level: 3
+key: C
+time: 4/4
+bpm: 66
+search: beethoven, sonate pathetique, opus 13, 2. satz, langsamer satz, ruhig, midnight, klaviersonate nr. 8
+sections: 4 4 4 4
+credit: Von As-Dur nach C-Dur versetzt, Notenwerte verdoppelt; Satz: eigene Bearbeitung nach op. 13
+R: E4:h@2 D4:h@1 | G4:h.@3 F4:q@2 | E4:q@1 G4:q@2 C5:q@4 D5:q@5 | G4:h.@1 G#4:q@2
+R: A4:h@3 D4:q@1 E4:e@3 F4:e@4 | G4:h@5 C#4:h@2 | F4:h@5 E4:e@4 D4:e@3 C4:e@2 B3:e@1 | D4:h@3 C4:h@2
+R: E5:h@2 D5:h@1 | G5:h.@3 F5:q@2 | E5:q@1 G5:q@2 C6:q@4 D6:q@5 | G5:h.@1 G#5:q@2
+R: A5:h@3 D5:q@1 E5:e@3 F5:e@4 | G5:h@5 C#5:h@2 | F5:h@5 E5:e@4 D5:e@3 C5:e@2 B4:e@1 | D5:h@3 E4+G4+C5:h@1+2+5
+L: C3+G3:h@4+1 F3+B3:h@4+1 | E3+C4:h@5+1 B2+G3:h@5+1 | C3+G3:q@4+1 B2+G3:q@5+1 A2+E3:q@5+1 A2+F#3:q@5+1 | G2+D3:h.@5+1 B2+F3:q@5+1
+L: F3+C4:h@5+1 F3+A3:h@5+3 | E3+C4:h@5+1 A2+G3:h@5+1 | D3+A3:h@5+1 G2+F3:h@5+1 | C3+F3:h@5+2 C3+E3:h@5+3
+L: C3:e@5 G3:e@1 E3:e@3 G3:e@1 F3:e@2 B3:e@1 G3:e@3 B3:e@1 | E3:e@5 C4:e@1 G3:e@4 C4:e@1 B2:e@5 G3:e@1 D3:e@4 G3:e@1 | C3:e@5 G3:e@1 B2:e@4 G3:e@1 A2:e@5 E3:e@1 A2:e@5 F#3:e@1 | G2:e@5 D3:e@2 B3:e@1 D3:e@4 G3:e@1 D3:e@4 F3:e@2 B2:e@5
+L: F3:e@2 C4:e@1 A3:e@3 C4:e@1 F3:e@3 A3:e@1 D3:e@5 A3:e@1 | E3:e@4 C4:e@1 G3:e@4 C4:e@1 A2:e@5 G3:e@1 E3:e@3 G3:e@1 | D3:e@4 A3:e@1 F3:e@3 A3:e@1 G2:e@5 F3:e@1 D3:e@3 F3:e@1 | C3:e@4 F3:e@2 A3:e@1 F3:e@2 C3+G3:h@5+1

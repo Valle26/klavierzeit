@@ -1,0 +1,29 @@
+title: Ständchen (Leise flehen meine Lieder, leicht)
+composer: Franz Schubert
+lyricist: Ludwig Rellstab
+category: Klassik
+level: 3
+key: Dm
+time: 3/4
+bpm: 76
+search: schubert, serenade, schwanengesang, d 957, leise flehen, liebeslied, abend, romantisch
+sections: 4 4 4 4 4 4 4 4 4
+credit: 1. Strophe; Satz: eigene Bearbeitung nach D 957 Nr. 4
+R: r:h. | r:h. | r:h. | r:h.
+R: A4:et@2 Bb4:et@3 A4:et@2 D5:q.@5 A4:e@2 | G4:et@1 A4:et@2 G4:et@1 D5:q@5 G4:q@1 | A4:q.@2 G4:e@1 G4:et@5 F4:et@4 E4:et@3 | F4:h.@4
+R: A5:q.@4 G5:e@3 G5:et@3 F5:et@2 E5:et@1 | F5:h.@2 | A4:et@1 Bb4:et@2 A4:et@1 F5:q.@5 A4:e@2 | G4:et@1 A4:et@2 G4:et@1 E5:q.@5 D5:e@4
+R: C5:q.@3 Bb4:e@2 Bb4:et@3 A4:et@2 G4:et@1 | A4:h@2~ A4:e@2 D5:e@5 | C5:q.@4 Bb4:e@3 Bb4:et@3 A4:et@2 G4:et@1 | A4:h.@2
+R: A4:e.@1 C#5:s@3 F5:q.@5 E5:e@4 | D5:e.@3 A4:s@1 F4:q.@2 D4:e@1 | Bb4:et@2 A4:et@1 Bb4:et@2 D5:q.@4 Bb4:e@2 | A4:h.@1
+R: Bb4:et@2 A4:et@1 Bb4:et@2 D5:q.@4 Bb4:e@2 | A4:h.@1 | A4:e.@1 C#5:s@3 F5:q.@5 E5:e@4 | D5:e.@3 A4:s@1 F#4:q.@2 D4:e@1
+R: B4:et@3 A#4:et@2 B4:et@3 D5:q.@5 B4:e@3 | A4:h.@1 | G5:et@3 F#5:et@2 G5:et@3 B5:q.@5 G5:e@3 | F#5:h.@2
+R: G4+Bb4:h@1+2 Bb4+D5:e.@2+4 G4+Bb4:s@2+4 | F#4+A4:q.@2+4 F#4+A4:e@2+4 F#4+A4:e@2+4 F#4+A4:e@2+4 | G4+A4:q.@3+4 C#4+A4:e@1+4 E4+A4:e@1+4 G4+A4:e@3+4 | F#4+A4:h@2+4 F#4+A4:q@2+4
+R: G4+B4:h@3+5 B4+D5:e.@3+5 G4+B4:s@3+5 | F#4+A4:q.@2+4 F#4+A4:e@2+4 F#4+A4:e@2+4 F#4+A4:e@2+4 | G4+A4:q.@3+4 C#4+A4:e@1+4 E4+A4:e@1+4 G4+A4:e@3+4 | F#4+A4:h.@2+4
+L: D3:e@5 A3:e@2 D4:e@1 A3:e@2 D4:e@1 A3:e@1 | Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 Bb3:e@1 F3:e@2 | Bb2:e@5 G3:e@2 D4:e@1 G3:e@5 D4:e@1 G3:e@5 | A2:e@5 E3:e@2 C#4:e@1 E3:e@4 C#4:e@1 E3:e@4
+L: D3:e@5 A3:e@2 D4:e@1 A3:e@2 D4:e@1 A3:e@1 | Bb2:e@5 G3:e@2 D4:e@1 G3:e@5 D4:e@1 G3:e@5 | A2:e@5 G3:e@2 C#4:e@1 G3:e@3 C#4:e@1 G3:e@3 | D3:e@5 A3:e@2 D4:e@1 A3:e@2 D3:q@2
+L: A2:e@5 G3:e@1 C#4:e@1 G3:e@3 C#4:e@1 G3:e@3 | D3:e@5 A3:e@2 D4:e@1 A3:e@2 D4:e@1 A3:e@2 | D3:e@5 A3:e@2 D4:e@1 A3:e@2 D4:e@1 A3:e@1 | Bb2:e@5 G3:e@2 D4:e@1 G3:e@5 D4:e@1 G3:e@2
+L: C3:e@5 G3:e@2 Bb3:e@1 G3:e@3 Bb3:e@1 G3:e@3 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 C4:e@1 A3:e@2 | C3:e@5 G3:e@2 Bb3:e@1 G3:e@3 Bb3:e@1 G3:e@3 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 C4:e@1 A3:e@1
+L: A2:e@5 G3:e@2 C#4:e@1 G3:e@3 C#4:e@1 G3:e@3 | D3:e@5 A3:e@2 D4:e@1 A3:e@2 D4:e@1 A3:e@1 | Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@4 Bb3:e@1 F3:e@4 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 C4:e@1 A3:e@2
+L: C3:e@5 G3:e@2 Bb3:e@1 G3:e@3 Bb3:e@1 G3:e@3 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 C4:e@1 A3:e@1 | A2:e@5 G3:e@2 C#4:e@1 G3:e@2 C#4:e@1 G3:e@2 | D3:e@5 F#3:e@3 A3:e@1 F#3:e@3 A3:e@1 F#3:e@1
+L: G2:e@5 D3:e@2 B3:e@1 D3:e@5 B3:e@1 D3:e@5 | D3:e@5 F#3:e@3 A3:e@1 F#3:e@3 A3:e@1 F#3:e@2 | A2:e@5 E3:e@2 C#4:e@1 E3:e@4 C#4:e@1 E3:e@4 | D3:e@5 F#3:e@3 A3:e@1 F#3:e@3 A3:e@1 F#3:e@3
+L: D3:e@5 G3:e@2 Bb3:e@1 G3:e@2 Bb3:e@1 G3:e@2 | D3:e@5 F#3:e@3 A3:e@1 F#3:e@3 A3:e@1 F#3:e@2 | A2:e@5 E3:e@2 C#4:e@1 E3:e@4 C#4:e@1 E3:e@4 | D3:e@5 F#3:e@3 A3:e@1 F#3:e@3 A3:e@1 F#3:e@3
+L: D3:e@5 G3:e@2 B3:e@1 G3:e@2 B3:e@1 G3:e@2 | D3:e@5 F#3:e@3 A3:e@1 F#3:e@3 A3:e@1 F#3:e@2 | A2:e@5 E3:e@2 C#4:e@1 E3:e@4 C#4:e@1 E3:e@4 | D3+A3:h.@5+1

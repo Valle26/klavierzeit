@@ -1,0 +1,25 @@
+title: Die Forelle (1. Strophe, leicht)
+composer: Franz Schubert
+lyricist: Christian Friedrich Daniel Schubart
+category: Klassik
+level: 3
+key: C
+time: 2/4
+bpm: 76
+search: schubert, in einem bächlein helle, the trout, forellenquintett, fisch, bach, waschmaschine, d 550
+sections: 3 4 4 4 4 4 2
+credit: Von Des-Dur nach C-Dur versetzt; Satz: eigene Bearbeitung nach D 550
+R: r:st E4:st@1 F4:st@2 F#4:st@3 G4:st@1 A4:st@3 C5:e@5 G4:e@2 | r:st E4:st@1 F4:st@2 F#4:st@3 G4:st@1 A4:st@2 C5:e@4 G4:e@1 | C4+E4+C5:q@1+2+5 r:e G4:e@1
+R: C5:e@3 C5:e@3 E5:e@5 E5:e@5 | C5:q@3 G4:e@1 G4:e@1 | G4:e.@1 G4:s@1 D5:s@5 C5:s@4 B4:s@3 A4:s@2 | G4:q@1 r:e G4:e@1
+R: C5:e@3 C5:e@3 E5:e@5 E5:e@5 | C5:q@3 G4:e@1 C5:e@3 | B4:e@2 A4:s@1 B4:s@2 C5:e@3 F#4:e@1 | G4:q@2 r:e G4:e@1
+R: B4:e@2 B4:e@2 C5:s@3 B4:s@2 A4:s@1 B4:s@2 | C5:q@3 G4:e@1 C5:e@3 | B4:e@2 B4:e@2 B4:s@2 F5:s@5 D5:s@3 B4:s@1 | C5:q.@2 C5:e@2
+R: A4:e@1 A4:e@1 A4:e@1 C5:e@3 | C5:q@3 G4:e@1 G4:e@1 | G4:e.@1 G4:s@1 D5:e@4 B4:e@2 | C5:q.@3 C5:e@3
+R: B4:s@2 A4:s@1 A4:e@1 A4:s@1 C5:s@3 B4:s@2 D5:s@4 | C5:q@3 G4:e@1 G4:e@1 | G4:e.@1 G4:s@1 D5:e@5 B4:e@3 | C5:q@4 r:q
+R: r:st E4:st@1 F4:st@2 F#4:st@3 G4:st@1 A4:st@2 C5:e@4 G4:e@1 | C4+E4+C5:h@1+2+5
+L: C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | C3+G3:q@5+1 r:q
+L: C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | G2:e@1 F3+B3:e@4+1 G2:e@1 F3+B3:e@4+1 | G2:e@1 F3+B3:e@4+1 G2:e@1 F3+B3:e@3+1
+L: C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | D3:e@4 G3+B3:e@2+1 D3:e@5 F#3+C4:e@3+1 | G2:e@1 D3+B3:e@5+1 G2:e@1 D3+B3:e@5+1
+L: G2:e@1 F3+B3:e@4+1 G2:e@1 F3+B3:e@3+1 | C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | G2:e@1 F3+B3:e@4+1 G2:e@1 F3+B3:e@3+1 | C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1
+L: F3:e@3 A3+C4:e@3+1 F3:e@5 A3+C4:e@3+1 | C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | G2:e@1 F3+B3:e@4+1 G2:e@1 F3+B3:e@3+1 | C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1
+L: F3:e@3 A3+C4:e@3+1 F3:e@5 A3+C4:e@3+1 | C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | G2:e@1 F3+B3:e@4+1 G2:e@1 F3+B3:e@3+1 | C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1
+L: C3:e@5 E3+G3:e@3+1 C3:e@5 E3+G3:e@3+1 | C3+G3:h@5+1

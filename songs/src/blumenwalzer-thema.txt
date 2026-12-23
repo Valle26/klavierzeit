@@ -1,0 +1,20 @@
+title: Blumenwalzer (Thema, leicht)
+composer: Pjotr Iljitsch Tschaikowsky
+category: Klassik
+level: 4
+key: F
+time: 3/4
+bpm: 138
+search: walzer der blumen, waltz of the flowers, nussknacker, weihnachten, ballett, tschaikowski, tanz
+sections: 8 8 8 8 8
+credit: Von D-Dur nach F-Dur versetzt und gekürzt; Satz: eigene Bearbeitung nach op. 71a
+R: C4:q@1 F4:q@2 A4:q@4 | Bb4:h@5~ Bb4:e.@5 A4:s@4 | A4:h.@4~ | A4:h.@4 | C4:q@1 F4:q@2 A4:q@4 | Bb4:q@5 A4:q.@4 G4:e@3 | C5:h@5 F4:q@1 | r:q C4:e@1 D4:e@2 E4:e@3 F4:e@1
+R: F#4:e@2 A4:e@4 F#4:e@2 A4:e@4 G4:q@3 | r:q Eb4:e@1 F4:e@2 F#4:e@3 G4:e@1 | A4:e@2 C5:e@4 A4:e@2 C5:e@4 Bb4:q@3 | r:q G4:e@1 A4:e@2 Bb4:e@3 C5:e@1 | C#5:e@2 E5:e@4 D5:e@3 C#5:e@2 D5:e@3 E5:e@4 | G5:e@5 F5:e@4 E5:e@3 F5:e@4 D5:e@2 B4:e@1 | A4:h@2 G4:q@1~ | G4:e@1 F#4:e@3 F4:e@2 E4:e@1 r:q
+R: F5+A5:h@3+5 C5+E5:q@1+3 | E5+G5:h@3+5 A4+D5:q@1+3 | D5+F5:h@3+5 G4+Bb4:q@1+2 | E5:et@2 F5:et@3 E5:et@2 D#5:q@1 E5:q@2 | F5+Bb5:h@2+5 F5:q@2 | E5+A5:h@1+4 E5:q@1 | E5+G5:h@1+3 A4+C5:q@1+3 | F5:et@3 G5:et@4 F5:et@3 E5:q@2 F5:q@3
+R: F5+A5:h@3+5 C5+E5:q@1+3 | E5+G5:h@3+5 A4+D5:q@1+3 | D5+F5:h@3+5 G4+Bb4:q@1+2 | E5:et@4 F5:et@5 E5:et@4 D#5:q@3 E5:q@4 | F5+Bb5:h@1+4 F5:q@1 | F#5+Bb5:h@2+4 F#5:q@2 | G5+Bb5:h@2+4 G5:q@2 | C6:e@5 C5:e@1 D5:e@2 E5:e@3 F5:e@4 G5:e@5
+R: C5:q@1 F5:q@2 A5:q@4 | Bb5:h@5~ Bb5:e.@5 A5:s@4 | A5:h.@4~ | A5:h.@4 | C5:q@1 F5:q@2 A5:q@4 | Bb5:q@5 A5:q.@4 G5:e@3 | C6:h@5 F5:q@1 | F5:h.@1
+L: F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1 | F2:q@1 Db3+Bb3:q@4+1 Db3+Bb3:q@4+1 | F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1 | F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1 | F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1 | F2:q@1 Db3+Bb3:q@4+1 Db3+Bb3:q@4+1 | F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1 | F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1
+L: E3:q@3 G3+C4:q@3+1 G3+C4:q@3+1 | Eb3:q@5 G3+Bb3:q@3+1 G3+Bb3:q@3+1 | D3:q@5 G3+Bb3:q@4+2 G3+Bb3:q@4+2 | Bb2:q@4 D3+G3:q@4+1 D3+G3:q@4+1 | G2:q@4 D3+Bb3:q@4+1 D3+Bb3:q@4+1 | D3:q@4 F3+G3:q@2+1 F3+G3:q@2+1 | C#3:q@4 G3+Bb3:q@4+2 G3+Bb3:q@4+2 | C3:h@2 D3:e@1 C#3:e@2
+L: F2:q@5 C3+A3:q@5+1 C3+A3:q@5+1 | C3:q@5 E3+A3:q@2+1 E3+A3:q@2+1 | G2:q@2 F3+Bb3:q@5+2 F3+Bb3:q@5+2 | C3:q@5 E3+Bb3:q@3+1 E3+Bb3:q@3+1 | D3:q@5 F3+Bb3:q@5+2 F3+Bb3:q@5+2 | C3:q@5 E3+Bb3:q@5+2 E3+Bb3:q@5+2 | F2:q@5 C3+A3:q@5+1 C3+A3:q@5+1 | C3:q@5 F3+A3:q@3+1 F3+A3:q@3+1
+L: F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1 | C3:q@5 E3+A3:q@2+1 E3+A3:q@2+1 | G2:q@2 F3+Bb3:q@5+2 F3+Bb3:q@5+2 | C3:q@5 E3+Bb3:q@3+1 E3+Bb3:q@3+1 | Db3:q@5 F3+Bb3:q@3+1 F3+Bb3:q@3+1 | D3:q@5 F#3+Bb3:q@3+1 F#3+Bb3:q@3+1 | Eb3:q@5 G3+Bb3:q@4+2 G3+Bb3:q@4+2 | E3+Bb3:q@5+2 r:h
+L: F2:q@5 C3+A3:q@5+1 C3+A3:q@5+1 | F2:q@1 Db3+Bb3:q@4+1 Db3+Bb3:q@4+1 | F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1 | F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1 | F2:q@1 C3+A3:q@5+1 C3+A3:q@5+1 | C3:q@5 E3+Bb3:q@5+2 E3+Bb3:q@5+2 | F2:q@5 C3+A3:q@5+1 C3+A3:q@5+1 | F3+A3+C4:h.@5+3+1

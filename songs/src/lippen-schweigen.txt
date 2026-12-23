@@ -1,0 +1,27 @@
+title: Lippen schweigen (Die lustige Witwe, leicht)
+composer: Franz Lehár
+lyricist: Victor Léon, Leo Stein
+category: Welt
+level: 2
+key: G
+time: 3/4
+bpm: 116
+search: die lustige witwe, merry widow waltz, operette, walzer, hab mich lieb, lehar, wien, tanz
+sections: 4 4 4 4 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: D4:h@1 G4:q@2 | A4:h@3 B4:q@4 | D4:h@1 G4:q@2 | A4:h@3 B4:q@4
+R: C5:h.@5 | B4:h.@4 | A4:h.@3~ | A4:h.@3
+R: D4:h@1 A4:q@3 | B4:h@4 C5:q@5 | D4:h@1 A4:q@3 | B4:h@1 C5:q@2
+R: D5:h.@3 | C5:h.@2 | B4:h.@1~ | B4:h.@1
+R: E5:h@4 E5:q@4 | F#5:h@5 E5:q@4 | D5:h.@3 | G4:h.@1
+R: C5:h@4 C5:q@4 | D5:h@5 C5:q@4 | B4:h.@3~ | B4:h.@3
+R: A4:h@2 A4:q@2 | B4:h@3 A4:q@2 | D5:h@5 B4:q@4 | G4:h@2 E4:q@1
+R: G4:h.@2 | A4:h.@3 | G4:h.@2~ | G4:h.@2
+L: G2:q@1 D3+B3:q@5+1 D3+B3:q@5+1 | B2:q@5 D3+G3:q@4+1 D3+G3:q@4+1 | G2:q@4 D3+B3:q@4+1 D3+B3:q@4+1 | B2:q@5 D3+G3:q@4+1 D3+G3:q@4+1
+L: D3:q@4 F#3+C4:q@4+1 F#3+C4:q@4+1 | G2:q@1 D3+B3:q@5+1 D3+B3:q@5+1 | D3:q@5 F#3+C4:q@3+1 F#3+C4:q@3+1 | A2:q@1 F#3+C4:q@4+1 F#3+C4:q@4+1
+L: D3:q@4 F#3+C4:q@4+1 F#3+C4:q@4+1 | A2:q@1 F#3+C4:q@4+1 F#3+C4:q@4+1 | D3:q@4 F#3+C4:q@4+1 F#3+C4:q@4+1 | A2:q@1 F#3+C4:q@4+1 F#3+C4:q@4+1
+L: B2:q@4 D3+G3:q@4+1 D3+G3:q@4+1 | A2:q@4 F#3+C4:q@4+1 F#3+C4:q@4+1 | G2:q@1 D3+B3:q@5+1 D3+B3:q@5+1 | B2:q@5 D3+G3:q@4+1 D3+G3:q@4+1
+L: C3:q@5 E3+G3:q@3+1 E3+G3:q@3+1 | D3:q@4 F#3+C4:q@4+1 F#3+C4:q@4+1 | G2:q@1 D3+B3:q@5+1 D3+B3:q@5+1 | E3:q@5 G3+B3:q@3+1 G3+B3:q@3+1
+L: A2:q@1 E3+C4:q@5+1 E3+C4:q@5+1 | F#3:q@4 A3+C4:q@2+1 A3+C4:q@2+1 | B2:q@5 D#3+F#3:q@3+1 D#3+F#3:q@3+1 | B2:q@5 D#3+F#3:q@4+2 D#3+F#3:q@4+2
+L: D3:q@4 F#3+A3:q@2+1 F#3+A3:q@2+1 | C3:q@5 F#3+A3:q@2+1 F#3+A3:q@2+1 | B2:q@5 D3+G3:q@4+1 D3+G3:q@4+1 | C3:q@5 E3+G3:q@3+1 E3+G3:q@3+1
+L: A2:q@3 E3+G3:q@3+1 E3+G3:q@3+1 | D3:q@4 F#3+C4:q@4+1 F#3+C4:q@4+1 | G2:q@1 D3+B3:q@5+1 D3+B3:q@5+1 | G2+D3:h.@5+1

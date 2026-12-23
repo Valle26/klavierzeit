@@ -1,0 +1,26 @@
+title: Triumphmarsch aus „Aida“ (Thema, leicht)
+composer: Giuseppe Verdi
+lyricist: Antonio Ghislanzoni
+category: Klassik
+level: 3
+key: C
+time: 4/4
+pickup: 1
+bpm: 104
+search: aida, verdi, trompeten, einzug, sieger, gloria all egitto, ägypten, fußball, stadion, oper
+sections: 4 2 4 6 4 2
+credit: Von As-Dur nach C-Dur versetzt; Satz: eigene Bearbeitung nach „Aida“, 2. Akt
+R: G4:q@1
+R: C5:h.@4 D5:et@5 G4:et@1 D5:et@2 | E5:q@3 E5:q@3 E5:q@3 E5:et@3 F5:et@4 C5:et@1 | E5:q.@3 D5:e@2 C5:h@1 | D5:e@2 E5:e@3 E5:e.@3 D5:s@2 C5:q@1 D5:e.@2 E5:s@3
+R: E5:q@3 D5:e.@2 E5:s@3 E5:q@3 C5:e.@1 D5:s@5 | D5:h@5 A4:q@2 G4:q@1
+R: C5:h.@4 D5:et@5 G4:et@1 D5:et@3 | E5:q@4 E5:q@4 E5:q@4 E5:et@4 F5:et@5 C5:et@2 | E5:q.@4 D5:e@3 C5:h@2 | D5:e@3 E5:e@4 E5:e.@4 D5:s@3 C5:q@2 D5:e.@3 E5:s@4
+R: E5:q@4 D5:e.@3 E5:s@4 E5:q@4 D5:et@3 E5:et@4 D5:et@3 | C5:h.@2 C5:et@2 G4:et@1 C5:et@2 | D5:e.@3 G4:s@1 G4:h@1 C5:et@4 G4:et@1 C5:et@4 | D5:e.@5 G4:s@1 G4:h@1 C5:et@2 G4:et@1 C5:et@2 | D5:e.@3 G5:s@5 G5:q@5~ G5:e.@5 D5:s@2 D5:q@2 | r:e. G4:s@1 G4:q@1 G4:q@1 G4:q@1
+R: C5:h.@2 D5:et@3 G4:et@1 D5:et@3 | E5:q@4 E5:q@4 E5:q@4 E5:et@4 F5:et@5 C5:et@2 | E5:q.@4 D5:e@3 C5:h@2 | D5:e@3 E5:e@4 E5:e.@4 D5:s@3 C5:q@2 D5:e.@3 E5:s@4
+R: E5:q@4 D5:e.@3 E5:s@4 E5:q@4 D5:et@3 E5:et@4 D5:et@3 | E4+G4+C5:h@1+2+5 E5+G5+C6:h@1+2+5
+L: r:q
+L: C3:q@5 E3+G3:q@3+1 C3:q@5 B2+F3:q@5+2 | C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | G2:q@3 D3+F3:q@3+1 C3:q@4 E3+G3:q@2+1 | G2:q@5 D3+F3:q@2+1 C3:q@3 G3:q@1
+L: C3+G3:q@5+1 G2+F3:q@5+1 C3+G3:q@5+1 A2+E3:q@5+1 | D3:q@2 F#3+A3:q@2+1 G2:q@5 G2+F3:q@5+1
+L: C3:q@3 E3+G3:q@3+1 C3:q@5 B2+F3:q@5+2 | C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | G2:q@3 D3+F3:q@3+1 C3:q@4 E3+G3:q@2+1 | G2:q@5 D3+F3:q@2+1 C3:q@3 G3:q@1
+L: C3+G3:q@5+1 G2+F3:q@5+1 C3+G3:q@5+1 G2+F3:q@5+1 | C3:q@3 G3:q@1 C3:q@3 r:q | G2+D3:q@5+1 G2+D3:q@5+1 C3+Eb3:q@2+1 C3+Eb3:q@2+1 | G2+D3:q@5+1 G2+D3:q@5+1 C3+Eb3:q@2+1 C3+Eb3:q@2+1 | G2+D3:h@5+1 G2+D3:h@5+1 | G2:q@5 G2:q@5 B2+F3:q@3+1 G2+F3:q@5+1
+L: C3:q@3 E3+G3:q@3+1 C3:q@5 B2+F3:q@5+2 | C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | G2:q@3 D3+F3:q@3+1 C3:q@4 E3+G3:q@2+1 | G2:q@5 D3+F3:q@2+1 C3:q@3 G3:q@1
+L: C3+G3:q@5+1 G2+F3:q@5+1 C3+G3:q@5+1 G2+F3:q@5+1 | C3:q@2 G2:q@5 C3+G3:h@5+1
