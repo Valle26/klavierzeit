@@ -2,6 +2,7 @@
 
 Eine Klavier-Lernapp für iPad und Handy. Lieder suchen und Schritt für Schritt am eigenen Klavier lernen: Die App zeigt fallende Noten oder ein Notenheft, hört über das Mikrofon zu und wartet auf jeden Ton.
 
+- Rundgang beim ersten Start zum Mitmachen, danach Sprechblasen an den Knöpfen
 - Zwei Wege: **Lernen** (Schritt für Schritt) oder **Spielen** (vorspielen, nachspielen, Sterne, eine Band wächst mit)
 - **Anspielen**: einfach losspielen, die App erkennt das Lied und spielt mit
 - Ein Lied als **Gruß** verschicken; das Klavierheft als Datei sichern

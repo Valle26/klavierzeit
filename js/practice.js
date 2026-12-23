@@ -8,6 +8,7 @@ import { createMidi } from './midi.js';
 import { settings, saveSettings } from './store.js';
 import { createChain, stars, onsets, board, award, arrange, BAND, stageStep, finaleStep } from './spiel.js';
 import { snag } from './coach.js';
+import { tips } from './tipps.js';
 import { $, $$, icon, esc, dialog, closeDialog, seg, onSeg } from './ui.js';
 
 let live = null;            // laufende Übung
@@ -18,7 +19,7 @@ export function leavePractice() {
   if (!live) return; const x = live; live = null; cancelAnimationFrame(x.raf); clearTimeout(x.auto); clearTimeout(x.replay); sound.stopAll(); ear?.setMasked([]); ear?.stop(); x.stage.destroy(); x.el.textContent = ''; wake?.release?.().catch(() => {}); wake = null;
 }
 const awake = async () => { try { if (!wake || wake.released) wake = await navigator.wakeLock?.request('screen'); if (!live) { wake?.release(); wake = null; } } catch {} };
-document.addEventListener('visibilitychange', () => { if (!live) return; if (document.hidden) live.pause(); else { awake(); if (!$('#dialog').firstChild) live.resume(); } });
+document.addEventListener('visibilitychange', () => { if (!live) return; if (document.hidden) live.pause(); else { awake(); if (!$('#dialog').firstChild && !live.tip) live.resume(); } });
 
 function openEar() {
   ear ||= createListener({
@@ -38,8 +39,9 @@ function openEar() {
 export const ohr = {
   open(g) { guest = g; openEar(); if (earState === 'on') g.onState('on'); else ear.start(); },
   near(list) { ear?.setExpected(list, []); },
+  mask(list) { ear?.setMasked(list); },
   hand() { guest = null; },
-  close() { if (!guest) return; guest = null; ear?.stop(); earState = 'off'; },
+  close() { if (!guest) return; guest = null; ear?.setMasked([]); ear?.stop(); earState = 'off'; },
 };
 
 export function openPractice(el, ctx) {
@@ -113,7 +115,7 @@ export function openPractice(el, ctx) {
 
   // --- Eingaben von Tasten, Mikrofon oder Digitalpiano
   x.input = (m, source, vel = 0.75) => {
-    if (live !== x || !x.ses || (x.done && source === 'mic')) return; sound.init();
+    if (live !== x || !x.ses || x.tip || (x.done && source === 'mic')) return; sound.init();
     if (source === 'touch') { sound.play(m, { vel }); mask(m); }
     const want = x.ses.expected.find((e) => e.m === m); x.tape.push([now(), m, vel, source === 'mic' ? 1.1 : 0]);
     stage.key(m, { held: source !== 'mic', good: !!want, h: want?.h });
@@ -272,11 +274,24 @@ export function openPractice(el, ctx) {
     sound.setVolume(settings.volume); sound.load?.().catch?.(() => {}); awake();
     if (!midi) { try { midi = createMidi({ onNoteOn: (m, v) => live?.input(m, 'midi', v), onNoteOff: (m) => live?.release(m), onState: (s) => { midiOn = s === 'on' || s === 'connected'; } }); midi?.start?.(); } catch {} }
     if (settings.input === null) {
-      const d = dialog(`<h2>Wo spielst du?</h2><button class="choice" data-v="mic">${icon('mic')}<span><b>Am Klavier</b><span>Ich höre über das Mikrofon zu und warte auf dich. Beim Digitalpiano bitte ohne Kopfhörer. Nichts wird aufgenommen oder verschickt.</span></span></button><button class="choice" data-v="touch">${icon('tap')}<span><b>Auf dem Bildschirm</b><span>Du tippst die Tasten direkt an. Du kannst das jederzeit ändern.</span></span></button>`, { onClose: () => { sound.init(); begin(); } }); // danebengetippt: nur für jetzt, beim nächsten Mal wird wieder gefragt
-      d.addEventListener('click', (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; saveSettings({ input: v }); closeDialog(); sound.init(); if (v === 'mic') hearing(true); begin(); });
+      const d = dialog(`<h2>Wo spielst du?</h2><button class="choice" data-v="mic">${icon('mic')}<span><b>Am Klavier</b><span>Ich höre über das Mikrofon zu und warte auf dich. Beim Digitalpiano bitte ohne Kopfhörer. Nichts wird aufgenommen oder verschickt.</span></span></button><button class="choice" data-v="touch">${icon('tap')}<span><b>Auf dem Bildschirm</b><span>Du tippst die Tasten direkt an. Du kannst das jederzeit ändern.</span></span></button>`, { onClose: () => { sound.init(); first(); } }); // danebengetippt: nur für jetzt, beim nächsten Mal wird wieder gefragt
+      d.addEventListener('click', (e) => { const v = e.target.closest('[data-v]')?.dataset.v; if (!v) return; saveSettings({ input: v }); closeDialog(); sound.init(); if (v === 'mic') hearing(true); first(); });
       return;
     }
-    sound.init(); if (settings.input === 'mic') hearing(true); begin();
+    sound.init(); if (settings.input === 'mic') hearing(true); first();
+  }
+  // Beim ersten Mal erklären Sprechblasen die Knöpfe, erst danach geht es los
+  function first() {
+    begin(); if (ctx.enter || x.entered || x.custom) return; const k = x.step.kind;
+    x.tip = tips(el, [
+      ...(k === 'kette' ? [['reihe', '.line.perlen', 'Deine Reihe', 'Jeder Punkt ist ein Ton. Ich spiele ein paar vor, du spielst sie nach, und die Reihe wächst.']] : []),
+      ...(k === 'finale' ? [['konzert', '.line.perlen', 'Du gibst das Tempo vor', 'Die Band wartet auf dich. Ihre Instrumente erklingen erst, wenn du den nächsten Ton spielst.']] : []),
+      ['vorspielen', '#p-hear', 'Vorspielen', k === 'listen' ? 'Hier hältst du das Vorspielen an.' : 'Ich spiele dir die Stelle noch einmal vor, so oft du magst.'],
+      ['skip', '#p-skip', 'Überspringen', 'Kommst du an einem Ton nicht weiter, geht es hier trotzdem weiter.'],
+      ['ansicht', '[data-seg="Ansicht"]', 'Fallend oder Noten', 'Wechsle, wann du willst, auch mitten im Lied.'],
+      ['tempo', '#p-set', 'Einstellungen', 'Hier stellst du Tempo, Hilfe und Lautstärke ein.'],
+    ], () => { x.tip = false; if (live === x) begin(); });
+    if (x.tip) { x.pause(); say(''); }
   }
   x.say = say; x.hearing = hearing; $('.stage', el).addEventListener('pointerdown', () => { if (earState === 'muted') { ear.stop(); ear.start(); } }, true); x.slim = (v) => stage.setSlim(v);
   x.band = isGame() ? board(song, ctx.getProgress(), x.step.hands).band : 0;

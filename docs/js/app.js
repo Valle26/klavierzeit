@@ -6,6 +6,8 @@ import { board, stageStep, finaleStep, BAND } from './spiel.js';
 import { $, $$, icon, esc, dialog, closeDialog, seg, onSeg } from './ui.js';
 import { openPractice, leavePractice } from './practice.js';
 import { openTry, leaveTry } from './anspielen.js';
+import { openTour, leaveTour, tourAtStart } from './rundgang.js';
+import { tips, closeTips, known as knownTips, freshTips } from './tipps.js';
 import { gruss, verschenken, sichern, leise } from './post.js';
 
 const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer'];
@@ -66,6 +68,7 @@ $('#sichern').onclick = () => sichern({ progress: app.progress, own: app.own, da
   for (const [id, s] of Object.entries(o.own || {})) if (/^eigen-[\w-]+$/.test(id) && !app.own[id]) try { preview(unpack(s)); app.own[id] = { ...s, id }; } catch {}
   write('own', app.own); write('progress', app.progress); start();
 } });
+$('#rundgang-los').onclick = () => { drop('rundgang'); write('rundgang', null); freshTips(); go('rundgang'); };
 $('#quellen').onclick = () => { dialog(`<h2>Quellen und Lizenzen</h2><p>Alle Stücke sind gemeinfreie Werke. Die einfachen Fassungen der Lieder sind eigens für diese App gesetzt. Die übrigen Noten stammen aus dem Mutopia Project und der Sammlung PDMX, sie wurden für die App angepasst. Die meisten sind gemeinfrei oder CC0, einige stehen unter CC BY oder CC BY-SA. Notensetzer, Lizenz und Quelle stehen bei jedem Lied ganz unten.</p><p>Klavierklang: Salamander Grand Piano V3 von Alexander Holm, CC BY 3.0, Auswahl gekürzt. Schriften: Figtree und Bravura, SIL Open Font License.</p><div class="acts"><button class="btn">Schließen</button></div>`).querySelector('.btn').onclick = closeDialog; };
 
 // ---------- Lied und Lernweg
@@ -106,6 +109,14 @@ async function lied(id) {
   } else $('#los').onclick = () => run(now); if (!play && concert && now !== concert) $('#ganz').onclick = () => run(concert); if (!play && weak) $('#knifflig').onclick = () => run(weak);
   $$('.cell button', el).forEach((b) => (b.onclick = () => run(steps[+b.dataset.i])));
   if (app.own[id]) $('#weg').onclick = () => { const d = dialog(`<h2>„${esc(s.title)}“ entfernen?</h2><p>Das Lied und dein Fortschritt dazu werden von diesem Gerät gelöscht.</p><div class="acts"><button class="btn quiet" data-a="0">Behalten</button><button class="btn" data-a="1">Entfernen</button></div>`); d.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; closeDialog(); if (a === '1') { delete app.own[id]; const { [id]: _, ...rest } = app.progress.songs; app.progress = { ...app.progress, songs: rest }; write('entfernt', [...read('entfernt', []), id]); write('own', app.own); write('progress', app.progress); app.songs.delete(id); go('start'); } }); };
+  tips(el, [
+    ['wege', '.wahl .seg', 'Zwei Wege', '„Lernen“ geht Schritt für Schritt. „Spielen“ macht daraus ein Spiel mit Sternen und einer Band.'],
+    ...(play ? [['etappen', '.etappe', 'Etappen', 'Jede Karte ist ein Stück des Lieds. Hast du es nachgespielt, bekommst du bis zu drei Sterne.'],
+      ['band', '.band', 'Deine Band', 'Mit den Etappen kommen Instrumente dazu. Sie spielen mit, wenn du ein Stück am Ende ganz durchspielst.'],
+      ['finale', '.etappe.finale', 'Konzert mit Band', 'Zum Schluss spielt ihr das ganze Lied zusammen.']]
+      : [['weg', '.path', 'Dein Weg', 'Jede Spalte ist ein Stück des Lieds. Du gehst Kreis für Kreis nach unten und kannst jeden davon antippen.']]),
+    ['los', '#los', 'Hier geht es los', 'Ich merke mir, wo du stehst. Ein Tipp genügt, und es geht dort weiter.'],
+  ]);
   requestAnimationFrame(() => { const p = $('.path', el), n = $('.cell .now', el); if (p && n) p.scrollLeft = n.getBoundingClientRect().left - p.getBoundingClientRect().left - p.clientWidth / 2; });
 }
 
@@ -126,11 +137,15 @@ $('#datei').addEventListener('change', async (e) => {
 // ---------- Wege
 export const go = (h) => { if (location.hash.slice(1) === h) route(); else location.hash = h; };
 async function route() {
-  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { h = ''; } const [, where, id] = /^(lied|ueben|gruss)-(.+)$/.exec(h ||= 'start') || [null, h === 'anspielen' ? 'spiel' : 'start'];
-  closeDialog(); if (where !== 'ueben') leavePractice(); if (where !== 'spiel') leaveTry(); if (where !== 'gruss') leise(); write('ort', { h, t: Date.now() });
+  let h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch { h = ''; } const [, where, id] = /^(lied|ueben|gruss)-(.+)$/.exec(h ||= 'start') || [null, { anspielen: 'spiel', rundgang: 'rundgang' }[h] || 'start'];
+  closeDialog(); closeTips(); if (where !== 'ueben') leavePractice(); if (where !== 'spiel') leaveTry(); if (where !== 'gruss') leise(); if (where !== 'rundgang') leaveTour(); write('ort', { h, t: Date.now() });
   $$('.screen').forEach((x) => (x.hidden = x.id !== where));
   if (where === 'gruss') return gruss($('#gruss'), h, { index: app.index, go, day });
   if (where === 'lied') return lied(id);
+  if (where === 'rundgang') {
+    let s; try { s = await song('alle-meine-entchen'); } catch {} if (location.hash !== '#rundgang') return; if (!s) return location.replace('#start');
+    return openTour($('#rundgang'), { song: s, leave: () => location.replace('#start'), play: (x) => location.replace('#lied-' + x), done: () => knownTips('suche', 'anspielen', 'heute', 'wege', 'ansicht', 'los') });
+  }
   if (where === 'spiel') return openTry($('#spiel'), {
     prints: async () => ({ ...(await (await fetch('songs/erkennung/melodien.json')).json()), ...Object.fromEntries(await Promise.all(Object.keys(app.own).map(async (id) => [id, (await import('./erkennen.js')).print(await song(id))]))) }),
     meta: (id) => app.own[id] || app.index.find((m) => m.id === id), song,
@@ -144,6 +159,7 @@ async function route() {
     return openPractice($('#ueben'), { song: s, step, enter: given?.enter, enterText: given?.enterText, getProgress: () => prog(id), saveProgress: (p) => save(id, p), day, keepTape: (t) => (app.tapes[id] = t), gruss: app.own[id] ? null : () => verschenken(s, app.tapes[id]), stepName: (x) => stepName(s, x), leave: () => location.replace('#lied-' + id), nextSteps: () => plan(s, prog(id)) });
   }
   start();
+  tips($('#start'), [['suche', '.find', 'Lied suchen', 'Tippe einen Titel oder Komponisten ein, oder einfach „Weihnachten“.'], ['anspielen', '#anspielen', 'Anspielen', 'Spiel ein paar Töne am Klavier. Ich erkenne das Lied und spiele mit.'], ['heute', '.next', 'Für dich ausgesucht', 'Hier steht immer, was heute gut passt.']]);
 }
 addEventListener('hashchange', route);
 
@@ -167,9 +183,10 @@ function hint() {
 (async () => {
   try { app.index = await (await fetch('songs/index.json')).json(); } catch { app.index = []; }
   // Beim Erlauben des Mikrofons kann die Seite neu laden: dann dort weitermachen
-  const ort = read('ort', null); if (!location.hash.slice(1) && ort && Date.now() - ort.t < 120000 && /^(lied|ueben)-/.test(ort.h)) history.replaceState(null, '', '#' + ort.h);
+  const ort = read('ort', null); if (!location.hash.slice(1) && ort && Date.now() - ort.t < 120000 && /^(lied-|ueben-|rundgang$)/.test(ort.h)) history.replaceState(null, '', '#' + ort.h);
+  if (!location.hash.slice(1) && !settings.rundgang && app.index.length) history.replaceState(null, '', '#rundgang'); // beim ersten Mal
   await route();
-  connect(({ progress, own }) => { app.progress = { ...cleanProgress(progress), last: progress.last }; app.own = own; if (!$('#start').hidden) start(); });
+  connect(({ progress, own }) => { app.progress = { ...cleanProgress(progress), last: progress.last }; app.own = own; if (settings.rundgang && tourAtStart()) location.replace('#start'); if (!$('#start').hidden) start(); });
   if (!app.index.length && !ownMeta().length) $('#liste').innerHTML = '<p class="mute">Die Lieder konnten nicht geladen werden. Prüf die Verbindung und öffne die App noch einmal.</p>';
   if (alone) { offline().catch(() => {}); navigator.storage?.persist?.().catch(() => {}); hint(); }
 })();
