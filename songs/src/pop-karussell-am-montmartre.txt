@@ -1,0 +1,30 @@
+title: Karussell am Montmartre
+composer: Klavierzeit
+category: Pop
+level: 4
+key: Am
+time: 3/4
+bpm: 138
+search: pop, walzer, paris, frankreich, akkordeon, film, verträumt, jahrmarkt
+sections: 2 4 4 4 4 4 4 4 4 4
+credit: Eigenes Stück für Klavierzeit
+R: r:h. | r:h.
+R: A4:e@1 C5:e@2 E5:q@4 E5:q@4 | F5:e@5 E5:e@4 C5:h@2 | B4:e@1 D5:e@2 G#5:q@4 G#5:q@4 | A5:e@5 G#5:e@4 E5:h@2
+R: A4:e@1 C5:e@2 E5:q@3 A5:q@5 | G5:e@4 F5:e@3 D5:h@1 | E5:e@2 D5:e@1 B4:q@3 G#4:q@2 | A4:h.@1
+R: G5:h@5 E5:q@3 | D5:e@2 E5:e@3 G5:q@5 D5:q@2 | F5:h@4 C5:q@1 | E5:e@3 F5:e@4 E5:q@3 C5:q@1
+R: D5:h@2 A5:q@5 | C5:e@1 D5:e@4 E5:q@5 A4:q@2 | G#4:q@1 B4:q@2 D5:q@4 | C5:e@3 B4:e@2 A4:h@1
+R: A4:e@1 C5:e@2 E5:q@4 E5:q@4 | F5:e@5 E5:e@4 C5:h@2 | B4:e@1 D5:e@2 G#5:q@4 G#5:q@4 | A5:e@5 G#5:e@4 E5:h@2
+R: A4:e@1 C5:e@2 E5:q@3 A5:q@5 | G5:e@4 F5:e@3 D5:h@1 | E5:e@2 D5:e@1 B4:q@3 G#4:q@2 | A4:h.@1
+R: G5:h@5 E5:q@3 | D5:e@2 E5:e@3 G5:q@5 D5:q@2 | F5:h@4 C5:q@1 | E5:e@3 F5:e@4 E5:q@3 C5:q@1
+R: D5:h@2 A5:q@5 | C5:e@1 D5:e@4 E5:q@5 A4:q@2 | G#4:q@1 B4:q@2 D5:q@4 | C5:e@3 B4:e@2 A4:h@1
+R: F5:q@4 E5:q@3 D5:q@2 | C5:e@1 D5:e@2 E5:q@3 A5:q@5 | G#5:q@4 E5:q@2 B4:q@1 | C5+E5+A5:h.@1+2+5
+L: A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1 | A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1
+L: A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1 | A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1 | E3:q@3 G#3+B3:q@3+1 G#3+B3:q@3+1 | E3:q@5 G#3+B3:q@3+1 G#3+B3:q@3+1
+L: A2:q@3 C3+E3:q@3+1 C3+E3:q@3+1 | D3:q@3 F3+A3:q@3+1 F3+A3:q@3+1 | E3:q@4 G#3+B3:q@2+1 G#3+B3:q@2+1 | A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1
+L: C3:q@3 E3+G3:q@3+1 E3+G3:q@3+1 | G2:q@5 B2+D3:q@3+1 B2+D3:q@3+1 | F2:q@5 A2+C3:q@3+1 A2+C3:q@3+1 | C3:q@3 E3+G3:q@3+1 E3+G3:q@3+1
+L: D3:q@4 F3+A3:q@2+1 F3+A3:q@2+1 | A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1 | E3:q@3 G#3+B3:q@3+1 G#3+B3:q@3+1 | A2:q@3 C3+E3:q@3+1 C3+E3:q@3+1
+L: A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1 | A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1 | E3:q@3 G#3+B3:q@3+1 G#3+B3:q@3+1 | E3:q@5 G#3+B3:q@3+1 G#3+B3:q@3+1
+L: A2:q@3 C3+E3:q@3+1 C3+E3:q@3+1 | D3:q@3 F3+A3:q@3+1 F3+A3:q@3+1 | E3:q@4 G#3+B3:q@2+1 G#3+B3:q@2+1 | A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1
+L: C3:q@3 E3+G3:q@3+1 E3+G3:q@3+1 | G2:q@5 B2+D3:q@3+1 B2+D3:q@3+1 | F2:q@5 A2+C3:q@3+1 A2+C3:q@3+1 | C3:q@3 E3+G3:q@3+1 E3+G3:q@3+1
+L: D3:q@4 F3+A3:q@2+1 F3+A3:q@2+1 | A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1 | E3:q@3 G#3+B3:q@3+1 G#3+B3:q@3+1 | A2:q@3 C3+E3:q@3+1 C3+E3:q@3+1
+L: D3:q@2 F3+A3:q@2+1 F3+A3:q@2+1 | A2:q@5 C3+E3:q@3+1 C3+E3:q@3+1 | E3:q@3 G#3+B3:q@3+1 G#3+B3:q@3+1 | A2+E3:h.@3+1

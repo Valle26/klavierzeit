@@ -4,6 +4,7 @@ stille-nacht
 ode-an-die-freude
 fuer-elise
 jingle-bells
+pop-leuchtende-fenster
 amazing-grace
 kanon-in-d
 o-du-froehliche
@@ -14,11 +15,15 @@ der-mond-ist-aufgegangen
 aura-lee
 lib-we-wish-you
 pop-erster-zug-am-morgen
+pop-lichter-im-regen
+pop-zeitlupe
 greensleeves
 morgenstimmung
 die-gedanken-sind-frei
 guten-abend-gut-nacht
 drunken-sailor
+pop-tanz-auf-dem-boulevard
+pop-jenseits-der-umlaufbahn
 o-tannenbaum
 la-donna-e-mobile-leicht
 lib-oh-susanna
@@ -32,6 +37,8 @@ swing-low-sweet-chariot
 la-paloma
 korobeiniki
 schwarze-augen
+pop-regen-auf-dem-dach
+pop-unter-schwarzen-segeln
 lib-schwanensee
 lib-donauwalzer
 lib-carol-of-the-bells

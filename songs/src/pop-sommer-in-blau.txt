@@ -1,0 +1,30 @@
+title: Sommer in Blau
+composer: Klavierzeit
+category: Pop
+level: 3
+key: G
+time: 4/4
+bpm: 124
+search: pop, fröhlich, schwedischer pop, schlager, urlaub, sonne, tanzen
+sections: 2 4 4 4 4 4 4 4 4 4
+credit: Eigenes Stück für Klavierzeit
+R: r:w | r:w
+R: B4:q@1 D5:q@2 G5:q@5 F#5:q@4 | E5:h@3 C5:h@1 | D5:q@5 C5:q@4 A4:q@2 F#4:q@1 | B4:h@3 G4:h@1
+R: B4:q@2 D5:q@3 G5:q@5 F#5:q@4 | E5:h@3 B4:h@1 | C5:q@3 B4:q@2 A4:q@1 E5:q@3 | D5:h.@2 r:q
+R: E5:e@3 E5:e@3 E5:q@3 E5+G5:q@3+5 E5:q@3 | D5:e@2 D5:e@2 D5:q@2 D5+F#5:q@2+4 D5:q@2 | B4:e@1 C5:e@2 D5:q@3 G4+B4:q@1+3 G4:q@1 | B4+E5:h.@2+5 r:q
+R: E5:e@2 E5:e@2 E5:q@2 E5+G5:q@2+4 A5:q@5 | F#5:e@3 E5:e@2 D5:q@1 F#4+A4:q@1+2 C5:q@4 | G4+B4:q.@1+3 A4:e@2 G4:q@1 A4:q@2 | G4:h.@1 r:q
+R: B4:q@1 D5:q@2 G5:q@5 F#5:q@4 | E5:h@3 C5:h@1 | D5:q@5 C5:q@4 A4:q@2 F#4:q@1 | B4:h@3 G4:h@1
+R: B4:q@2 D5:q@3 G5:q@5 F#5:q@4 | E5:h@3 B4:h@1 | C5:q@3 B4:q@2 A4:q@1 E5:q@3 | D5:h.@2 r:q
+R: E5:e@3 E5:e@3 E5:q@3 E5+G5:q@3+5 E5:q@3 | D5:e@2 D5:e@2 D5:q@2 D5+F#5:q@2+4 D5:q@2 | B4:e@1 C5:e@2 D5:q@3 G4+B4:q@1+3 G4:q@1 | B4+E5:h.@2+5 r:q
+R: E5:e@2 E5:e@2 E5:q@2 E5+G5:q@2+4 A5:q@5 | F#5:e@3 E5:e@2 D5:q@1 F#4+A4:q@1+2 C5:q@4 | G4+B4:q.@1+3 A4:e@2 G4:q@1 A4:q@2 | G4:h.@1 r:q
+R: E5:e@2 E5:e@2 E5:q@2 G5:q@4 A5:q@5 | F#5:e@4 E5:e@3 D5:q@2 A4:q@1 F#5:q@4 | G5:h@5 B4:q@1 D5:q@2 | B4+D5+G5:h@1+2+5 r:h
+L: G2:q@5 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | D3:q@3 F#3+A3:q@3+1 D3:q@5 F#3+A3:q@3+1
+L: G2:q@3 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | C3:q@3 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | D3:q@5 F#3+A3:q@3+1 D3:q@5 F#3+A3:q@3+1 | G2:q@3 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1
+L: G2:q@5 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | E3:q@3 G3+B3:q@3+1 E3:q@5 G3+B3:q@3+1 | A2:q@3 C3+E3:q@3+1 A2:q@5 C3+E3:q@3+1 | D3:q@2 F#3+A3:q@2+1 D3:q@4 F#3+A3:q@2+1
+L: C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | D3:q@5 F#3+A3:q@3+1 D3:q@5 F#3+A3:q@3+1 | G2:q@3 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | E3:q@3 G3+B3:q@3+1 E3:q@5 G3+B3:q@2+1
+L: C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | D3:q@5 F#3+A3:q@3+1 D3:q@5 F#3+A3:q@3+1 | G2:q@3 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | G2:q@5 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1
+L: G2:q@5 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | C3:q@3 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | D3:q@5 F#3+A3:q@3+1 D3:q@5 F#3+A3:q@3+1 | G2:q@3 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1
+L: G2:q@5 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | E3:q@3 G3+B3:q@3+1 E3:q@5 G3+B3:q@3+1 | A2:q@3 C3+E3:q@3+1 A2:q@5 C3+E3:q@3+1 | D3:q@2 F#3+A3:q@2+1 D3:q@4 F#3+A3:q@2+1
+L: C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | D3:q@5 F#3+A3:q@3+1 D3:q@5 F#3+A3:q@3+1 | G2:q@3 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | E3:q@3 G3+B3:q@3+1 E3:q@5 G3+B3:q@2+1
+L: C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | D3:q@5 F#3+A3:q@3+1 D3:q@5 F#3+A3:q@3+1 | G2:q@3 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | G2:q@5 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1
+L: C3:q@3 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | D3:q@5 F#3+A3:q@3+1 D3:q@5 F#3+A3:q@3+1 | G2:q@3 B2+D3:q@3+1 G2:q@5 B2+D3:q@3+1 | G2+D3:h@5+1 r:h

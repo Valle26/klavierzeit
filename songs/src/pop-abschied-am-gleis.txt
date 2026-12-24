@@ -1,0 +1,30 @@
+title: Abschied am Gleis
+composer: Klavierzeit
+category: Pop
+level: 4
+key: F
+time: 4/4
+bpm: 112
+search: pop, abschied, schwedischer pop, ballade, dramatisch, wehmut, klavierläufe
+sections: 4 4 4 4 4 4 4 4 4 4
+credit: Eigenes Stück für Klavierzeit
+R: r:w | r:w | r:w | r:w
+R: A4:q@1 D5:e@3 E5:e@4 F5:q@5 E5:q@4 | D5:h.@3 r:q | C5:q@2 A4:e@1 Bb4:e@2 C5:q@3 D5:q@4 | G4:h.@1 r:q
+R: A4:q@1 D5:e@2 E5:e@3 F5:q@4 A5:q@5 | G5:q.@4 F5:e@3 D5:h@1 | F5:q@4 E5:q@3 D5:q@2 C5:q@1 | E5:h.@2 r:q
+R: F5:q@3 D5:e@1 F5:e@2 Bb5:q@5 A5:q@4 | G5:h@3 E5:h@2 | E5:q@2 C5:e@1 E5:e@2 A5:q@5 G5:q@4 | F5:h@3 D5:h@1
+R: F5:q@3 D5:e@1 F5:e@3 G5:q@4 A5:q@5 | G5:q.@4 F5:e@3 E5:q@2 C5:q@1 | A4:q@2 Bb4:q@3 C5:q@4 A4:q@2 | F4:h.@1 r:q
+R: A4:q@1 D5:e@3 E5:e@4 F5:q@5 E5:q@4 | D5:h.@3 r:q | C5:q@2 A4:e@1 Bb4:e@2 C5:q@3 D5:q@4 | G4:h.@1 r:q
+R: A4:q@1 D5:e@2 E5:e@3 F5:q@4 A5:q@5 | G5:q.@4 F5:e@3 D5:h@1 | F5:q@4 E5:q@3 D5:q@2 C5:q@1 | E5:h.@3 r:q
+R: D5+F5:q@1+3 D5:e@1 F5:e@2 F5+Bb5:q@2+5 A5:q@4 | E5+G5:h@1+3 C5+E5:h@1+3 | C5+E5:q@1+3 C5:e@1 E5:e@2 E5+A5:q@2+5 G5:q@4 | D5+F5:h@1+3 A4+D5:h@1+3
+R: D5+F5:q@1+3 D5:e@1 F5:e@3 D5+G5:q@1+4 A5:q@5 | E5+G5:q.@2+4 F5:e@3 C5+E5:q@1+3 C5:q@1 | F4+A4:q@1+3 Bb4:q@4 A4+C5:q@3+5 A4:q@3 | F4:h.@1 r:q
+R: D5:q@1 F5:q@2 Bb5:h@5 | G5:q.@3 F5:e@2 E5:q@1 G5:q@3 | F5:w@2 | A4+C5+F5:w@1+2+5
+L: D3:e@5 A3:e@2 D4:e@1 A3:e@2 F3:e@4 A3:e@2 D4:e@1 A3:e@1 | Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 D3:e@4 F3:e@2 Bb3:e@1 F3:e@1 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 A2:e@4 C3:e@2 F3:e@1 C3:e@5 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 E3:e@4 G3:e@2 C4:e@1 G3:e@2
+L: D3:e@5 A3:e@2 D4:e@1 A3:e@2 F3:e@4 A3:e@2 D4:e@1 A3:e@1 | Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 D3:e@4 F3:e@2 Bb3:e@1 F3:e@1 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 A2:e@4 C3:e@2 F3:e@1 C3:e@5 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 E3:e@4 G3:e@2 C4:e@1 G3:e@2
+L: D3:e@5 A3:e@2 D4:e@1 A3:e@2 F3:e@4 A3:e@2 D4:e@1 A3:e@1 | Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 D3:e@4 F3:e@2 Bb3:e@1 F3:e@1 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 A2:e@4 C3:e@2 F3:e@1 C3:e@5 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 E3:e@4 G3:e@2 C4:e@1 G3:e@2
+L: Bb2:q.@5 Bb3:q.@1 F3:q@2 | C3:q.@5 C4:q.@1 G3:q@2 | A2:q.@5 A3:q.@1 E3:q@4 | D3:q.@5 D4:q.@1 A3:q@1
+L: Bb2:q.@5 Bb3:q.@1 F3:q@2 | C3:q.@5 C4:q.@1 G3:q@4 | F2:q.@4 F3:q.@1 C3:q@2 | F2:q.@5 F3:q.@1 C3:q@4
+L: D3:e@3 A3:e@3 D4:e@1 A3:e@3 F3:e@5 A3:e@3 D4:e@1 A3:e@1 | Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 D3:e@4 F3:e@2 Bb3:e@1 F3:e@1 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 A2:e@4 C3:e@2 F3:e@1 C3:e@5 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 E3:e@4 G3:e@2 C4:e@1 G3:e@2
+L: D3:e@5 A3:e@2 D4:e@1 A3:e@2 F3:e@4 A3:e@2 D4:e@1 A3:e@1 | Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 D3:e@4 F3:e@2 Bb3:e@1 F3:e@1 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 A2:e@4 C3:e@2 F3:e@1 C3:e@5 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 E3:e@4 G3:e@2 C4:e@1 G3:e@2
+L: Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 D3:e@4 F3:e@2 Bb3:e@1 F3:e@2 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 E3:e@4 G3:e@2 C4:e@1 G3:e@2 | A2:e@5 E3:e@2 A3:e@1 E3:e@2 C3:e@4 E3:e@2 A3:e@1 E3:e@4 | D3:e@5 A3:e@2 D4:e@1 A3:e@2 F3:e@4 A3:e@2 D4:e@1 A3:e@1
+L: Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 D3:e@4 F3:e@2 Bb3:e@1 F3:e@2 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 E3:e@4 G3:e@2 C4:e@1 G3:e@5 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 A2:e@4 C3:e@2 F3:e@1 C3:e@2 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 A2:e@4 C3:e@2 F3:e@1 C3:e@4
+L: Bb2+F3:w@5+1 | C3+G3:w@5+1 | F2+C3:w@5+1 | F2+C3:w@5+1

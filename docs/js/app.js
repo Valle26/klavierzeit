@@ -8,7 +8,7 @@ import { openPractice, leavePractice } from './practice.js';
 import { openTry, leaveTry } from './anspielen.js';
 import { openTour, leaveTour, tourAtStart } from './rundgang.js';
 import { tips, closeTips, known as knownTips, freshTips } from './tipps.js';
-import { openWish, wishRows, findWishes } from './wunsch.js';
+import { openWish, wishRows, findWishes, alike } from './wunsch.js';
 import { gruss, verschenken, sichern, leise } from './post.js';
 
 const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer'];
@@ -58,7 +58,8 @@ function start() {
   const more = (k, n) => (app.open.has(k) ? '' : `<button class="mehr" data-mehr="${k}">Alle ${n} zeigen</button>`);
   const groups = heads ? LEVEL.map((name, l) => [name, l, list.filter((s) => s.level === l).sort((a, b) => (a.hit || 999) - (b.hit || 999) || lib(a) - lib(b))]).filter((g) => g[2].length) : [];
   const songsHtml = heads ? groups.map(([name, l, g]) => { const cut = app.filter !== 'Beliebt' && g.length > FEW + 4 && !app.open.has('' + l); return `<h2 class="stufe">${name}${cut ? more('' + l, g.length) : ''}</h2>` + (cut ? g.slice(0, FEW) : g).map(card).join(''); }).join('') : list.map(card).join('');
-  el.className = 'grid'; el.innerHTML = (exact || !list.length || wishes.length ? '' : '<p class="stufe mute">Meintest du das hier?</p>') + (pop ? wishRows(wishes, { q, open: app.open.has('pop') }) + '<h2 class="stufe">Gleich spielbar</h2>' + songsHtml : (exact || !wishes.length ? songsHtml : '') + wishRows(wishes, { q, open: app.open.has('pop') }));
+  const near = q ? [...new Set(wishes.map(alike))].map((id) => app.index.find((x) => x.id === id)).filter((x) => x && !(exact && list.includes(x))).slice(0, 4) : []; // eigene Stücke zu geschützten Songs
+  el.className = 'grid'; el.innerHTML = (exact || !list.length || wishes.length ? '' : '<p class="stufe mute">Meintest du das hier?</p>') + (pop ? wishRows(wishes, { q, open: app.open.has('pop') }) + '<h2 class="stufe">Gleich spielbar</h2>' + songsHtml : (exact || !wishes.length ? songsHtml : '') + wishRows(wishes, { q, open: app.open.has('pop') }) + (near.length ? '<h2 class="stufe">Mit ähnlichem Gefühl, gleich spielbar</h2>' + near.map(card).join('') : ''));
 }
 $('#anspielen').onclick = () => go('anspielen');
 $('#heute').addEventListener('click', (e) => { const b = e.target.closest('.auch'); if (b) go('lied-' + b.dataset.id); });

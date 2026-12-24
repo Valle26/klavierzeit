@@ -261,3 +261,4 @@ p.stufe.klein { font-size: 17px; font-weight: 450; margin: -18px 0 -4px; max-wid
 .sheet .choice span { display: grid; text-align: left; gap: 2px }
 @media (max-width: 600px) { .wuensche { grid-template-columns: 1fr } p.stufe.klein { margin-top: -14px } }
 @media (max-height: 460px) and (min-width: 601px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 18px } .song .art svg { height: 104px } .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none } .tabs::-webkit-scrollbar { display: none } .tabs button { flex: none } .holen { gap: 10px; margin: 4px 0 } .holen li { font-size: 16.5px } }
+.holen a { color: var(--r); white-space: nowrap }

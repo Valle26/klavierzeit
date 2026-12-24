@@ -1,0 +1,30 @@
+title: Unter schwarzen Segeln
+composer: Klavierzeit
+category: Pop
+level: 4
+key: Em
+time: 6/8
+bpm: 132
+search: pop, piraten, abenteuer, meer, schiff, filmmusik, wild, schnell
+sections: 2 4 4 4 4 4 4 4 4 4
+credit: Eigenes Stück für Klavierzeit
+R: r:h. | r:h.
+R: E5:q@2 B4:e@1 E5:q@2 F#5:e@3 | G5:q@4 F#5:e@3 E5:q@2 B4:e@1 | F#5:q@3 D5:e@1 F#5:q@3 A5:e@5 | G5:q.@4 E5:q.@2
+R: E5:q@2 C5:e@1 G5:q@4 E5:e@2 | F#5:q@3 D5:e@1 A5:q@5 F#5:e@3 | G5:e@4 F#5:e@3 E5:e@2 F#5:q@3 D#5:e@1 | E5:q.@2 r:q.
+R: D5:q@1 G5:e@3 B5:q@5 A5:e@4 | A5:q@5 F#5:e@4 D5:q.@2 | C5:q@1 E5:e@2 A5:q@5 G5:e@4 | G5:q@4 E5:e@2 B4:q.@1
+R: D5:q@1 G5:e@3 B5:q@5 A5:e@4 | F#5:q@2 A5:e@4 D5:q.@1 | E5:q@2 G5:e@4 E5:q@2 C5:e@1 | D#5:q.@3 B4:q.@1
+R: E5:q@4 B4:e@1 E5:q@2 F#5:e@3 | G5:q@4 F#5:e@3 E5:q@2 B4:e@1 | F#5:q@3 D5:e@1 F#5:q@3 A5:e@5 | G5:q.@4 E5:q.@2
+R: E5:q@2 C5:e@1 G5:q@4 E5:e@2 | F#5:q@3 D5:e@1 A5:q@5 F#5:e@3 | G5:e@4 F#5:e@3 E5:e@2 F#5:q@3 D#5:e@1 | E5:q.@2 r:q.
+R: D5:q@1 G5:e@3 B5:q@5 A5:e@4 | A5:q@5 F#5:e@4 D5:q.@2 | C5:q@1 E5:e@2 A5:q@5 G5:e@4 | G5:q@4 E5:e@2 B4:q.@1
+R: D5:q@1 G5:e@3 B5:q@5 A5:e@4 | F#5:q@2 A5:e@4 D5:q.@1 | E5:q@2 G5:e@4 E5:q@2 C5:e@1 | D#5:q.@2 B4:q.@1
+R: E5:q@3 C5:e@1 G5:q@4 E5:e@2 | F#5:q@3 D5:e@1 A5:q@4 F#5:e@2 | E5:q@1 G5:e@3 B5:q.@5 | G4+B4+E5:q.@1+2+5 r:q.
+L: E3:q@5 B3:e@1 B3:q@1 E3:e@5 | E3:q@5 B3:e@1 B3:q@1 E3:e@5
+L: E3:q@5 B3:e@1 B3:q@1 E3:e@5 | E3:q@5 B3:e@1 B3:q@1 E3:e@4 | D3:q@5 A3:e@1 A3:q@1 D3:e@5 | E3:q@4 B3:e@1 B3:q@1 E3:e@3
+L: C3:q@5 G3:e@1 G3:q@1 C3:e@5 | D3:q@4 A3:e@1 A3:q@1 D3:e@4 | E3:q@3 B3:e@1 B2:q@5 F#3:e@2 | E3:q@3 B3:e@1 B3:q@1 E3:e@2
+L: G2:q@5 D3:e@1 D3:q@1 G2:e@5 | D3:q@2 A3:e@1 A3:q@1 D3:e@2 | A2:q@5 E3:e@1 E3:q@1 A2:e@5 | E3:q@2 B3:e@1 B3:q@1 E3:e@2
+L: G2:q@5 D3:e@1 D3:q@1 G2:e@5 | D3:q@2 A3:e@1 A3:q@1 D3:e@4 | C3:q@5 G3:e@1 G3:q@1 C3:e@4 | B2:q@5 F#3:e@1 F#3:q@1 B2:e@5
+L: E3:q@2 B3:e@1 B3:q@1 E3:e@5 | E3:q@5 B3:e@1 B3:q@1 E3:e@4 | D3:q@5 A3:e@1 A3:q@1 D3:e@5 | E3:q@4 B3:e@1 B3:q@1 E3:e@3
+L: C3:q@5 G3:e@1 G3:q@1 C3:e@5 | D3:q@4 A3:e@1 A3:q@1 D3:e@4 | E3:q@3 B3:e@1 B2:q@5 F#3:e@2 | E3:q@3 B3:e@1 B3:q@1 E3:e@2
+L: G2:q@5 D3:e@1 D3:q@1 G2:e@5 | D3:q@2 A3:e@1 A3:q@1 D3:e@2 | A2:q@5 E3:e@1 E3:q@1 A2:e@5 | E3:q@2 B3:e@1 B3:q@1 E3:e@2
+L: G2:q@5 D3:e@1 D3:q@1 G2:e@5 | D3:q@2 A3:e@1 A3:q@1 D3:e@4 | C3:q@5 G3:e@1 G3:q@1 C3:e@4 | B2:q@5 F#3:e@1 F#3:q@1 B2:e@5
+L: C3:q@4 G3:e@1 G3:q@1 C3:e@5 | D3:q@4 A3:e@1 A3:q@1 D3:e@5 | E3:q@4 B3:e@1 B3:q@1 E3:e@5 | E3+B3:q.@5+1 r:q.
