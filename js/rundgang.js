@@ -36,7 +36,7 @@ export function openTour(el, ctx) {
 
   // ---------- Bühne mit Klaviatur, wie in der Übung
   function stage(hands, to, onKey) {
-    bild.innerHTML = '<canvas role="img" aria-label="Klaviatur und Noten"></canvas>'; const s = x.stage = createStage($('canvas', bild), { onKey });
+    bild.innerHTML = '<canvas role="img" aria-label="Klaviatur und Noten"></canvas>'; const s = x.stage = createStage($('canvas', bild), { onKey }); s.setSparks(settings.funken);
     if (location.hostname === '127.0.0.1') globalThis.__tasten = (m) => { const g = s.geo(), k = g.key.get(m), r = $('canvas', bild).getBoundingClientRect(); return [r.left + k.x + k.w / 2, r.top + g.top + k.h * 0.85]; }; // nur für Tests
     s.setSong(song); s.setView(x.view, false); s.setSection(0, to); s.setHands(hands); s.setHelp(3); s.setFingers(true); s.setGlow(1); s.setPos(0); return s;
   }

@@ -6,7 +6,7 @@ export function read(key, fallback) { if (mem.has(key)) return mem.get(key); try
 export function disk(key) { try { return JSON.parse(localStorage.getItem(P + key)); } catch { return null; } }
 export function write(key, value) { mem.set(key, value); let kept = true; try { localStorage.setItem(P + key, JSON.stringify(value)); } catch { kept = false; } push(key, value); return kept || !!cloud; }
 export const drop = (key) => mem.delete(key);
-export const settings = { view: 'score', input: null, accompany: true, volume: 0.8, help: 'auto', modus: 'lernen', ...read('settings', {}) };
+export const settings = { view: 'score', input: null, accompany: true, volume: 0.8, help: 'auto', modus: 'lernen', funken: true, ...read('settings', {}) };
 export const saveSettings = (patch) => { Object.assign(settings, patch); write('settings', settings); };
 
 // ---------- Private Kopie

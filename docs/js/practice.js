@@ -58,7 +58,7 @@ export function openPractice(el, ctx) {
     <div class="line"><i id="p-line"></i></div>
     <div class="stage"><canvas aria-label="Klaviatur und Noten. Die Tasten lassen sich antippen." role="img"></canvas><p class="say off" id="p-say" aria-live="polite"></p></div>`;
   const stage = createStage($('canvas', el), { onKey: (m, down) => (down ? x.input(m, 'touch') : x.release(m, 'touch')) });
-  stage.setSong(song); stage.setView(settings.view, false);
+  stage.setSong(song); stage.setView(settings.view, false); stage.setSparks(settings.funken);
 
   const x = live = { el, stage, raf: 0, ses: null, step: ctx.step, custom: false, demo: null, tape: [], sayT: 0, stuck: 0, help: 3, glow: 1, glowAt: 0, last: null };
   const say = (t, ms = 0) => { const s = $('#p-say', el); clearTimeout(x.sayT); if (!t) { s.classList.add('off'); return; } s.textContent = t; s.classList.remove('off'); if (ms) x.sayT = setTimeout(() => s.classList.add('off'), ms); };
@@ -243,6 +243,7 @@ export function openPractice(el, ctx) {
       <div class="opt"><span>Die App</span>${seg('Modus', st.mode === 'steady' ? 'steady' : 'wait', [['wait', 'wartet auf dich'], ['steady', 'hält den Takt']])}</div>`}
       <div class="opt"><span>Tempo</span><label class="slide"><input id="o-tempo" type="range" min="30" max="120" step="5" value="${tempo}" aria-label="Tempo in Prozent"><output>${tempo} %</output></label></div>
       <div class="opt"><span>Hilfe</span>${seg('Hilfe', settings.help, [['auto', 'Automatisch'], ['3', 'Viel'], ['1', 'Nur Namen'], ['0', 'Keine']])}</div>
+      <div class="opt"><span>Effekt bei fallenden Noten</span>${seg('Effekt', settings.funken, [['true', 'An'], ['false', 'Aus']])}</div>
       <div class="opt"><span>Andere Hand spielt mit</span>${seg('Begleitung', settings.accompany, [['true', 'Ja'], ['false', 'Nein']])}</div>
       <div class="opt"><span>Ich spiele</span>${seg('Eingabe', settings.input === 'mic' && earState === 'off' ? 'touch' : settings.input || 'touch', [['mic', 'am Klavier'], ['touch', 'auf dem Bildschirm']])}</div>
       <div class="opt"><span>Lautstärke</span><label class="slide"><input id="o-vol" type="range" min="0" max="100" step="5" value="${Math.round(settings.volume * 100)}" aria-label="Lautstärke"><output>${Math.round(settings.volume * 100)} %</output></label></div>
@@ -250,6 +251,7 @@ export function openPractice(el, ctx) {
     const next = { ...st }; let changed = false; const set = (k, v) => { if (next[k] !== v) { next[k] = v; changed = true; } };
     if (!isGame()) { onSeg(d, 'Hände', (v) => set('hands', v)); onSeg(d, 'Modus', (v) => set('mode', v)); }
     onSeg(d, 'Hilfe', (v) => { saveSettings({ help: v }); changed = changed || 'soft'; }); onSeg(d, 'Begleitung', (v) => { saveSettings({ accompany: v === 'true' }); changed = changed || 'soft'; });
+    onSeg(d, 'Effekt', (v) => { saveSettings({ funken: v === 'true' }); stage.setSparks(settings.funken); });
     onSeg(d, 'Eingabe', (v) => { saveSettings({ input: v }); hearing(v === 'mic'); });
     $('#o-tempo', d).oninput = (e) => { e.target.nextElementSibling.textContent = e.target.value + ' %'; set('tempo', e.target.value / 100); };
     $('#o-vol', d).oninput = (e) => { e.target.nextElementSibling.textContent = e.target.value + ' %'; saveSettings({ volume: e.target.value / 100 }); sound.setVolume(settings.volume); };

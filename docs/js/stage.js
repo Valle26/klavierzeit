@@ -2,6 +2,7 @@
 // Beide Ansichten zeigen dieselben Notenobjekte; `morph` 0 = fallend, 1 = Notenheft.
 import { struck, range, isBlack, germanName } from './music.js';
 import { engrave, header } from './engrave.js';
+import { createSparks } from './funken.js';
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -17,6 +18,12 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     expected: [], view: 'roll', morph: 0, morphFrom: 0, morphT0: 0, cam: null, camV: 0, camBar: 0, marks: new Map(), pulses: [], keys: new Map(), W: 0, H: 0, idle: false,
   };
   let col = {}, geo = {}, head = null, last = 0;
+  // Effekt beim Treffer, nur bei fallenden Noten und nie, wenn das Gerät ruhige Bilder verlangt
+  const sparks = createSparks(), hits = new Map(); S.sparks = true;
+  const sparky = () => S.sparks && !calm.matches && S.morph < 1;
+  const forget = () => { S.marks.clear(); S.pulses = []; hits.clear(); };
+  // Klingt der getroffene Ton noch? Beim Warten auf den nächsten Ton höchstens so lang wie der Balken steht
+  const rings = (n) => hits.has(n.n) && S.pos < n.t + n.d - 0.05;
   const active = (h) => S.hands === 'b' || S.hands === h;
   const lit = (t) => inside(t) && t >= (S.span?.[0] ?? -1) - 0.01 && t < (S.span?.[1] ?? Infinity) - 0.01;
   // Übt nur eine Hand, steht nur ihr System da, dafür deutlich größer. Liedtext bleibt immer.
@@ -28,6 +35,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
   function theme() {
     const cs = getComputedStyle(document.documentElement), v = (n) => cs.getPropertyValue(n).trim();
     col = { bg: v('--bg'), soft: v('--soft'), line: v('--line'), ink: v('--ink'), mute: v('--mute'), faint: v('--faint'), r: v('--r'), l: v('--l'), rs: v('--r-soft'), ls: v('--l-soft'), white: v('--key'), black: v('--key-black'), edge: v('--key-edge'), on: v('--on'), name: v('--key-ink') };
+    col.dark = hex(col.bg)[0] < 128;
   }
 
   function resize() {
@@ -62,7 +70,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
       if (geo.paged) pages(L, top, tall);
       else { geo.sp = Math.min(clamp((top - (low ? 14 : 26)) / tall, low ? 7 : 9, solo() ? 32 : 27), Math.max(9, S.W / (solo() ? 38 : 43))); geo.base = geo.sy = (top - tall * geo.sp) / 2 - geo.lo * geo.sp + 2; }
     }
-    head = null; S.cam = null; S.scroll = null;
+    head = null; S.cam = null; S.scroll = null; sparks.clear();
   }
 
   // Wie viel Höhe das geübte Stück im Notensystem braucht (Töne weit außerhalb des Abschnitts zählen nicht)
@@ -98,7 +106,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     S.layout.heads.forEach((h) => { if (!S.byHead.has(h.n)) S.byHead.set(h.n, []); S.byHead.get(h.n).push(h); });
     const own = new Set(S.tones.map((t) => t.n));
     S.extra = S.layout.heads.filter((h) => !own.has(h.n) || S.byHead.get(h.n)[0] !== h);
-    S.from = 0; S.to = song.length; S.pos = 0; S.band = undefined; S.marks.clear(); S.pulses = []; S.cam = null;
+    S.from = 0; S.to = song.length; S.pos = 0; S.band = undefined; forget(); S.cam = null;
     S.named = new Map(song.notes.map((n, i) => [i, germanName(n.s)]));
     measure();
   }
@@ -143,10 +151,24 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     const seen = S.rows ? S.rows.map((q, k) => k).filter((k) => k > S.scroll - 1.02 && k < S.scroll + top / geo.rowH + 0.02) : null;
     const each = (fn) => { for (const k of seen) { const q = line(k), y = geo.sy + geo.lo * sp - 0.8 * sp; c.save(); c.beginPath(); c.rect(0, y, k === S.rows.length - 1 ? W : Math.min(W, sx(q.x1) + sp * 0.12), geo.rowH); c.clip(); fn(soft, q, k); c.restore(); } };
     if (soft > 0) seen ? each(paper) : paper(soft);
+    if (M < 1) burst(dt, now, 1 - soft); // hinter den Balken, damit Namen und Finger lesbar bleiben
     notes(M, now);
     if (soft > 0) seen ? each(front) : front(soft);
     c.restore();
     keyboard(now);
+  }
+
+  const glowing = (fn) => { c.save(); if (col.dark) c.globalCompositeOperation = 'lighter'; fn(); c.restore(); }; // auf Dunkel addiert sich das Licht
+  function burst(dt, now, a) {
+    if (!sparky()) { if (sparks.count) sparks.clear(); return; }
+    const ring = S.tones.filter((n) => rings(n) && geo.key.has(n.m)), moving = Math.abs(S.pos - (S.was ?? S.pos)) > 1e-4; S.was = S.pos;
+    // Steht das Stück, weil es wartet, ziehen keine neuen Schweife nach
+    sparks.step(dt, moving ? ring.filter((n) => n.t + n.d - S.pos > 0.35 && now - hits.get(n.n) > 150).map((n) => [geo.key.get(n.m), n.h]) : [], geo.top);
+    if (!ring.length && !sparks.count) return;
+    glowing(() => {
+      for (const n of ring) sparks.glow(c, geo.key.get(n.m), n.h, geo.top, (now - hits.get(n.n)) / 1000, n.t + n.d - S.pos, col, a);
+      sparks.draw(c, geo.top, col, a);
+    });
   }
 
   // --- Fallende Ansicht: Bahnen
@@ -161,7 +183,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     c.textAlign = 'center';
     // Lichtsäule über der gesuchten Taste
     S.expected.forEach((e) => { const k = key.get(e.m); if (!k || !S.glow) return; const g = c.createLinearGradient(0, 0, 0, top); g.addColorStop(0, e.h === 'r' ? col.rs + '00' : col.ls + '00'); g.addColorStop(1, e.h === 'r' ? col.rs : col.ls); c.globalAlpha = a * S.glow; c.fillStyle = g; c.fillRect(k.x, 0, k.w, top); });
-    S.pulses.forEach((p) => { const k = key.get(p.m), q = (now - p.t0) / 620; if (!k || q > 1) return; const g = c.createLinearGradient(0, top * (0.35 * q), 0, top); const base = p.h === 'r' ? col.r : col.l; g.addColorStop(0, base + '00'); g.addColorStop(1, base); c.globalAlpha = a * 0.4 * (1 - q) * (1 - q); c.fillStyle = g; c.fillRect(k.x, 0, k.w, top); });
+    if (!sparky()) S.pulses.forEach((p) => { const k = key.get(p.m), q = (now - p.t0) / 620; if (!k || q > 1) return; const g = c.createLinearGradient(0, top * (0.35 * q), 0, top); const base = p.h === 'r' ? col.r : col.l; g.addColorStop(0, base + '00'); g.addColorStop(1, base); c.globalAlpha = a * 0.4 * (1 - q) * (1 - q); c.fillStyle = g; c.fillRect(k.x, 0, k.w, top); });
     c.globalAlpha = 1;
   }
 
@@ -221,20 +243,22 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
       if (m === 1 && (hx < -60 || hx > W + 60 || hy < -60 || hy > top + 60)) continue;
       if (!h && m > 0.5) continue;
       const names = S.help > 0;
-      const w = lerp(rw, L.headRx * 2 * sp, m), H = lerp(rh, L.headRy * 2 * sp, m), x = lerp(k.cx, hx, m), y = lerp(rb - rh / 2, hy, m);
+      const hot = m === 0 && sparky() && rings(n) && S.marks.get(n.n) !== 'miss', age = hot ? (now - hits.get(n.n)) / 1000 : 0;
+      const w = lerp(rw, L.headRx * 2 * sp, m) * (hot ? 1 + 0.34 * Math.exp(-age * 7) * Math.cos(age * 26) : 1), H = lerp(rh, L.headRy * 2 * sp, m), x = lerp(k.cx, hx, m), y = lerp(rb - rh / 2, hy, m);
       if (solo() && !active(n.h) && m === 1) continue;
       const on = active(n.h), isNow = want.has(n.n), done = (n.t < S.pos - 0.04 || S.marks.get(n.n) === 'hit') && !isNow, base = n.h === 'r' ? col.r : col.l;
       const mark = S.marks.get(n.n);
-      let a = (on ? 1 : 0.2 * (1 - m)) * (lit(n.t) ? 1 : 0.28); if (done && on) a *= lerp(0.45, mark === 'miss' ? 0.35 : 0.55, m);
+      let a = (on ? 1 : 0.2 * (1 - m)) * (lit(n.t) ? 1 : 0.28); if (done && on && !hot) a *= lerp(0.45, mark === 'miss' ? 0.35 : 0.55, m);
       const fill = m === 0 ? base : isNow || (done && mark !== 'miss' && on) ? base : mix(base, col.ink, m);
       c.save(); c.translate(x, y); c.rotate(-0.24 * m); c.globalAlpha = a;
       const rad = Math.min(14, w * 0.3, H / 2), rx = lerp(rad, w / 2, m), ry = lerp(rad, H / 2, m);
-      c.fillStyle = fill; c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, { x: rx, y: ry }); c.fill();
+      const near = hot ? Math.min(ppb * 0.62, H, 150) : 0; c.fillStyle = hot && rb > top - near * 0.5 ? sparks.melt(c, top, near, base, y) : hot ? base : fill; c.beginPath(); c.roundRect(-w / 2, -H / 2, w, H, { x: rx, y: ry }); c.fill();
       const hollow = h && h.kind !== 'quarter';
       if (hollow && m > 0) { const p = Math.max(1.8, sp * 0.13); c.globalAlpha = a * m; c.fillStyle = isNow ? (n.h === 'r' ? col.rs : col.ls) : col.bg; c.beginPath(); c.ellipse(0, 0, Math.max(0, w / 2 - p), Math.max(0, H / 2 - p * 0.8), 0, 0, 7); c.fill(); }
       c.restore();
       if (S.pulses.length && !calm.matches) for (const p of S.pulses) if (p.n === n.n && m > 0) { const q = Math.max(0, (now - p.t0) / 620); if (q < 1) { c.globalAlpha = (1 - q) * 0.7 * m; c.strokeStyle = base; c.lineWidth = 3 * (1 - q) + 0.5; c.beginPath(); c.ellipse(x, y, w / 2 + q * 24, H / 2 + q * 24, 0, 0, 7); c.stroke(); } }
-      if (names && w > (m < 0.35 ? 8 : 13) && (on || m > 0.5)) {
+      if (hot) a *= clamp(1 - age * 5, 0, 1); // die Schrift hat ihren Dienst getan
+      if (names && a > 0 && w > (m < 0.35 ? 8 : 13) && (on || m > 0.5)) {
         const name = S.named.get(n.n), z = lerp(Math.min(clamp(w * 0.58, 13, 34), Math.max(12, (H - 2) * 0.88)), L.headRy * 2 * sp * 0.8, m) * (name.length > 1 ? 0.8 : 1); // groß genug für den Blick vom Notenpult
         if (m > 0.5 || H > z) {
           c.globalAlpha = a; c.fillStyle = hollow && m > 0.5 ? (isNow ? base : col.ink) : col.on; c.font = `700 ${z}px Figtree, sans-serif`;
@@ -264,7 +288,7 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     const paint = (k) => {
       const e = want.get(k.m), p = S.keys.get(k.m), age = p ? (now - p.t0) / 1000 : 9, down = p && (p.held || age < 0.22);
       const lit = e && S.glow > 0, base = e && (e.h === 'r' ? col.r : col.l);
-      const y = top, h = k.h - (k.black ? 0 : 3) + (down ? 2 : 0), x = k.x + (k.black ? 0 : 0.75), kw = k.w - (k.black ? 0 : 1.5), r = k.black ? Math.min(7, w * 0.12) : Math.min(10, w * 0.15);
+      const y = top, h = k.h - (k.black ? 0 : 3) + (down ? 2 + (p.good && sparky() ? 5 * Math.exp(-age * 9) : 0) : 0), x = k.x + (k.black ? 0 : 0.75), kw = k.w - (k.black ? 0 : 1.5), r = k.black ? Math.min(7, w * 0.12) : Math.min(10, w * 0.15);
       c.fillStyle = k.black ? col.black : col.white; c.beginPath(); c.roundRect(x, y, kw, h, [0, 0, r, r]); c.fill();
       if (lit) { c.globalAlpha = S.glow; c.fillStyle = base; c.fill(); c.globalAlpha = 1; }
       if (down && !lit) { c.globalAlpha = p.held ? 0.9 : 0.9 * (1 - age / 0.22); c.fillStyle = p.good ? (p.h === 'l' ? col.l : col.r) : col.faint; c.fill(); c.globalAlpha = 1; }
@@ -319,13 +343,14 @@ export function createStage(canvas, { onKey = () => {} } = {}) {
     sounding(pos) { return S.tones.filter((n) => active(n.h) && inside(n.t) && n.t <= pos + 0.03 && pos < n.t + Math.max(0.2, n.d - 0.06)); },
     setView(v, animate = true) { if (v === S.view && !S.morphT0) { S.morph = v === 'score' ? 1 : 0; return; } S.view = v; if (animate) { S.morphFrom = S.morph; S.morphT0 = performance.now(); } else { S.morph = v === 'score' ? 1 : 0; S.morphT0 = 0; } },
     // Kette im Spielmodus: nur dieser Ausschnitt ist gerade gemeint
-    setSpan(a, b) { S.span = a === undefined ? null : [a, b]; S.marks.clear(); S.pulses = []; },
-    setSection(from, to) { S.span = null; S.from = from; S.to = to; S.lastT = Math.max(from, ...S.tones.filter((n) => inside(n.t)).map((n) => n.t)); S.marks.clear(); S.pulses = []; const cam = S.cam; measure(); if (!S.rows) S.cam = cam; },
+    setSpan(a, b) { S.span = a === undefined ? null : [a, b]; forget(); },
+    setSection(from, to) { S.span = null; S.from = from; S.to = to; S.lastT = Math.max(from, ...S.tones.filter((n) => inside(n.t)).map((n) => n.t)); forget(); const cam = S.cam; measure(); if (!S.rows) S.cam = cam; },
     setHands(h) { if (S.hands === h) return; S.hands = h; const cam = S.cam; measure(); if (!S.rows) S.cam = cam; }, setHelp(h) { S.help = h; }, setGlow(g) { S.glow = g; }, setFingers(v) { S.fingers = v; },
     // Am Klavier dient die Klaviatur nur zur Orientierung: im Handy-Querformat wird sie schmal und die Noten werden größer
     setSlim(v) { if (S.slim === v) return; S.slim = v; if (S.H < 420) { const cam = S.cam; measure(); if (!S.rows) S.cam = cam; } },
     setPos(t) { S.pos = t; }, setExpected(e) { S.expected = e; }, mark(n, how) { S.marks.set(n, how); },
-    pulse(n) { const x = S.song.notes[n]; S.pulses.push({ n, m: x.m, h: x.h, t0: performance.now() }); },
+    pulse(n) { const x = S.song.notes[n]; const t0 = performance.now(); S.pulses.push({ n, m: x.m, h: x.h, t0 }); hits.set(n, t0); const k = geo.key?.get(x.m); if (k && S.morph === 0 && sparky()) sparks.strike(k, x.h, geo.top, clamp(x.d / 1.25, 0.4, 1)); },
+    setSparks(v) { S.sparks = v; }, sparks,
     key(m, { held = false, good = true, h = 'r' } = {}) { S.keys.set(m, { t0: performance.now(), held, good, h }); },
     keyUp(m) { const k = S.keys.get(m); if (k) { k.held = false; k.t0 = performance.now(); } },
     get view() { return S.view; }, get keyTop() { return geo.top; }, state: S, geo: () => geo,
