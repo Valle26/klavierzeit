@@ -1,0 +1,19 @@
+title: For He’s a Jolly Good Fellow
+composer: Volksweise aus Frankreich
+category: Welt
+level: 3
+key: F
+time: 6/8
+pickup: 0.5
+bpm: 112
+search: jolly good fellow, hoch soll er leben, geburtstag, jubiläum, feier, glückwunsch, malbrough s'en va-t-en guerre, marlborough, and so say all of us, england
+sections: 4 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: F4:s@1 G4:s@2 | A4:q@3 A4:e@3 A4:e@3 G4:e@2 A4:e@3 | Bb4:q.@4 A4:q@3 A4:e@3 | G4:q@2 G4:e@2 G4:e@2 F4:e@1 G4:e@2 | A4:q.@3 F4:q@1 F4:s@1 G4:s@2 | A4:q@3 A4:e@3 A4:e@3 G4:e@1 A4:e@2 | Bb4:q@3 C5:e@4 D5:q@5 D5:e@5 | C5:q@4 Bb4:e@3 A4:q@3 G4:e@2 | F4:q.@1~ F4:q@1 A4:s@3 Bb4:s@4
+R: F4+C5:q@1+5 C5:e@5 Bb4+D5:q@3+5 D5:e@5 | A4+C5:q.@2+4~ A4+C5:q@2+4 A4:s@2 Bb4:s@3 | F4+C5:q@1+4 C5:e@4 Bb4+D5:q@3+5 D5:e@5 | A4+C5:q.@3+5~ A4+C5:q@3+5 Bb4:e@4
+R: A4:q@3 A4:e@3 A4:e@3 G4:e@2 A4:e@3 | Bb4:q.@4 A4:q@3 A4:e@3 | G4:q@2 G4:e@2 G4:e@2 F4:e@1 G4:e@2 | A4:q.@3 F4:q@1 F4:s@1 G4:s@2 | A4:q@3 A4:e@3 A4:e@3 G4:e@1 A4:e@2 | Bb4:q@3 C5:e@4 D5:q@5 D5:e@5 | C5:q@4 Bb4:e@3 A4:q@2 G4:e@1 | F4:q.@3~ F4:q@3
+L: r:e | C3:q@5 F3+A3:e@2+1 C3:q@5 F3+A3:e@2+1 | C3:q@5 E3+Bb3:e@3+1 C3:q@5 F3+A3:e@2+1 | C3:q@5 E3+Bb3:e@3+1 C3:q@5 E3+Bb3:e@3+1 | C3:q@5 F3+A3:e@2+1 F3:q@2 r:e | C3:q@5 F3+A3:e@2+1 C3:q@5 F3+A3:e@2+1 | Bb2:q@5 D3+F3:e@3+1 D3:q@3 F3+Bb3:e@2+1 | C3:q@5 F3+A3:e@2+1 C3:q@5 E3+Bb3:e@3+1 | F3:q.@1 C3:q@3 r:e
+L: A2:q@5 C3+F3:e@4+1 Bb2:q@5 D3+F3:e@3+1 | F3:e@1 C3:e@2 A2:e@3 F2:q@5 r:e | A2:q@3 C3+F3:e@3+1 Bb2:q@5 D3+F3:e@3+1 | F3:e@1 E3:e@2 D3:e@3 C3:q@1 r:e
+L: F2:q@5 C3+F3:e@2+1 F2:q@5 C3+F3:e@5+2 | C3:q@5 E3+Bb3:e@5+1 A2+F3:q.@5+1 | C3:q@5 E3+Bb3:e@3+1 C3:q@5 E3+Bb3:e@5+1 | F2:q@5 C3+F3:e@2+1 A2:q@5 r:e | A2:q@5 C3+F3:e@3+1 A2:q@5 C3+F3:e@4+1 | Bb2:q@5 D3+F3:e@3+1 D3+Bb3:q.@4+1 | C3:q@5 F3+A3:e@2+1 C3:q@5 E3+Bb3:e@5+1 | F2:q@5 C3:e@1 F2:q@5
+T: For _ he's a jol-ly good fel-low, for he's a jol-ly good fel-low, for _ he's a jol-ly good fel-_-low, and so say all of us,
+T: and _ so say all of us, and _ so say all of us, for he's a jol-ly good fel-low, for he's a jol-ly good fel-low, for _ he's a jol-ly good fel-_-low, and so say all of us!

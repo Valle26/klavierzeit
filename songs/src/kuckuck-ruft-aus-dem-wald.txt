@@ -1,0 +1,20 @@
+title: Kuckuck, Kuckuck, ruft’s aus dem Wald
+composer: Volksweise aus Österreich
+lyricist: August Heinrich Hoffmann von Fallersleben
+category: Kinderlied
+level: 1
+key: F
+time: 3/4
+bpm: 126
+search: kuckuck kuckuck rufts aus dem wald, frühling, fruehling, frühlingsbotschaft, vogel, oesterreich, walzer, kakkou
+sections: 4 4 4
+# Die linke Hand ruft in den Pausen leise „Kuckuck“ zurück
+R: C5:h@5 A4:q@3 | C5:h@5 A4:q@3 | G4:q@2 F4:q@1 G4:q@2 | F4:h@1 r:q
+R: G4:q@2 G4:q@2 A4:q@3 | Bb4:h@4 G4:q@2 | A4:q@2 A4:q@2 Bb4:q@3 | C5:h@4 A4:q@2
+R: C5:h@5 A4:q@3 | C5:h@5 A4:q@3 | Bb4:q@4 A4:q@3 G4:q@2 | F4:h.@1
+L: F3:q@5 A3+C4:q@3+1 A3+C4:q@3+1 | F3:q@5 A3+C4:q@3+1 A3+C4:q@3+1 | E3:q@5 G3+C4:q@3+1 G3+C4:q@3+1 | F3:q@5 C4:q@1 A3:q@3
+L: E3:q@5 G3+C4:q@3+1 G3+C4:q@3+1 | E3:q@5 G3+C4:q@3+1 G3+C4:q@3+1 | F3:q@5 A3+C4:q@2+1 G3+C4:q@3+1 | F3:q@5 C4:q@1 A3:q@3
+L: F3:q@5 A3+C4:q@3+1 A3+C4:q@3+1 | F3:q@5 A3+C4:q@3+1 A3+C4:q@3+1 | E3:q@5 C4:q@1 Bb3:q@2 | A3:q@3 C4:q@1 F3:q@5
+T: Ku-ckuck, Ku-ckuck, ruft’s aus dem Wald.
+T: Las-set uns sin-gen, tan-zen und sprin-gen!
+T: Früh-ling, Früh-ling wird es nun bald.

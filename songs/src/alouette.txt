@@ -1,0 +1,19 @@
+title: Alouette, gentille alouette
+composer: Volksweise aus Frankreich und Kanada
+category: Kinderlied
+level: 2
+key: G
+time: 4/4
+bpm: 112
+search: alouette je te plumerai, gentille alouette, lerche, frankreich, kanada, quebec, französisch, kinderlied, schullied
+sections: 4 5 4
+credit: Satz: eigene Bearbeitung
+R: G4:q.@2 A4:e@3 B4:q@4 B4:q@4 | A4:e@3 G4:e@2 A4:e@3 B4:e@4 G4:q@2 D4:q@1 | G4:q.@2 A4:e@3 B4:q@4 B4:q@4 | A4:e@3 G4:e@2 A4:e@3 B4:e@4 G4:h@1
+R: G4:e@1 A4:e@2 B4:e@3 C5:e@4 D5:e@5 D5:e@2 D5:q@2 | D5:e@2 E5:e@3 D5:e@2 C5:e@1 B4:e@3 A4:e@2 G4:q@1 | D5:e@5 D5:e@5 D5:q@5 D4:e@1 D4:e@1 D4:q@1 | D5:e@5 D5:e@5 D5:q@5 D4:e@1 D4:e@1 D4:q@1 | D5:w@5
+R: G4:q.@2 A4:e@3 B4:q@4 B4:q@4 | A4:e@3 G4:e@2 A4:e@3 B4:e@4 G4:q@2 D4:q@1 | G4:q.@2 A4:e@3 B4:q@4 B4:q@4 | A4:e@3 G4:e@2 A4:e@3 B4:e@4 G4:h@2
+L: G2:q@5 G3:q@1 D3:q@4 G3:q@1 | D3:q@4 A3:q@1 B2:q@5 G3:q@1 | G2:q@5 G3:q@1 D3:q@4 G3:q@1 | D3:q@4 A3:q@1 G2:h@5
+L: B2:h@3 D3+G3:h@2+1 | F#3+C4:h@2+1 B2+G3:h@5+1 | D3+A3:h@5+1 D3:h@5 | D3+A3:h@5+1 D3:h@3 | D3:q@3 E3:q@2 F#3:q@1 D3:q@2
+L: G2:q@5 D3:q@2 B2:q@4 D3:q@2 | D3:q@2 A3:q@1 E3:q@2 B2:q@4 | G2:q@5 D3:q@2 B2:q@4 D3:q@2 | D3:q@2 A3:q@1 G2:q@5 G2:q@5
+T: A-lou-et-te, gen-tille a-lou-et-te, a-lou-et-te, je te plu-me-rai.
+T: Je te plu-me-rai la tête, je te plu-me-rai la tête, et la tête, et la tête, et la tête, et la tête, oh!
+T: A-lou-et-te, gen-tille a-lou-et-te, a-lou-et-te, je te plu-me-rai.

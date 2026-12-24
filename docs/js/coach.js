@@ -292,10 +292,11 @@ export function today(index, progress, dateISO) {
     .sort((a, b) => (day - dayOf(sp(b).due)) / INTERVALS[sp(b).stage] - (day - dayOf(sp(a).due)) / INTERVALS[sp(a).stage] || byId(a, b));
   // Neues: knapp über dem, was sie schon kann; Weihnachtslieder nur in der Zeit
   const able = Math.max(1, ...list.filter((s) => began(s) && sp(s).due).map(level));
-  const played = new Map();
+  const played = new Map(), hits = list.some((s) => s.hit);
   for (const s of list) if (began(s)) played.set(s.category, (played.get(s.category) || 0) + 1);
   const rank = (s) => (level(s) <= able ? able - level(s) : (level(s) - able) * 1.5 - 0.6)
-    + (s.category === 'Weihnachten' ? (xmas ? -0.7 : 6) : 0) + Math.min(0.5, 0.1 * (played.get(s.category) || 0)) + (s.category === 'Eigene' ? -0.3 : 0);
+    + (s.category === 'Weihnachten' ? (xmas ? -0.7 : 6) : 0) + Math.min(0.5, 0.1 * (played.get(s.category) || 0)) + (s.category === 'Eigene' ? -0.3 : 0)
+    + (!hits || s.category === 'Eigene' ? 0 : s.hit ? s.hit / 1000 : 0.9); // Bekanntes zuerst
   const fresh = list.filter((s) => !began(s)).map((s, i) => ({ s, k: rank(s), i })).sort((a, b) => a.k - b.k || a.i - b.i).map((x) => x.s);
   const out = [], add = (from, reason, max) => { while (max-- > 0 && from.length && out.length < 3) out.push({ songId: from.shift().id, reason }); };
   add(going, 'weiter', 1); add(due, 'auffrischen', 1); add(fresh, 'neu', 1);

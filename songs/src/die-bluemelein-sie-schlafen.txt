@@ -1,0 +1,23 @@
+title: Die Blümelein, sie schlafen
+composer: Volksweise
+lyricist: Anton Wilhelm von Zuccalmaglio
+category: Kinderlied
+level: 2
+key: F
+time: 4/4
+pickup: 1
+bpm: 76
+search: sandmännchen, sandmaennchen, blümelein, bluemelein, schlaflied, wiegenlied, brahms, mondenschein, schlafe mein kindelein
+sections: 4 4 4 4
+R: C4:q@1 | F4:q.@2 G4:e@3 A4:q@4 G4:q@3 | F4:h@2 E4:q@1 F4:q@2 | G4:e@3 A4:e@4 Bb4:q@5 A4:e@4 G4:e@3 F4:q@2 | G4:h@3 r:q C4:q@1
+R: F4:q.@2 G4:e@3 A4:q@4 G4:q@3 | F4:h@2 E4:q@1 F4:q@2 | G4:e@3 A4:e@4 Bb4:q@5 A4:e@4 G4:e@3 F4:q@2 | G4:h@3 r:q A4:e@1 Bb4:e@2
+R: C5:q@3 A4:q@1 Bb4:q@2 C5:q@3 | D5:q.@4 C5:e@3 Bb4:q@2 G4:e@1 A4:e@2 | Bb4:q@3 Bb4:q@3 A4:q@2 C5:q@4 | G4:h.@1 r:q
+R: C5:q.@5 A4:e@3 G4:h@2 | A4:q.@4 G4:e@3 F4:e@1 G4:e@2 A4:e@3 Bb4:e@4 | C5:q@5 F4:e@1 G4:e@2 A4:q@3 G4:q@2 | F4:h@1 r:q
+L: r:q | F3:e@5 A3:e@3 C4:e@1 A3:e@3 C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 | D3:e@5 F3:e@3 A3:e@1 F3:e@3 C3:q@5 F3:q@2 | E3:q@3 G3:q@1 F3:q@2 A3:q@1 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 C3:q@5 r:q
+L: F3:e@5 A3:e@3 C4:e@1 A3:e@3 C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 | D3:e@5 F3:e@3 A3:e@1 F3:e@3 C3:q@5 F3:q@2 | E3:q@3 G3:q@1 F3:q@2 A3:q@1 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 C3:q@5 r:q
+L: F3:e@5 A3:e@3 C4:e@1 A3:e@3 G3:q@4 A3:q@3 | Bb3:q@2 F3:q@5 G3:h@4 | C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 F3:q@3 A3:q@1 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 C3:h@5
+L: F3:e@5 A3:e@3 C4:e@1 A3:e@3 C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 | D3:e@5 F3:e@3 A3:e@1 F3:e@3 D3:h@4 | C3:q@5 A3:q@1 C3:q@5 Bb3:q@1 | F3+A3:h@4+2 r:q
+T: Die Blü-me-lein, sie schla-fen schon längst _ im Mon-_-den-schein, sie
+T: ni-cken mit den Köp-fen auf ih-_-ren Sten-_-ge-lein. Es _
+T: rüt-telt sich der Blü-ten-baum, er _ säu-selt wie im Traum:
+T: Schla-_-fe, schla-_-fe, _ schlaf _ du, mein _ Kin-de-lein!

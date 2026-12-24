@@ -1,0 +1,17 @@
+title: Am Weihnachtsbaume die Lichter brennen
+composer: Volksweise
+lyricist: Hermann Kletke
+category: Weihnachten
+level: 2
+key: D
+time: 3/4
+pickup: 1.5
+bpm: 88
+search: weihnachtsbaum, am weihnachtsbaum die lichter brennen, wie glänzt er festlich, lieb und mild, weihnachtslied, heiligabend, kerzen
+sections: 4 4
+R: D4:e@1 D4:e@1 F#4:e@3 | A4:q@5 F#4:e@2 A4:e@3 D5:e@5 B4:e@4 | A4:q@4 F#4:e@2 A4:e@4 B4:e@5 A4:e@4 | G4:q@3 E4:q@1 A4:e@5 A4:e@5 | F#4:q@3 r:e F#4:e@2 F#4:e@2 A4:e@4
+R: G4:q@3 E4:e@1 G4:e@3 G4:e@3 B4:e@5 | A4:q@4 F#4:e@2 F#4:e@2 F#4:e@2 A4:e@4 | G4:q@3 E4:q@1 A4:e@5 A4:e@5 | F#4:q@3 r:e
+L: r:q. | D3:q@5 F#3+A3:q@3+1 G3+B3:q@3+1 | D3:q@5 F#3+A3:q@3+1 F#3+A3:q@3+1 | E3:q@4 G3:q@2 A3:q@1 | D3:q@5 A3:q@1 F#3:q@2
+L: E3:q@4 G3+B3:q@2+1 G3+B3:q@2+1 | D3:q@5 F#3+A3:q@3+1 F#3+A3:q@3+1 | E3:q@4 G3:q@2 C#3:q@5 | D3:q@4 F#3:e@2
+T: Am Weih-nachts-bau-me die Lich-ter bren-nen, wie glänzt er fest-lich, lieb und mild, als spräch er:
+T: „Wollt ihr in mir er-ken-nen ge-treu-er Hoff-nung stil-les Bild.“

@@ -1,0 +1,18 @@
+title: Glück auf, der Steiger kommt
+composer: Volksweise
+category: Volkslied
+level: 2
+key: G
+time: 4/4
+bpm: 104
+search: steigerlied, bergmannslied, glück auf glück auf, glueck auf, bergbau, ruhrgebiet, schalke, erzgebirge, licht bei der nacht
+sections: 4 4 4
+R: G4:h@2 F#4:q@1 A4:q@3 | G4:h@2 r:h | B4:h@3 A4:q@2 C5:q@4 | B4:h@3 r:q G4:e@1 A4:e@2
+R: B4:q@3 B4:q@3 B4:q@3 A4:e@2 B4:e@3 | C5:q@4 A4:e.@2 A4:s@1 A4:q@1 A4:e@1 B4:e@2 | C5:q@3 E5:q@5 E5:q@5 D5:e@4 C5:e@3 | D5:q@4 B4:e.@3 B4:s@3 B4:q@3 A4:q@2
+R: G4:h@1 A4:h@2 | B4:q@3 E5:q@5 D5:q@4 C5:q@3 | B4:h@2 A4:h@1 | G4:h@2 r:h
+L: G3+B3:h@4+2 D3+C4:h@5+1 | G3+B3:h@4+2 r:h | G3:q@4 B3:q@2 D3+F#3:h@5+3 | G3:q@4 B3:q@2 G3:h@4
+L: G3:q@4 B3:q@2 G3:q@4 G3:q@2 | D3:q@5 F#3:q@3 A3:q@1 F#3:q@3 | A3:h@2 F#3:q@4 A3:q@2 | G3:q@2 B3:q@1 G3:q@2 F#3:q@3
+L: E3:h@4 F#3:h@3 | G3:q@4 C4:q@1 B3:q@2 A3:q@3 | D3+G3:h@5+2 D3+F#3:h@5+3 | G3:h@2 r:h
+T: Glück auf, Glück auf! Der Stei-ger kommt, und er
+T: hat sein hel-les _ Licht bei der Nacht, und er hat sein hel-les _ Licht bei der Nacht schon
+T: an-ge-zündt, schon an-_-ge-_-zündt.

@@ -219,13 +219,11 @@ Stücke unter CC BY und CC BY-SA sind also Bearbeitungen. Die umgewandelten Date
 | Herbei, o ihr Gläubigen | John Francis Wade | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 4044 |
 | The Entertainer (leicht) | Scott Joplin | PDMX/MuseScore | [gemeinfrei](https://creativecommons.org/publicdomain/mark/1.0/) | Nr. 2734 |
 | The Entertainer | Scott Joplin | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 2642 |
-| Auld Lang Syne | Schottische Volksweise | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 1142 |
 | Joy to the World | Lowell Mason | PDMX/MuseScore | [gemeinfrei](https://creativecommons.org/publicdomain/mark/1.0/) | Nr. 654 |
 | Go, Tell It on the Mountain | Spiritual | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 4809 |
 | Jingle Bells (Urfassung von 1857) | James Lord Pierpont | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 4146 |
 | Up on the Housetop | Benjamin Hanby | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 641 |
 | The Stars and Stripes Forever | John Philip Sousa | Benjamin Bloomfield | [gemeinfrei](https://creativecommons.org/publicdomain/mark/1.0/) | [Vorlage](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=626) |
-| Down by the Riverside | Spiritual | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 597 |
 | Mary Had a Little Lamb | Volksweise aus Amerika | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 1320 |
 | Bingo | Volksweise aus England | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 973 |
 | Ich steh an deiner Krippen hier | Johann Sebastian Bach | PDMX/MuseScore | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Nr. 4192 |

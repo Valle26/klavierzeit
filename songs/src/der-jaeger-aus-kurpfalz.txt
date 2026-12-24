@@ -1,0 +1,22 @@
+title: Ein Jäger aus Kurpfalz
+composer: Volksweise
+category: Volkslied
+level: 2
+key: F
+time: 2/4
+pickup: 0.5
+bpm: 92
+search: der jäger aus kurpfalz, jaeger, jägerlied, jagd, grüne heid, juja, wald, pfalz, blasmusik
+sections: 4 4 4 4
+R: C4:e@1 | F4:e@2 A4:e@4 A4:e@4 A4:e@4 | A4:q.@4 C5:e@5 | C5:e@5 Bb4:e@4 Bb4:e@4 A4:e@3 | A4:e@4 G4:e@3 G4:e@3 F4:e@2
+R: E4:e@1 G4:e@3 G4:e@3 G4:e@3 | G4:q.@3 C5:e@5 | A4:e@3 A4:e@3 G4:e@2 G4:e@2 | F4:q@1 r:e C5:e@4
+R: C5:q.@4 Bb4:e@3 | A4:q.@2 C5:e@3 | F5:e@5 C5:e@3 C5:e@3 A4:e@2 | A4:e@4 G4:e@3 G4:e@3 F4:e@2
+R: E4:e@1 G4:e@3 G4:e@3 G4:e@3 | G4:q.@3 C5:e@5 | A4:e@3 A4:e@3 G4:e@2 G4:e@2 | F4:q@1 r:e
+L: r:e | F3:q@4 C4:q@1 | F3:q@4 A3:q@2 | E3:q@4 G3:q@2 | C3:q@5 G3:q@1
+L: C3:e@5 E3:e@3 G3:e@1 E3:e@3 | C3:q@5 E3:q@3 | F3:q@2 C3:q@5 | F3:e@2 C3:e@5 F3:e@2 r:e
+L: F3:q@4 C4:q@1 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 | A3:q@2 F3:q@4 | E3:q@3 C3:q@5
+L: C3:e@5 E3:e@3 G3:e@1 E3:e@3 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 | F3:q@2 C3:q@5 | F3:q@2 r:e
+T: Ein Jä-ger aus Kur-pfalz, der rei-tet durch den grü-nen Wald, er
+T: schießt das Wild da-her, gleich wie es ihm ge-fällt. Ju
+T: ja, ju ja, gar lus-tig ist die Jä-ge-rei all-hier
+T: auf grü-ner Heid, all-hier auf grü-ner Heid.

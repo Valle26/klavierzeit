@@ -1,0 +1,27 @@
+title: Home, Sweet Home
+composer: Henry Rowley Bishop
+lyricist: John Howard Payne
+category: Welt
+level: 3
+key: F
+time: 4/4
+pickup: 1
+bpm: 84
+search: home sweet home, there's no place like home, trautes heim glück allein, heimat, england, der zauberer von oz, bishop, clari
+sections: 4 4 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: F4:e@1 G4:e@2 | A4:q.@3 Bb4:e@4 Bb4:q@3 D5:q@5 | C5:q.@4 A4:e@2 A4:q@2 C5:q@4 | Bb4:q.@3 A4:e@2 Bb4:q@3 G4:q@1 | A4:h@2 r:q F4:e@1 G4:e@2
+R: A4:q.@3 Bb4:e@4 Bb4:q@3 D5:q@5 | C5:h@4 A4:q@2 C5:q@4 | Bb4:q.@3 A4:e@2 Bb4:q@3 G4:q@2 | F4:h@1 r:q C5:q@2
+R: A4+F5:q.@1+5 E5:e@5 D5:q.@4 C5:e@3 | A4+C5:h@1+3 F4+A4:q@1+3 C5:q@5 | Bb4:q.@4 A4:e@3 Bb4:q@4 G4:q@2 | F4+A4:h@1+3 r:q C5:q@3
+R: A4+F5:q.@1+5 E5:e@5 D5:q.@4 C5:e@3 | A4+C5:h@1+3 F4+A4:q@1+3 C5:q@5 | C5:q@5 Bb4:h@4 G4:q@2 | F4:h.@1 r:q
+R: E4+C5:w@1+5 | D4+Bb4:h@1+5 Bb3+G4:h@1+5 | A3+F4:q@1+4 r:q Bb3+G4:q@1+5 r:q | C4+A4:h@1+5 r:q C5:q@2
+R: A4+F5:q.@1+5 E5:e@5 D5:q.@4 C5:e@3 | A4+C5:h@1+3 F4+A4:q@1+2 C5:q@4 | Bb4:q.@3 A4:e@2 Bb4:q@3 G4:q@1 | A3+F4:h.@1+5
+L: r:q | F2:e@5 C3:e@2 F3:e@1 C3:e@4 Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 | A2:e@5 C3:e@4 F3:e@1 C3:e@4 C3:e@4 F3:e@2 A3:e@1 F3:e@2 | C3:e@5 E3:e@3 Bb3:e@1 E3:e@3 C3:e@5 E3:e@3 Bb3:e@1 E3:e@1 | F2:e@5 C3:e@2 F3:e@1 G3:e@2 A3:q@1 r:q
+L: F2:e@5 C3:e@2 F3:e@1 C3:e@4 Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 | C3:e@5 F3:e@2 A3:e@1 F3:e@2 A2:e@5 C3:e@3 F3:e@1 C3:e@5 | C3:e@5 E3:e@3 Bb3:e@1 E3:e@3 C3:e@5 E3:e@3 Bb3:e@1 E3:e@1 | F2:e@5 C3:e@2 F3:e@1 E3:e@2 D3:e@3 C3:e@1 Bb2:e@2 G2:e@4
+L: F2:e@5 C3:e@2 A3:e@1 C3:e@4 Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 | C3:e@5 F3:e@2 A3:e@1 F3:e@2 A2:e@5 C3:e@3 F3:e@1 C3:e@5 | C3:e@5 E3:e@3 Bb3:e@1 E3:e@3 C3:e@5 E3:e@3 Bb3:e@1 E3:e@1 | F2:e@5 C3:e@2 F3:e@1 G3:e@2 A3:e@1 G3:e@2 F3:e@3 E3:e@1
+L: F2:e@5 C3:e@2 A3:e@1 C3:e@4 Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 | C3:e@5 F3:e@2 A3:e@1 F3:e@2 D3:e@4 F3:e@2 A3:e@1 F3:e@2 | G2:e@5 D3:e@2 F3:e@1 D3:e@2 C3:e@3 G3:e@1 Bb3:e@2 G3:e@1 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 F3:q@1 r:q
+L: C3:e@5 E3:e@3 G3:e@2 Bb3:e@1 G3:e@2 E3:e@3 C3:e@5 E3:e@3 | C3:h@5 E3:h@3 | F3:q@2 r:q C3:q@2 r:q | F2:e@5 C3:e@2 F3:e@1 G3:e@2 A3:e@1 G3:e@2 F3:e@3 E3:e@1
+L: F2:e@5 C3:e@2 A3:e@1 C3:e@4 Bb2:e@5 F3:e@2 Bb3:e@1 F3:e@2 | C3:e@5 F3:e@2 A3:e@1 F3:e@2 D3:e@4 F3:e@2 A3:e@1 F3:e@2 | G2:e@5 D3:e@2 F3:e@1 D3:e@2 C3:e@3 G3:e@1 E3:e@3 C3:e@5 | F2+C3:h.@5+1
+T: 'Mid _ plea-_-sures and pal-_-a-ces though we _ may roam, be it ev-_-er so hum-ble, there's no _ place like home.
+T: A charm _ from the skies seems to hal-_-low us there, which, seek _ through the world, is ne'er met with else-where.
+T: Home, home, _ sweet, sweet home! There's no _ place like home, _ there's no _ place like home!

@@ -1,0 +1,20 @@
+title: Zu Bethlehem geboren
+composer: Volksweise
+lyricist: Friedrich Spee
+category: Weihnachten
+level: 2
+key: F
+time: 4/4
+pickup: 1
+bpm: 92
+search: bethlehem, eia eia sein eigen will ich sein, krippenlied, wiegenlied, kirchenlied, weihnachtslied, kindelein
+sections: 4 4 4
+R: C4:q@1 | F4:q.@2 G4:e@3 A4:q@4 G4:q@3 | F4:h@2 E4:q@1 F4:q@2 | G4:q@3 F4:e@1 G4:e@2 A4:q@3 G4:q@2 | F4:h@1 r:q C5:q@5
+R: C5:q@4 A4:q@2 Bb4:q@3 C5:q@4 | D5:h@5 Bb4:q@3 Bb4:q@3 | A4:q@2 Bb4:q@3 C5:q@4 Bb4:e@3 A4:e@2 | G4:h.@1 r:q
+R: C5:h@5 G4:h@2 | A4:h@3 G4:q@2 A4:e@3 Bb4:e@4 | C5:q@5 F4:e@1 G4:e@2 A4:q@3 G4:q@2 | F4:h.@1
+L: r:q | F3:q@4 A3:q@2 C3:q@5 E3:q@3 | D3:q@4 A3:q@1 C3:q@5 A3:q@1 | E3:q@3 D3:q@4 C3:h@5 | F3:q@2 C3:q@5 F3:q@2 r:q
+L: F3:q@5 A3:q@3 G3:q@4 A3:q@3 | Bb3:q@2 F3:q@5 G3:q@4 G3:q@2 | F3:q@3 G3:q@2 A3:q@1 G3:q@2 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 C3:q@5 r:q
+L: A3:h@2 E3:h@5 | F3:h@2 C3:h@5 | A3:q@1 D3:q@4 C3:q@5 Bb3:q@1 | F3+A3:h.@4+2
+T: Zu Beth-le-hem ge-bo-ren ist uns ein _ Kin-de-lein, das
+T: hab ich aus-er-ko-ren, sein ei-_-gen will ich sein,
+T: ei-a, ei-a, sein _ ei-gen _ will ich sein.

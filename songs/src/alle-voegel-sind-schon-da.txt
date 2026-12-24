@@ -1,0 +1,19 @@
+title: Alle Vögel sind schon da
+composer: Volksweise
+lyricist: August Heinrich Hoffmann von Fallersleben
+category: Kinderlied
+level: 1
+key: C
+time: 4/4
+bpm: 104
+search: vögel, voegel, frühling, fruehling, amsel drossel fink und star, frühlingslied, nun so reis ich weg von hier, kasumi ka kumo ka
+sections: 4 4 4
+R: C4:q.@1 E4:e@2 G4:q@3 C5:q@5 | A4:q@4 C5:e@5 A4:e@4 G4:h@3 | F4:q.@3 G4:e@4 E4:q@2 C4:q@1 | D4:h@2 C4:h@1
+R: G4:q@5 G4:q@5 F4:q@4 F4:q@4 | E4:q@3 G4:e@5 E4:e@3 D4:h@2 | G4:q@5 G4:q@5 F4:q@4 F4:q@4 | E4:q@3 G4:e@5 E4:e@3 D4:h@2
+R: C4:q.@1 E4:e@2 G4:q@3 C5:q@5 | A4:q@4 C5:e@5 A4:e@4 G4:h@3 | F4:q.@3 G4:e@4 E4:q@2 C4:q@1 | D4:h@2 C4:h@1
+L: C3:h@5 E3+G3:h@3+1 | F3+A3:h@2+1 E3+G3:h@3+1 | D3+F3:h@4+2 C3+E3:h@5+3 | G3:q@1 F3:q@2 E3:h@3
+L: E3+G3:h@3+1 D3+G3:h@4+1 | C3+G3:h@5+1 B2+G3:h@5+1 | E3:q@3 G3:q@1 D3:q@4 G3:q@1 | C3:q@5 E3:q@3 G3:h@1
+L: C3:q@5 G3:q@1 E3:q@3 G3:q@1 | F3:q@2 A3:q@1 E3:q@3 G3:q@1 | D3:q@4 F3:q@2 C3:q@5 E3:q@3 | G3:q@1 B2:q@5 C3+G3:h@5+1
+T: Al-le Vö-gel sind schon _ da, al-le Vö-gel, al-le!
+T: Welch ein Sin-gen, Mu-si-_-ziern, Pfei-fen, Zwit-schern, Ti-ri-_-liern!
+T: Früh-ling will nun ein-mar-_-schiern, kommt mit Sang und Schal-le.

@@ -1,0 +1,23 @@
+title: Yes Sir, That’s My Baby
+composer: Walter Donaldson
+lyricist: Gus Kahn
+category: Pop
+level: 3
+key: F
+time: 4/4
+bpm: 152
+search: yes sir that's my baby, charleston, goldene zwanziger, 1925, jazz, swing, eddie cantor, frank sinatra, tanzmusik, stummfilm
+sections: 8 8 8 8
+credit: Satz: eigene Bearbeitung nach dem Lied von 1925
+R: C5:h@4 D5:h@5 | C5:q@4 D5:q@5 D5:q@5 C5:q@4 | C5:h@4 D5:h@5 | C5:q@4 D5:q@5 D5:q@5 C5:q@4 | C5:h@4 D5:h@5 | C5:q@4 D5:q@5 A4:q@3 G4:q@2 | F4:w@1~ | F4:w@1
+R: C5:h@4 D5:h@5 | C5:q@4 D5:q@5 D5:q@5 C5:q@4 | C5:h@4 D5:h@5 | C5:q@4 D5:q@5 D5:q@5 C5:q@4 | C5:h@4 D5:h@5 | C5:q@4 D5:q@5 A4:q@3 G4:q@2 | F4:w@1~ | F4:h@1 G#4:q@2 A4:q@3
+R: F4:w@1~ | F4:h@1 C#5:q@4 D5:q@5 | D4+Bb4:w@1+5~ | D4+Bb4:h@1+5 C#4+A4:q@1+5 C4+Ab4:q@1+5 | B3+G4:h@1+5 B3+G4:h@1+5 | F5:q@5 D5:q@3 F5:h@5 | E5:w@4~ | E5:q@4 r:q r:h
+R: F4+C5:h@1+4 F4+D5:h@1+5 | F4+C5:q@1+4 D5:q@5 D5:q@5 C5:q@4 | E4+C5:h@1+4 E4+D5:h@1+5 | E4+C5:q@1+4 D5:q@5 D5:q@5 C5:q@4 | E4+C5:h@1+4 E4+D5:h@1+5 | E4+C5:q@1+4 D5:q@5 A4:q@2 G4:q@1 | C4+F4:w@1+3~ | C4+F4:q@1+3 r:q A4+F5:q@1+5 r:q
+L: F2:q@5 C3:q@2 A3:q@1 C3:q@5 | F3:q@2 A3:q@1 F#3:q@3 A3:q@1 | G3:q@2 Bb3:q@1 E3:q@3 Bb3:q@1 | C3:q@5 Bb3:q@1 G3:q@3 Bb3:q@1 | G2:q@5 F3:q@1 C3:q@4 E3:q@2 | C3:q@4 Bb3:q@1 E3:q@2 C3:q@4 | F3:q@1 C3:q@2 A2:q@4 C3:q@2 | F2:q@5 G2:q@4 A2:q@3 Bb2:q@2
+L: F2:q@5 C3:q@2 A3:q@1 C3:q@5 | F3:q@2 A3:q@1 F#3:q@3 A3:q@1 | G3:q@2 Bb3:q@1 E3:q@3 Bb3:q@1 | C3:q@5 Bb3:q@1 G3:q@3 Bb3:q@1 | G2:q@5 F3:q@1 C3:q@4 E3:q@2 | C3:q@4 Bb3:q@1 E3:q@2 C3:q@4 | F3:q@1 C3:q@2 A2:q@4 C3:q@2 | F2:h@5 E3:h@1
+L: Eb3:q@3 A3:q@1 C3:q@5 A3:q@1 | Eb3:q@3 A3:q@1 F3:q@2 Eb3:q@3 | Bb2:q@5 F3:q@1 D3:q@3 F3:q@1 | Bb2:q@5 F3:q@1 A2:q@3 Ab2:q@4 | G2:q@5 D3:q@1 G2:q@5 D3:q@1 | G2:q@5 F3:q@1 B2:q@5 F3:q@2 | C3:q@5 G3:q@1 E3:q@3 G3:q@1 | C3:q@2 Bb2:q@3 A2:q@3 G2:q@4
+L: F2:q@5 C3:q@2 A3:q@1 C3:q@5 | F3:q@2 A3:q@1 F#3:q@3 A3:q@1 | G3:q@2 Bb3:q@1 E3:q@3 Bb3:q@1 | C3:q@5 Bb3:q@1 G3:q@3 Bb3:q@1 | G2:q@5 F3:q@1 C3:q@4 E3:q@2 | C3:q@4 Bb3:q@1 E3:q@2 C3:q@1 | F2:q@5 F3:q@1 E3:q@2 Eb3:q@3 | D3:q@4 C3:q@1 F2:q@5 r:q
+T: Yes, sir, that's my ba-by, no, sir, don't mean may-be, yes, sir, that's my ba-by now.
+T: Yes, ma'am, we've de-cid-ed, no, ma'am, we won't hide it, yes, ma'am, you're in-vit-ed now. By the
+T: way, by the way, when we reach the preach-er I'll say:
+T: Yes, sir, that's my ba-by, no, sir, don't mean may-be, yes, sir, that's my ba-by now.

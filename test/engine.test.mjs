@@ -51,10 +51,12 @@ const groups = (song, { from = 0, to = song.length, hands = 'b' }) => {
 // Spielt im eigenen Tempo durch, ohne auf die Anzeige zu achten; steady: `lead` ms nach Beginn
 const free = ({ tempo = 0.6, jitter = 0, source = 'midi', roll = 0, lead = 0 } = {}) => ({ s, song, rand, opts, t0 }) => {
   const per = 60000 / (song.bpm * tempo), from = opts.from ?? 0, q = [];
-  for (const g of groups(song, opts)) {
+  const all = groups(song, opts);
+  for (const [k, g] of all.entries()) {
+    const width = Math.min(roll, k + 1 < all.length ? (all[k + 1].t - g.t) * per * 0.6 : roll); // Akkord ist vor dem nächsten Ton fertig
     const t = t0 + lead + (g.t - from) * per + (rand() - 0.5) * 2 * jitter;
     const ms = [...g.ms].sort(() => rand() - 0.5);
-    ms.forEach((m, i) => q.push([Math.max(t0, t + (ms.length > 1 ? i * roll / (ms.length - 1) : 0)), m]));
+    ms.forEach((m, i) => q.push([Math.max(t0, t + (ms.length > 1 ? i * width / (ms.length - 1) : 0)), m]));
   }
   q.sort((a, b) => a[0] - b[0]);
   return (now) => { while (q.length && q[0][0] <= now) { const [t, m] = q.shift(); s.noteOn(m, t, source); } };

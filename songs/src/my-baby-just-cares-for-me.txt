@@ -1,0 +1,23 @@
+title: My Baby Just Cares for Me
+composer: Walter Donaldson
+lyricist: Gus Kahn
+category: Pop
+level: 3
+key: G
+time: 4/4
+bpm: 116
+search: my baby just cares for me, nina simone, chanel werbung, parfüm werbung, jazz, swing, whoopee, frank sinatra, bar, 1930
+sections: 8 8 8 8
+credit: Satz: eigene Bearbeitung nach dem Lied von 1930
+R: r:q G4:q@3 F#4:e@2 F#4:e@2 E4:q@1 | F#4:q@2 G4:q@3 F#4:q@2 r:q | r:q G4:q@3 F#4:e@2 F#4:e@2 E4:q@1 | F#4:q@2 G4:q@3 F#4:q@2 r:q | r:q G4:q@3 F#4:e@2 F#4:e@2 G4:q@3 | F#4:h@2 E4:h@1 | E4+C5:w@1+5~ | E4+C5:w@1+5
+R: r:q C5:q@5 C5:e@5 B4:e@4 C5:q@5 | A4+B4:h@3+4 F#4:h@1 | A4:q.@3 G4:e@2~ G4:h@2 | A4:q.@3 G4:e@2~ G4:h@2 | r:q A4:q@3 A4:e@3 G#4:e@2 A4:q@3 | D#4:h@1 E4:h@2 | F#4+B4:q.@2+5 D5:e@5~ D5:h@5 | F#4+B4:q.@2+5 A4:e@4~ A4:h@4
+R: r:q G4:q@3 F#4:e@2 F#4:e@2 E4:q@1 | F#4:q@2 G4:q@3 F#4:q@2 r:q | r:q G4:q@3 F#4:e@2 F#4:e@2 E4:q@1 | F#4:q@2 G4:q@3 F#4:q@2 r:q | r:q F4:q@1 F4:e@1 F4:e@3 E4:q@2 | D#4:h@1 E4:h@2 | E4+C5:w@1+5~ | E4+C5:w@1+5
+R: r:q E5:q@3 E5:e@3 D#5:e@2 E5:q@3 | A#4+F#5:h@1+4 C#5:h@2 | B4+D5:w@1+3 | G#4+E5:w@1+5 | r:q C5:q@3 C5:e@3 E5:e@5 E4:q@1 | F#4+B4:h@2+5 F4+B4:h@2+5 | D4+G4:w@1+3~ | D4+G4:h.@1+3 r:q
+L: G2:q@5 D3:q@1 F#2:q@4 D3:q@1 | G2:q@3 D3:q@1 F#2:q@4 D3:q@1 | E2:q@5 B2:q@2 D3:q@1 A2:q@4 | G2:q@5 D3:q@1 D3:q@1 F#2:q@5 | G2:q@4 D3:q@1 C3:q@2 E3:q@1 | B2:q@3 F#3:q@1 Bb2:q@4 G3:q@1 | A2:q@5 E3:q@2 C3:q@4 E3:q@2 | A3:q@1 G3:q@2 E3:q@3 C3:q@1
+L: F#2:q@4 C3:q@1 A2:q@3 F#2:q@5 | B2:q@2 F#3:q@1 B2:q@5 D#3:q@3 | E3:q@2 B3:q@1 G3:q@3 B3:q@1 | E3:q@2 D3:q@3 C3:q@1 B2:q@2 | A2:q@3 E3:q@1 C#3:q@3 E3:q@1 | A2:q@5 G3:q@1 C#3:q@3 A2:q@5 | D3:q@2 A3:q@1 F#3:q@3 A3:q@1 | D3:q@3 C3:q@1 B2:q@2 A2:q@3
+L: G2:q@4 D3:q@1 F#2:q@5 D3:q@1 | G2:q@5 D3:q@1 F#2:q@4 D3:q@1 | E2:q@5 B2:q@2 D3:q@1 A2:q@4 | G2:q@5 D3:q@1 D3:q@1 F#2:q@4 | E2:q@5 B2:q@1 G#2:q@3 B2:q@1 | B2:q@1 A2:q@3 E3:q@1 G#2:q@4 | A2:q@3 E3:q@1 C3:q@4 E3:q@2 | A3:q@1 G3:q@2 F3:q@3 D3:q@4
+L: C3:q@5 G3:q@1 E3:q@3 G3:q@1 | F#3:q@2 C#4:q@1 A#3:q@1 F#3:q@2 | B2:q@5 F#3:q@2 D3:q@4 F#3:q@2 | E3:q@3 B3:q@1 D3:q@2 B2:q@4 | A2:q@5 E3:q@1 C3:q@3 E3:q@1 | D3:q@5 C4:q@5 G2:q@5 F3:q@1 | G2:q@5 D3:q@1 E3:q@3 F3:q@2 | G3:q@1 D3:q@2 G2:q@5 r:q
+T: My ba-by don't care for shows, my ba-by don't care for clothes, my ba-by just cares for me!
+T: My ba-by don't care for furs and lac-es, my ba-by don't care for high-toned plac-es.
+T: My ba-by don't care for rings or oth-er ex-pen-sive things, she's sen-si-ble as can be.
+T: My ba-by don't care who knows it, my ba-by just cares for me!

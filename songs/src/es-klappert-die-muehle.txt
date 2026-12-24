@@ -1,0 +1,24 @@
+title: Es klappert die Mühle am rauschenden Bach
+composer: Volksweise
+lyricist: Ernst Anschütz
+category: Kinderlied
+level: 2
+key: G
+time: 6/8
+pickup: 0.5
+bpm: 72
+search: mühle, muehle, müller, mueller, klipp klapp, bach, korn, brot
+sections: 3 3 3 3
+# „Klipp, klapp“ am Schluss: die linke Hand antwortet der rechten
+R: D4:e@1 | D4:e@1 G4:e@3 G4:e@3 G4:e@3 A4:e@4 B4:e@5 | B4:e@3 A4:e@2 A4:e@2 A4:q@2 D5:e@5 | B4:e@3 r:h D4:e@1
+R: D4:e@1 G4:e@3 G4:e@3 G4:e@3 A4:e@4 B4:e@5 | B4:e@3 A4:e@2 A4:e@2 A4:q@2 D5:e@5 | B4:e@3 r:h B4:s@2 C5:s@3
+R: D5:e.@4 D5:s@4 D5:e@4 D5:e@4 E5:e@5 D5:e@4 | D5:e@4 C5:e@3 C5:e@3 C5:q@3 C5:e@3 | B4:e.@2 B4:s@2 B4:e@2 D5:e@4 C5:e@3 B4:e@2
+R: B4:e@2 A4:e@1 A4:e@1 A4:q@1 D5:e@5 | B4:e@3 r:e B4:e@3 A4:e@2 r:e A4:e@2 | G4:e@1 r:h
+L: r:e | G2:q@5 D3:e@2 B2:q@3 D3:e@2 | D3:q@4 F#3:e@2 A3:q@1 F#3:e@2 | G3:e@1 D3:e@2 B2:e@3 G2:q@5 r:e
+L: G2:q@5 D3:e@2 B2:q@3 D3:e@2 | D3:q@4 F#3:e@2 A3:q@1 F#3:e@2 | G3:e@1 D3:e@2 B2:e@3 G2:q@5 r:e
+L: B3:q.@1 G3:q.@3 | A3:q.@2 F#3:q.@4 | G3:q.@3 D3:q.@5
+L: D3:q@4 F#3:e@2 A3:q@1 F#3:e@2 | r:e G3:e@2 r:e r:e F#3:e@3 r:e | G3:e@2 D3:e@5 G3:q@2 r:e
+T: Es klap-pert die Müh-le am rau-schen-den Bach, klipp, klapp! Bei
+T: Tag und bei Nacht ist der Mül-ler stets wach, klipp, klapp! Er _
+T: mah-let uns Korn zu dem kräf-ti-gen Brot, und ha-ben wir sol-ches, dann
+T: hat’s kei-ne Not. Klipp, klapp, klipp, klapp, klipp, klapp!

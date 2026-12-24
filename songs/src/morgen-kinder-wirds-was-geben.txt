@@ -1,0 +1,19 @@
+title: Morgen, Kinder, wird’s was geben
+composer: Carl Gottlieb Hering
+lyricist: Martin Friedrich Philipp Bartsch
+category: Weihnachten
+level: 2
+key: G
+time: 4/4
+bpm: 112
+search: morgen kinder wirds was geben, einmal werden wir noch wach, heißa dann ist weihnachtstag, heissa, advent, vorfreude, weihnachtslied
+sections: 4 4 4
+R: G4:q@4 D4:q@1 E4:q@2 D4:q@1 | E4:e@2 G4:e@4 F#4:e@3 A4:e@5 G4:q@4 D4:q@1 | B4:q@3 B4:e@3 C5:e@4 D5:q@5 B4:q@3 | C5:q@4 B4:q@3 A4:h@2
+R: G4:q@4 D4:q@1 E4:q@2 D4:q@1 | E4:e@2 G4:e@4 F#4:e@3 A4:e@5 G4:q@4 D4:q@1 | B4:q@3 B4:e@3 C5:e@4 D5:q@5 B4:q@3 | C5:q@4 B4:q@3 A4:h@2
+R: C5:q@3 C5:q@3 E5:q@5 E5:q@5 | A4:q@1 A4:q@1 D5:h@4 | G4:q@1 G4:q@1 C5:q@4 C5:q@4 | B4:e@3 A4:e@2 G4:e@1 F#4:e@2 G4:h@3
+L: G3+B3:h@4+2 C4:q@1 F#3:q@3 | C3:q@5 D3:q@4 G3:h@1 | G3:h@3 B3:h@1 | A3:q@2 G3:q@3 D3:h@5
+L: G3:q@4 B3:q@2 C4:q@1 F#3:q@3 | C3:q@5 D3:q@4 G3:h@1 | G3:q@4 D4:q@1 B3:q@2 G3:q@4 | A3:q@2 G3:q@3 D3:q@5 F#3:q@3
+L: A3+C4:h@3+1 A3+C4:h@3+1 | F#3:h@5 F#3:q@5 A3:q@3 | E3:h@5 A3:h@2 | D3+B3:q@5+1 D3+C4:q@5+1 G3+B3:h@4+2
+T: Mor-gen, Kin-der, wird’s _ was _ ge-ben, mor-gen _ wer-den wir uns freun;
+T: welch ein Ju-bel, welch _ ein _ Le-ben wird in _ un-serm Hau-se sein!
+T: Ein-mal wer-den wir noch wach, hei-ßa, dann ist Weih-_-nachts-_-tag!

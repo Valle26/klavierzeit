@@ -1,0 +1,26 @@
+title: Es wird scho glei dumpa
+composer: Volksweise, Anton Reidinger
+lyricist: Anton Reidinger
+category: Weihnachten
+level: 2
+key: G
+time: 3/4
+pickup: 1
+bpm: 96
+search: es wird schon gleich dunkel, wiegenlied, krippenlied, hirtenlied, österreich, oesterreich, alpenländisch, hei hei, schlaf süß herzliabs kind, heiligabend
+sections: 4 4 4 4 4
+R: D4:q@1 | G4:q@2 G4:q@2 A4:q@3 | B4:e@4 D5:e@5 D5:q.@5 C5:e@4 | B4:q@3 B4:q@3 A4:q@2 | G4:h@1 D4:q@1
+R: G4:q@2 G4:q@2 A4:q@3 | B4:e@4 D5:e@5 D5:q.@5 C5:e@4 | B4:q@3 B4:q@3 A4:q@2 | G4:h@1 D5:q@5
+R: D5:q@5 B4:q@3 D5:q@5 | D5:e@5 C5:e@4 A4:q.@2 C5:e@4 | B4:q@3 G4:q@1 B4:q@3 | A4:h@2 D4:q@1
+R: G4:q@2 G4:q@2 A4:q@3 | B4:e@4 D5:e@5 D5:q.@5 C5:e@4 | B4:q@3 B4:q@3 A4:q@2 | G4:h@1 C5:e@5 F#4:e@2
+R: G4:h@3 A4:e@4 D4:e@1 | G4:h@3 G4:e@2 B4:e@4 | D5:q@5 B4:e@3 G4:e@1 A4:e@3 D4:e@1 | G4:h@3
+L: r:q | G3:q@5 B3+D4:q@3+1 B3+D4:q@3+1 | G3:q@5 B3+D4:q@3+1 B3+D4:q@3+1 | D3:q@5 G3:q@2 F#3:q@3 | G3:q@2 D3:q@5 r:q
+L: G3:q@5 B3+D4:q@3+1 B3+D4:q@3+1 | G3:q@5 B3+D4:q@3+1 B3+D4:q@3+1 | D3:q@5 G3:q@2 F#3:q@3 | G3:q@2 B3:q@1 r:q
+L: G3:q@5 B3+D4:q@3+1 B3+D4:q@3+1 | F#3:q@5 A3+D4:q@3+1 A3+D4:q@3+1 | G3:q@5 B3+D4:q@3+1 B3+D4:q@3+1 | D3:q@5 F#3:q@3 A3:q@1
+L: G3:q@5 B3+D4:q@3+1 B3+D4:q@3+1 | G3:q@5 B3+D4:q@3+1 B3+D4:q@3+1 | D3:q@5 G3:q@2 F#3:q@3 | G3:q@5 B3:q@3 D4:q@1
+L: G3:h@2 F#3:q@3 | G3:q@2 B3:q@1 G3:q@2 | B3:h@1 F#3:q@4 | G3+B3:h@4+2
+T: Es wird scho glei dum-_-pa, es wird scho glei Nacht.
+T: Drum kimm i zu dir _ her, mei Hei-land, auf d’Wacht. Will
+T: sin-gen a Lia-_-dl dem Lieb-ling, dem kloan. Du
+T: magst ja net schla-_-fn, i hör di nur woan. Hei, _
+T: hei, hei, _ hei! Schlaf _ süß, herz-_-liabs _ Kind!

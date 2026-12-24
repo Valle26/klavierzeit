@@ -1,0 +1,16 @@
+title: Still, still, still
+composer: Volksweise aus Salzburg
+category: Weihnachten
+level: 3
+key: F
+time: 4/4
+bpm: 66
+search: still still still, weils kindlein schlafen will, wiegenlied, salzburg, österreich, oesterreich, krippenlied, maria, heiligabend, gebrochene akkorde
+sections: 3 4 3
+# Linke Hand wie eine Harfe: leise und gleichmäßig
+R: C5:q@3 F5:q@5 A4:q@2 C5:q@4 | F4:q@1 F4:e@1 A4:e@3 G4:q@2 G4:e@1 Bb4:e@4 | E4:q@1 E4:e@1 G4:e@3 F4:q@2 r:e F4:e@1
+R: G4:q@2 G4:e@2 A4:e@3 Bb4:q@4 G4:q@2 | A4:q@3 A4:e@3 Bb4:e@4 C5:q@5 A4:q@3 | G4:q@2 G4:e@2 A4:e@3 Bb4:q@4 G4:q@2 | A4:q@3 A4:e@3 Bb4:e@4 C5:q@5 A4:q@3
+R: C5:q@3 F5:q@5 A4:q@2 C5:q@4 | F4:q@1 F4:e@1 A4:e@3 G4:q@2 G4:e@1 Bb4:e@4 | E4:q@1 E4:e@1 G4:e@3 F4:h@2
+L: F3:e@5 A3:e@3 C4:e@1 A3:e@3 F3:e@5 A3:e@3 C4:e@1 A3:e@3 | D3:e@5 F3:e@3 A3:e@1 F3:e@3 Bb2:e@5 D3:e@4 G3:e@1 D3:e@4 | C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 F3:e@4 A3:e@2 C4:q@1
+L: C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 E3:e@4 G3:e@2 Bb3:e@1 G3:e@2 | F3:e@5 A3:e@3 C4:e@1 A3:e@3 F3:e@5 A3:e@3 C4:e@1 A3:e@3 | C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 E3:e@4 G3:e@2 Bb3:e@1 G3:e@2 | F3:e@5 A3:e@3 C4:e@1 A3:e@3 F3:e@5 A3:e@3 C4:e@1 A3:e@3
+L: F3:e@5 A3:e@3 C4:e@1 A3:e@3 F3:e@5 A3:e@3 C4:e@1 A3:e@3 | D3:e@5 F3:e@3 A3:e@1 F3:e@3 Bb2:e@5 D3:e@4 G3:e@1 D3:e@4 | C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 F3+A3:h@4+2

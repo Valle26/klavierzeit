@@ -1,0 +1,21 @@
+title: Polly Wolly Doodle
+composer: Volksweise aus Amerika
+category: Kinderlied
+level: 3
+key: F
+time: 4/4
+pickup: 1
+bpm: 116
+search: polly wolly doodle all the day, fare thee well my fairy fay, kinderlied englisch, amerika, shirley temple, boney m, hooray hooray it's a holi-holiday, louisiana, lustig
+sections: 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: E4:e@1 G4:e@2 | A4:q@3 A4:q@3 F4:q@1 F4:e@1 G4:e@2 | A4:q@3 A4:q@3 F4:q@1 F4:e@1 G4:e@2 | A4:e@3 A4:e@3 A4:e@3 A4:e@3 Bb4:e@4 Bb4:e@4 A4:e@3 A4:e@3 | G4:h.@2 E4:e@1 F4:e@2
+R: G4:q@3 G4:q@3 E4:q@1 E4:e@1 F4:e@2 | G4:q@3 G4:q@3 E4:q@1 G4:q@3 | C5:e@5 C5:e@5 C5:e@5 C5:e@5 Bb4:e@4 Bb4:e@4 G4:e@2 G4:e@2 | F4:h.@1 F4:e@1 G4:e@2
+R: F4+A4:h.@1+3 F4:e@1 G4:e@2 | F4+A4:h.@1+3 F4:e@1 G4:e@2 | A4:q@3 A4:q@3 G4+Bb4:q@2+4 F4+A4:q@1+3 | E4+G4:h.@1+3 E4:e@1 F4:e@2
+R: G4:e@3 G4:e@3 G4:e@3 G4:e@3 E4:e@1 E4:e@1 E4:e@1 F4:e@2 | G4:e@3 G4:e@3 G4:e@3 G4:e@3 E4:e@1 E4:e@1 G4:e@2 G4:e@2 | C5:e@5 C5:e@5 C5:e@5 C5:e@5 Bb4:e@4 Bb4:e@4 G4:e@2 G4:e@2 | F4:h.@1
+L: r:q | F2:q@5 C3+F3:q@2+1 F2:q@5 C3+F3:q@2+1 | A2:q@5 C3+F3:q@3+1 A2:q@5 C3+F3:q@2+1 | F2:q@5 C3+F3:q@2+1 F2:q@5 C3+F3:q@5+2 | C3:q@5 G3:q@1 E3:q@3 C3:q@5
+L: C3:q@5 E3+Bb3:q@3+1 C3:q@5 E3+Bb3:q@3+1 | C3:q@5 E3+Bb3:q@3+1 C3:q@5 E3+Bb3:q@3+1 | C3:q@5 E3+Bb3:q@3+1 C3:q@5 E3+Bb3:q@5+1 | F2:q@5 A2:q@3 C3:q@1 r:q
+L: F2:q@5 C3:q@2 D3:q@1 C3:q@2 | F2:q@5 C3:q@2 D3:q@1 C3:q@2 | F3:q@1 C3:q@2 G2:q@5 A2:q@4 | C3:q@2 G3:q@1 Bb2:q@3 G2:q@5
+L: C3:q@2 E3+Bb3:q@5+2 C3:q@5 E3+Bb3:q@3+1 | C3:q@5 E3+Bb3:q@3+1 C3:q@5 E3+Bb3:q@3+1 | C3:q@5 E3+Bb3:q@3+1 C3:q@5 E3+Bb3:q@5+1 | F2:q@5 C3:q@1 F2:q@5
+T: Oh, I went down South for to see my Sal, sing-ing Pol-ly Wol-ly Doo-dle all the day. My _ Sal she is a _ spunk-y gal, sing Pol-ly Wol-ly Doo-dle all the day. Fare thee
+T: well, fare thee well, fare thee well my fair-y fay, for I'm goin' to Loui-si-a-na for to see my Su-sy-an-na, sing-ing Pol-ly Wol-ly Doo-dle all the day.

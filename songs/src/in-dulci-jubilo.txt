@@ -1,0 +1,22 @@
+title: In dulci jubilo
+composer: Volksweise, 14. Jahrhundert
+category: Weihnachten
+level: 2
+key: F
+time: 3/4
+pickup: 1
+bpm: 144
+search: nun singet und seid froh, good christian men rejoice, weihnachtslied, kirchenlied, mittelalter, latein, alpha es et o
+sections: 8 8 8 8
+R: F4:q@1 | F4:h@1 F4:q@1 | A4:h@2 Bb4:q@3 | C5:h@4 D5:q@5 | C5:h@4 C5:q@4 | F4:h@1 F4:q@1 | A4:h@2 Bb4:q@3 | C5:h@4 D5:q@5 | C5:h.@4
+R: C5:h@4 D5:q@5 | C5:h@4 Bb4:q@3 | A4:h.@2 | F4:h@1 F4:q@1 | G4:h@2 G4:q@2 | A4:h@3 G4:q@2 | F4:h@1 G4:q@2 | A4:h@3 A4:q@2
+R: C5:h@4 D5:q@5 | C5:h@4 Bb4:q@3 | A4:h.@2 | F4:h@1 F4:q@1 | G4:h@2 G4:q@2 | A4:h@3 G4:q@2 | F4:h@1 G4:q@2 | A4:h.@3
+R: D4:h@1 D4:q@1 | E4:h@2 E4:q@2 | F4:h.@1 | C5:h.@5 | A4:h@3 A4:q@3 | G4:h@2 G4:q@2 | F4:h.@1~ | F4:h@1
+L: r:q | F3:h@4 C4:q@1 | F3:q@4 A3:q@2 G3:q@3 | F3:h@4 Bb3:q@1 | F3:q@4 A3:q@2 C4:q@1 | F3:h@4 C4:q@1 | F3:q@4 A3:q@2 G3:q@3 | F3:h@4 Bb3:q@1 | A3:q@2 G3:q@3 F3:q@4
+L: A3:h@2 Bb3:q@1 | A3:h@2 G3:q@3 | D3:q@5 F3:q@3 A3:q@1 | D3:h.@5 | G3:h@2 E3:q@4 | F3:h@3 C3:q@5 | D3:h@4 C3:q@5 | F3:q@3 A3:q@2 C4:q@1
+L: A3:h@2 Bb3:q@1 | A3:h@2 G3:q@3 | D3:q@5 F3:q@3 A3:q@1 | D3:h.@5 | G3:h@2 E3:q@4 | F3:h@3 C3:q@5 | D3:h@4 C3:q@5 | F3:q@3 A3:q@2 F3:q@3
+L: Bb2:h@5 Bb3:q@1 | C3:h@5 G3:q@2 | F3:q@3 E3:q@4 D3:q@5 | A3:h.@1 | F3:h@3 C4:q@1 | C3:h@5 Bb3:q@1 | A3:q@1 F3:q@2 C3:q@5 | F3:h@2
+T: In dul-ci ju-bi-lo, _ _ nun sin-get und seid froh! _ _
+T: Uns-res Her-zens Won-ne leit in prae-se-pi-o _ _ und
+T: leuch-tet als die Son-ne ma-tris in gre-mi-o. _ _
+T: Al-pha es et O, _ Al-pha es et O.

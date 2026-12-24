@@ -1,0 +1,20 @@
+title: By the Light of the Silvery Moon
+composer: Gus Edwards
+lyricist: Edward Madden
+category: Welt
+level: 3
+key: C
+time: 4/4
+pickup: 1
+bpm: 120
+search: by the light of the silvery moon, silberner mond, mondschein, schlager 1909, tin pan alley, doris day, barbershop, swing, honeymoon
+sections: 8 10 8 10
+credit: Satz: eigene Bearbeitung
+R: E4:e@2 F4:e@3 | G4:w@1~ | G4:q@1 C5:e@3 D5:e@4 E5:e@5 D5:e@4 C5:q@3 | A4:w@1~ | A4:q@1 D5:q@4 C5:q@3 A4:q@1 | B4:w@2~ | B4:q@2 G4:e@1 A4:e@2 B4:e@3 A4:e@2 G4:q@1 | A4:h@2 E4:h@1 | G4:h@3~ G4:e@3 r:e E4:e@1 F4:e@2
+R: G4:w@1~ | G4:q@1 C5:e@2 D5:e@3 E5:e@4 D5:e@3 C5:q@2 | A4:w@1~ | A4:q@1 D5:q@3 E5:q@4 F5:q@5 | E5:q@4 C5:q@2 D5:q@3 F5:q@5 | E5:q@4 C5:e@2 D5:e@3 E5:e@4 D5:e@3 C5:q@2 | E5:w@4~ | E5:q@4 C5:e@2 D5:e@3 E5:e@4 C5:e@2 D5:q@3 | C5:w@2~ | C5:h@2 r:q E4:e@1 F4:e@2
+R: G4:w@1~ | G4:q@1 C5:e@3 D5:e@4 E5:e@5 D5:e@4 C5:q@3 | A4:w@1~ | A4:q@1 D5:q@4 C5:q@3 A4:q@1 | B4:w@2~ | B4:q@2 G4:e@1 A4:e@2 B4:e@3 A4:e@2 G4:q@1 | A4:h@2 E4:h@1 | G4:h@3~ G4:e@3 r:e E4:e@1 F4:e@2
+R: E4+G4:w@1+3~ | E4+G4:q@1+3 C5:e@3 D5:e@4 E5:e@5 D5:e@4 C5:q@3 | F4+A4:w@1+3~ | F4+A4:q@1+3 D5:q@3 E5:q@4 F5:q@5 | G4+E5:q@1+5 C5:q@3 G4+D5:q@1+3 F5:q@5 | G4+E5:q@1+5 C5:e@3 D5:e@4 E5:e@5 D5:e@4 C5:q@3 | C#5+E5:w@3+5~ | C#5+E5:q@3+5 C5:e@3 D5:e@4 F4+E5:e@1+5 C5:e@3 F4+D5:q@1+5 | E4+C5:w@1+4~ | E4+C5:h.@1+4
+L: r:q | C3:q@5 E3+G3:q@3+1 G2:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 C3:q@1 Bb2:q@2 | F2:q@5 C3+F3:q@2+1 A2:q@5 C3+F3:q@4+1 | D3:q@3 F#3+C4:q@3+1 A2:q@1 F#3+C4:q@3+1 | G2:q@3 D3+F3:q@3+1 B2:q@5 D3+F3:q@4+2 | G3:q@1 F3:q@2 E3:q@3 D3:q@4 | C3:q@5 E3+G3:q@2+1 C3:q@2 G2:q@5 | C3:q@2 B2:q@3 A2:q@4 G2:q@5
+L: C3:q@2 E3+G3:q@2+1 G2:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 C3:q@1 Bb2:q@2 | F2:q@5 C3+F3:q@2+1 A2:q@5 C3+F3:q@4+1 | D3:q@3 F#3+C4:q@3+1 G3:q@1 G2:q@5 | C3:q@2 E3+G3:q@2+1 G2:q@5 B2:q@3 | C3:q@2 E3+G3:q@2+1 D3:q@2 E3:q@1 | A2:q@5 E3+G3:q@2+1 C#3:q@4 E3+G3:q@3+1 | D3:q@4 F#3+C4:q@4+1 G2:q@4 F3:q@1 | C3:q@4 E3:q@2 F3:q@1 F#3:q@2 | G3:q@1 E3:q@2 C3:q@3 G2:q@5
+L: C3:e@3 G3:e@1 E3:e@3 G3:e@1 C3:e@5 G3:e@1 E3:e@3 G3:e@1 | C3:q@5 G3:q@1 C3:q@3 Bb2:q@4 | A2:e@5 F3:e@1 C3:e@3 F3:e@1 A2:e@5 F3:e@1 C3:e@4 F3:e@1 | D3:q@3 A3:q@1 F#3:q@1 D3:q@2 | G2:e@5 F3:e@1 D3:e@3 F3:e@1 B2:e@5 F3:e@2 D3:e@4 F3:e@2 | G3:q@1 F3:q@2 E3:q@3 D3:q@4 | C3:e@5 G3:e@1 E3:e@3 G3:e@1 C3:q@2 G2:q@5 | C3:q@2 B2:q@3 A2:q@4 G2:q@5
+L: C3:e@2 G3:e@1 E3:e@3 G3:e@1 C3:e@5 G3:e@1 E3:e@3 G3:e@1 | C3:q@5 G3:q@1 C3:q@3 Bb2:q@4 | A2:e@5 F3:e@1 C3:e@3 F3:e@1 A2:e@5 F3:e@1 C3:e@4 F3:e@1 | D3:q@3 A3:q@1 G3:q@1 G2:q@5 | C3:q@2 G3:q@1 G2:q@5 B2:q@3 | C3:q@2 G3:q@1 D3:q@2 E3:q@1 | A2:e@5 G3:e@1 E3:e@2 G3:e@1 A2:e@5 G3:e@1 E3:e@2 G3:e@1 | A2:q@5 D3:q@2 G3:q@1 G2:q@5 | C3:q@2 E3:q@1 F3:q@3 F#3:q@2 | G3:q@1 G2:q@5 C3:q@2

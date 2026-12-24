@@ -1,0 +1,18 @@
+title: La Golondrina (Die Schwalbe)
+composer: Narciso Serradell Sevilla
+lyricist: Niceto de Zamacois
+category: Welt
+level: 3
+key: F
+time: 4/4
+pickup: 1.25
+bpm: 72
+search: la golondrina, die schwalbe, mexiko, abschied, abschiedslied, caterina valente, nana mouskouri, spanisch, las golondrinas, plácido domingo
+sections: 4 4 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: C4:s@1 F4:e.@2 G4:s@3 | A4:q.@4 G4:e@3 A4:e.@1 Bb4:s@2 C5:e.@3 D5:s@4 | D5:q@4~ D5:s@4 C5:s@3 Bb4:s@2 A4:s@1 G4:e.@3 C4:s@1 F4:e.@2 G4:s@3 | A4:q.@1 C5:e@3 B4:e@2 C5:e@3 D5:e@4 C5:e@3 | G4:q.@1 Bb4:s@4 A4:s@3 G4:e.@2 C4:s@1 F4:e.@2 G4:s@3 | A4:q.@4 G4:e@3 F4:e@1 F5:e@5 F5:e@5 E5:e@4 | F5:h@5 D5:e@4 D5:e@4 Bb4:e@2 G4:e@1 | A4:q.@3 C5:e@5 B4:e@4 C5:e@5 Bb4:e.@4 G4:s@3 | F4:h@2~ F4:e.@2 C4:s@1 F4:e.@2 G4:s@3
+R: A4:q.@4 G4:e@3 A4:e.@1 Bb4:s@2 C5:e.@3 D5:s@4 | D5:q@4~ D5:s@4 C5:s@3 Bb4:s@2 A4:s@1 G4:e.@3 C4:s@1 F4:e.@2 G4:s@3 | A4:q.@1 C5:e@3 B4:e@2 C5:e@3 D5:e@4 C5:e@3 | G4:q.@1 Bb4:s@4 A4:s@3 G4:e.@2 C4:s@1 F4:e.@2 G4:s@3 | A4:q.@4 G4:e@3 F4:e@1 F5:e@5 F5:e@5 E5:e@4 | F5:h@5 D5:e@4 D5:e@4 Bb4:e@2 G4:e@1 | A4:q.@3 C5:e@5 B4:e@4 C5:e@5 Bb4:e.@4 G4:s@2 | F4:h@1~ F4:e.@1 C5:s@4 D5:e.@5 C5:s@4
+R: C5:q@4~ C5:et@4 Bb4:et@3 G4:et@2 E4:et@1 C5:et@3 D5:et@1 E5:et@2 F5:et@3 G5:et@4 | C5+A5:h@1+5 F5:e.@3 A5:s@5 G5:e.@4 F5:s@3 | F5:q@3 E5:q@2~ E5:et@2 D5:et@1 E5:et@2 F5:et@3 E5:et@2 D5:et@1 | C5:h@3 A4:e.@1 C5:s@3 C5:e.@3 B4:s@2 | C5:h@3 A4:et@1 A4:et@1 Bb4:et@2 C5:et@3 D5:et@4 E5:et@5 | F4+F5:h@1+5 D5:e.@5 D5:s@5 Bb4:e.@3 G4:s@1 | A4:q.@2 C5:e@4 B4:e.@3 C5:s@4 Bb4:e.@3 G4:s@1 | A3+F4:h.@1+5 r:q
+L: r:s r:q | F2:q.@5 F3:e@1 C3+F3:h@4+1 | C3:q.@4 Bb3:e@1 E3+Bb3:h@5+1 | C3:q.@5 A3:e@1 F3+A3:h@3+1 | C3:q.@5 Bb3:e@1 E3+Bb3:h@5+1 | A2:q.@5 F3:e@1 C3+F3:h@4+1 | Bb2:q.@5 F3:e@1 D3+F3:h@3+1 | C3:q@4 F3+A3:q@2+1 C3:q@5 E3+Bb3:q@5+1 | F2:q@5 C3:q@2 F3:q@1 r:q
+L: F2:e@5 C3:e@2 F3:e@1 C3:e@2 F2:e@5 C3:e@2 F3:e@1 C3:e@5 | C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 C3:h@5 | C3:e@5 F3:e@2 A3:e@1 F3:e@2 C3:e@5 F3:e@2 A3:e@1 F3:e@2 | C3:e@5 G3:e@2 Bb3:e@1 G3:e@2 E3:e@4 G3:e@2 D3:e@5 E3:e@1 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 F2:e@5 C3:e@2 F3:e@1 C3:e@4 | Bb2:e@5 D3:e@3 F3:e@1 D3:e@3 Bb2:e@5 D3:e@3 F3:e@1 D3:e@3 | C3:e@4 F3:e@2 A3:e@1 F3:e@2 C3:e@5 E3:e@3 Bb3:e@1 E3:e@1 | F2:e@5 C3:e@2 F3:e@1 G3:e@2 A3:q@1 r:q
+L: C3:q@5 E3+Bb3:q@3+1 C3:q@5 E3+Bb3:q@5+1 | F2:e@5 C3:e@2 F3:e@1 C3:e@2 F2:e@5 C3:e@2 F3:e@1 C3:e@5 | C3:e@5 E3:e@3 Bb3:e@1 E3:e@3 C3:e@5 E3:e@3 Bb3:e@1 E3:e@2 | A2:e@5 C3:e@3 F3:e@1 C3:e@3 A2:e@5 C3:e@3 F3:e@1 C3:e@4 | C3:q@4 F3+A3:q@2+1 A2:q@5 Eb3+F3:q@2+1 | Bb2:e@5 D3:e@3 F3:e@1 D3:e@3 Bb2:e@5 D3:e@3 F3:e@1 D3:e@3 | C3:e@4 F3:e@2 A3:e@1 F3:e@2 C3:e@5 E3:e@3 Bb3:e@1 E3:e@1 | F2:e@5 C3:e@2 F3:h@1 r:q

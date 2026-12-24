@@ -1,0 +1,19 @@
+title: Wenn alle Brünnlein fließen
+composer: Volksweise
+category: Volkslied
+level: 2
+key: F
+time: 2/4
+pickup: 0.5
+bpm: 88
+search: brünnlein, bruennlein, fliessen, wenn ich mein schatz nicht rufen darf, ju ja, liebeslied, silcher, schwäbisch
+sections: 4 4 6
+R: C4:e@1 | C4:e@1 F4:e@2 F4:e@2 A4:e@4 | A4:e@4 G4:s@3 F4:s@2 G4:e@3 C5:e@5 | A4:e@4 F4:e@1 G4:e@2 Bb4:e@4 | A4:q@3 r:e C4:e@1
+R: C4:e@1 F4:e@2 F4:e@2 A4:e@4 | A4:e@4 G4:s@3 F4:s@2 G4:e@3 C5:e@5 | A4:e@4 F4:e@1 G4:e@2 Bb4:e@4 | A4:q@3 r:e F4:s@1 G4:s@2
+R: A4:e@3 C5:e@4 C5:e@4 D5:e@5 | C5:e@4 Bb4:s@3 A4:s@2 Bb4:q@3 | A4:q@2 C5:q@4 | A4:e@3 G4:s@2 F4:s@1 G4:e@2 C5:e@5 | A4:e@3 A4:e@3 G4:e@2 Bb4:e@4 | A4:q@3 r:e
+L: r:e | F3:e@5 A3:e@3 C4:e@1 A3:e@3 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 | F3:q@3 C3:q@5 | F3:e@3 A3:e@2 C4:e@1 r:e
+L: F3:e@5 A3:e@3 C4:e@1 A3:e@3 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 | F3:q@3 C3:q@5 | F3:e@3 A3:e@2 C4:q@1
+L: F3:q@5 A3+C4:q@3+1 | E3:q@5 G3+C4:q@3+1 | F3:q@5 A3+C4:q@3+1 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 | F3:q@2 C3:q@5 | F3+A3:q@4+2 r:e
+T: Wenn al-le Brünn-lein flie-_-_-ßen, so muss man trin-_-ken. Wenn
+T: ich mein Schatz nicht ru-_-fen darf, tu ich ihm win-_-ken, wenn _
+T: ich mein Schatz nicht ru-_-fen darf, ju ja, ru-_-fen darf, tu ich ihm win-_-ken.

@@ -1,0 +1,16 @@
+title: Es waren zwei Königskinder
+composer: Volksweise
+category: Volkslied
+level: 2
+key: Am
+time: 6/8
+pickup: 0.5
+bpm: 60
+search: königskinder, koenigskinder, ballade, das wasser war viel zu tief, wasser, liebeslied, traurig
+sections: 4 4
+R: E4:e@1 | A4:e@3 A4:e@3 B4:e@4 C5:e.@5 B4:s@4 C5:e@5 | A4:q@3 C5:e@5 B4:q@4 C5:e@5 | A4:e.@3 G#4:s@2 A4:e@3 B4:e@4 A4:e@3 E4:e@1 | A4:q.@3~ A4:q@3 A4:s@1 B4:s@2
+R: C5:e.@3 C5:s@3 C5:e@3 E5:e@5 D5:e@4 C5:e@3 | B4:e.@2 C5:s@3 D5:e@4 C5:q@3 B4:e@2 | A4:e.@1 G#4:s@2 A4:e@1 B4:e@2 A4:e@1 G#4:e@2 | A4:q.@1~ A4:q@1
+L: r:e | A2:e@5 E3:e@2 A3:e@1 A2:e@5 E3:e@2 A3:e@1 | A2:e@5 E3:e@2 A3:e@1 G#3:q.@2 | F3:q.@3 E3:q.@4 | A2:e@5 E3:e@2 A3:e@1 E3:q.@2
+L: C3:e@5 G3:e@2 C4:e@1 C3:e@5 G3:e@2 C4:e@1 | G3:q.@2 A3:q.@1 | F3:q.@3 E3:q.@4 | A2:e@5 E3:e@2 C3:e@4 A2:q@5
+T: Es wa-ren zwei Kö-_-nigs-kin-_-der, die hat-ten ein-an-der so lieb; sie _
+T: konn-ten zu-sam-men nicht kom-_-_-men, das Was-ser war viel _ zu tief.

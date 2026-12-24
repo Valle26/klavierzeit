@@ -1,0 +1,18 @@
+title: A, B, C, die Katze lief im Schnee
+composer: Volksweise
+category: Kinderlied
+level: 2
+key: F
+time: 2/4
+bpm: 92
+search: abc lied, abc-lied, katze, schnee, weiße stiefel, weisse stiefel, o jemine, winterlied, alphabet
+sections: 4 4 4
+R: F4:q@1 A4:q@3 | C5:q@3 r:e F5:e@5 | C5:e.@3 Bb4:s@2 A4:e@1 G4:e@3 | F4:q@2 r:e C5:e@4
+R: Bb4:e@3 A4:e@2 G4:e@1 F4:e@2 | E4:e@1 F4:e@2 G4:e@3 C5:e@5 | Bb4:e@4 A4:e@3 G4:e@1 F4:e@2 | E4:e@1 F4:e@2 G4:e@3 F4:e@2
+R: Bb4:e.@4 Bb4:s@4 A4:e@3 F4:e@1 | D5:e.@4 D5:s@4 C5:e@3 F5:e@5 | C5:e.@3 Bb4:s@2 A4:e@1 G4:e@3 | F4:q@2 r:q
+L: F3:q@5 C4:q@1 | A3:q@3 F3:q@5 | A3:q@3 C4:q@1 | A3:q@3 F3:q@5
+L: G3:q@4 A3:q@3 | Bb3:q@2 C4:q@1 | G3:q@4 A3:q@3 | Bb3:q@2 A3:q@3
+L: G3:q@4 A3:q@3 | Bb3:q@2 A3:q@3 | A3:q@3 C4:q@1 | F3+A3:q@4+2 r:q
+T: A, B, C, die Kat-ze lief im Schnee, und
+T: als sie dann nach Hau-se kam, da hatt sie wei-ße Stie-fel an, o
+T: je-mi-ne, o je-mi-ne, die Kat-ze lief im Schnee.

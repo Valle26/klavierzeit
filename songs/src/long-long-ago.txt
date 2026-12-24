@@ -1,0 +1,19 @@
+title: Long, Long Ago
+composer: Thomas Haynes Bayly
+lyricist: Thomas Haynes Bayly
+category: Welt
+level: 2
+key: F
+time: 4/4
+bpm: 104
+search: long long ago, lang lang ist's her, lang ist es her, anfänger, klavierschule, suzuki, england, sehr leicht, erinnerung
+sections: 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: F4:q@1 F4:e@1 G4:e@2 A4:q@3 A4:e@2 Bb4:e@3 | C5:q@4 D5:e@5 C5:e@4 A4:q@2 r:q | C5:q@4 Bb4:e@3 A4:e@2 G4:q@1 r:q | Bb4:q@4 A4:e@3 G4:e@2 F4:q@1 r:q
+R: F4:q@1 F4:e@1 G4:e@2 A4:q@3 A4:e@1 Bb4:e@2 | C5:q@3 D5:e@4 C5:e@3 A4:q@1 r:q | C5:q@5 Bb4:e@4 A4:e@3 G4:q@2 A4:e@3 G4:e@2 | F4:h@1 r:h
+R: C5:q@5 Bb4:e@4 A4:e@3 G4:q@2 C4:q@1 | Bb4:q@4 A4:e@3 G4:e@2 F4:q@1 r:q | C5:q@5 Bb4:e@4 A4:e@3 G4:q@2 C4:q@1 | Bb4:q@4 A4:e@3 G4:e@2 F4:q@1 r:q
+R: F4:q@1 F4:e@1 G4:e@2 A4:q@3 A4:e@1 Bb4:e@2 | C5:q@3 D5:e@4 C5:e@3 A4:q@1 r:q | C5:q@5 Bb4:e@4 A4:e@3 G4:q@2 A4:e@3 G4:e@2 | F4:h@1 r:h
+L: F3:h@1 C3:h@4 | F3:h@1 C3:h@4 | E3:h@2 C3:h@4 | D3:q@3 E3:q@2 F3:q@1 r:q
+L: F3:h@1 C3:h@2 | F3:h@1 C3:h@2 | A2:h@4 C3:h@2 | F2:q@5 C3:q@2 F3:q@1 r:q
+L: E3+G3:h@3+1 C3:h@5 | E3+G3:h@3+1 F3:h@2 | E3+G3:h@3+1 C3:h@5 | E3+G3:h@3+1 F3:q@1 r:q
+L: F2:q@5 C3:q@2 F3:q@1 C3:q@2 | F3:q@1 C3:q@2 F3:q@1 C3:q@2 | A2:h@3 C3:h@1 | F2:q@5 C3:q@1 F2:q@5 r:q

@@ -1,0 +1,21 @@
+title: Horch, was kommt von draußen rein
+composer: Volksweise
+category: Volkslied
+level: 2
+key: C
+time: 2/4
+bpm: 100
+search: hollahi hollaho, holahi, feinsliebchen, wanderlied, studentenlied, stimmung, draussen
+sections: 4 4 4 4
+R: C4:e@1 D4:e@2 E4:e@1 F4:e@2 | G4:e@3 A4:e@4 G4:q@3 | F4:e@2 D4:e@1 B4:e.@5 A4:s@4 | G4:e@3 E4:e@1 C5:q@5
+R: C4:e@1 D4:e@2 E4:e@1 F4:e@2 | G4:e@3 A4:e@4 G4:q@3 | F4:e@2 D4:e@1 B4:e@4 D5:e@5 | C5:q@4 r:q
+R: A4:e@3 F4:e@1 C5:e@5 B4:s@4 A4:s@3 | G4:e@2 E4:e@1 G4:q@3 | F4:e@2 D4:e@1 B4:e.@5 A4:s@4 | G4:e@3 E4:e@1 C5:q@5
+R: A4:e@3 F4:e@1 C5:e@5 B4:s@4 A4:s@3 | G4:e@2 E4:e@1 G4:q@3 | F4:e@2 D4:e@1 B4:e@4 D5:e@5 | C5:q@4 r:q
+L: C3:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 | D3:q@4 G3:q@1 | C3:q@5 E3+G3:q@3+1
+L: C3:q@5 E3+G3:q@3+1 | C3:q@5 E3+G3:q@3+1 | D3:q@4 G3:q@1 | E3:q@3 C3:q@5
+L: F3:e@5 A3:e@3 C4:e@1 A3:e@3 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 | B2:e@5 D3:e@3 G3:e@1 D3:e@3 | C3:e@5 E3:e@3 G3:e@1 E3:e@3
+L: F3:e@5 A3:e@3 C4:e@1 A3:e@3 | C3:e@5 E3:e@3 G3:e@1 E3:e@3 | D3:q@4 G3:q@1 | C3+E3:q@5+3 r:q
+T: Horch, was kommt von drau-ßen rein? Hol-la-hi _ hol-la-ho!
+T: Wird wohl mein Feins-lieb-chen sein, hol-la-hi-a-ho!
+T: Geht vor-bei und _ schaut nicht rein, hol-la-hi _ hol-la-ho!
+T: Wird’s wohl nicht ge-_-we-sen sein, hol-la-hi-a-ho!

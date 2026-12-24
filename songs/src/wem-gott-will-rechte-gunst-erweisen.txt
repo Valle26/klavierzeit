@@ -1,0 +1,17 @@
+title: Wem Gott will rechte Gunst erweisen
+composer: Friedrich Theodor Fröhlich
+lyricist: Joseph von Eichendorff
+category: Volkslied
+level: 2
+key: C
+time: 4/4
+pickup: 1
+bpm: 104
+search: der frohe wandersmann, wanderlied, wandern, eichendorff, taugenichts, froehlich, berg und wald und strom und feld
+sections: 4 4
+R: C4:q@1 | E4:q@2 G4:q@3 C5:e.@5 B4:s@4 C5:e@5 A4:e@3 | G4:h@2 E4:q@1 G4:q@3 | F4:e.@2 E4:s@1 F4:e@2 D4:e@1 E4:q@2 C4:q@1 | D4:h@2 r:q D4:e@1 E4:e@2
+R: F4:q.@3 F4:e@3 E4:e.@2 E4:s@2 F4:e@3 G4:e@4 | A4:h@5 G4:q@4 G4:q@1 | C5:e.@3 Bb4:s@2 C5:e@3 D5:e@4 E5:q@5 D5:q@4 | C5:h.@3
+L: r:q | C3:q@5 E3:q@3 A3:q@1 F3:q@2 | C3:q@5 E3:q@3 G3:h@1 | D3:q@4 G3:q@1 C3:q@5 E3:q@3 | G3:q@1 F3:q@2 E3:q@3 D3:q@4
+L: D3:q@4 G3:q@1 C3:h@5 | F3:q@2 A3:q@1 E3:q@3 G3:q@1 | A3:q@1 F3:q@2 G3:q@1 G2:q@5 | C3:q@4 G3:q@1 C3+E3:q@4+2
+T: Wem Gott will rech-te Gunst er-wei-sen, den schickt er in die wei-te Welt; dem _
+T: will er sei-ne Wun-der wei-sen in Berg und Wald und Strom und Feld.

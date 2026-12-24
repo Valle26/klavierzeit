@@ -1,0 +1,21 @@
+title: O du lieber Augustin
+composer: Volksweise
+category: Volkslied
+level: 2
+key: G
+time: 3/4
+bpm: 138
+search: ach du lieber augustin, alles ist hin, geld ist weg, wien, walzer, österreich, oesterreich, did you ever see a lassie, more we get together
+sections: 4 4 4 4
+R: D5:q.@4 E5:e@5 D5:e@4 C5:e@3 | B4:q@2 G4:q@1 G4:q@1 | A4:q@5 D4:q@1 D4:q@1 | B4:q@4 G4:q@2 G4:q@1
+R: D5:q.@4 E5:e@5 D5:e@4 C5:e@3 | B4:q@2 G4:q@1 G4:q@1 | A4:q@5 D4:q@1 D4:q@1 | G4:q@4 r:h
+R: A4:q@5 D4:q@1 D4:q@1 | B4:q@4 G4:q@2 G4:q@2 | A4:q@5 D4:q@1 D4:q@1 | B4:q@4 G4:q@2 G4:q@1
+R: D5:q.@4 E5:e@5 D5:e@4 C5:e@3 | B4:q@2 G4:q@1 G4:q@1 | A4:q@5 D4:q@1 D4:q@1 | G4:q@4 r:h
+L: G2:q@5 D3:q@1 B2:q@3 | G2:q@5 D3:q@1 B2:q@3 | A2:q@4 D3:q@1 C3:q@2 | G2:q@5 D3:q@1 B2:q@3
+L: G2:q@5 D3:q@1 B2:q@3 | G2:q@5 D3:q@1 B2:q@3 | A2:q@4 D3:q@1 C3:q@2 | B2:q@3 G2:q@5 B2:q@3
+L: D3:q@1 C3:q@2 A2:q@4 | G2:q@5 B2:q@3 D3:q@1 | D3:q@1 C3:q@2 A2:q@4 | G2:q@5 B2:q@3 D3:q@1
+L: G2:q@5 D3:q@1 B2:q@3 | G2:q@5 D3:q@1 B2:q@3 | A2:q@4 D3:q@1 C3:q@2 | G2+D3:h@5+1 r:q
+T: O du lie-ber Au-gus-tin, Au-gus-tin, Au-gus-tin,
+T: o du lie-ber Au-gus-tin, al-les ist hin.
+T: Geld ist weg, Mäd’l ist weg, al-les weg, al-les weg,
+T: o du lie-ber Au-gus-tin, al-les ist hin.

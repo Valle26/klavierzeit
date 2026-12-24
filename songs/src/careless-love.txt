@@ -1,0 +1,20 @@
+title: Careless Love
+composer: Volksweise aus Amerika (Blues)
+category: Welt
+level: 2
+key: F
+time: 4/4
+bpm: 100
+search: careless love blues, loveless love, blues, jazz, new orleans, bessie smith, louis armstrong, ray charles, madeleine peyroux, liebeskummer, traurig
+sections: 4 4 4 4 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: A4:h.@5 F4:q@3 | E4:q@2 C4:q@1 E4:q@3 G4:q@5 | F4:w@4 | r:q C5:q@4 B4:q@3 Bb4:q@2 | A4:h.@1 Bb4:q@2 | C5:q@3 C5:q@3 D5:q@4 C5:q@3 | G4:w@1 | r:q E4:q@1 F4:q@2 G4:q@3
+R: A4:h.@1 Bb4:q@2 | C5:h@3 C#5:h@4 | D5:h@5 Bb4:h@3 | F4:h.@1 G4:q@4 | A4:h.@5 F4:q@3 | E4:q@2 C4:q@1 E4:q@2 G4:q@4 | F4:w@3 | r:q C5:q@5 B4:q@4 Bb4:q@3
+R: F4+A4:h.@1+3 F4:q@3 | E4:q@2 C4:q@1 E4:q@2 G4:q@4 | C4+F4:w@1+3 | r:q C5:q@5 B4:q@4 Bb4:q@3 | F4+A4:h.@1+3 Bb4:q@4 | F4+C5:q@1+5 C5:q@3 D5:q@4 C5:q@3 | E4+G4:w@1+3 | r:q E4:q@1 F4:q@2 G4:q@3
+R: F4+A4:h.@1+3 Bb4:q@4 | F4+C5:h@1+5 G4+C#5:h@2+5 | F4+D5:h@1+5 D4+Bb4:h@1+5 | C#4+F4:h.@1+2 G4:q@4 | F4+A4:h.@3+5 F4:q@3 | E4:q@2 C4:q@1 E4:q@2 G4:q@4 | C4+F4:w@1+4 | A3+F4:w@1+4
+L: F2:q@5 F3:q@1 C3:q@4 F3:q@1 | C3:q@4 E3+Bb3:q@2+1 C3:q@5 E3+Bb3:q@5+1 | F2:q@5 A2:q@3 C3:q@1 D3:q@3 | F3:q@1 E3:q@2 D3:q@3 C#3:q@4 | C3:h@5 F3+A3:h@2+1 | A2:h@5 C3+F3:h@4+1 | C3:q@4 Bb3:q@1 G3:q@3 Bb3:q@1 | C3:q@1 Bb2:q@2 A2:q@3 G2:q@4
+L: F2:q@5 F3:q@1 C3:q@4 F3:q@1 | F2:h@5 A2:h@3 | Bb2:h@2 D3+F3:h@2+1 | Bb2:h@5 Db3+F3:h@3+1 | C3:h@4 F3+A3:h@2+1 | C3:h@5 E3+Bb3:h@4+1 | F2:q@4 A2:q@2 Bb2:q@1 B2:q@3 | C3:h@2 E3:h@1
+L: F2:e@5 C3:e@2 D3:e@1 C3:e@2 F2:e@5 C3:e@2 D3:e@1 C3:e@2 | C3:e@5 G3:e@2 A3:e@1 G3:e@2 C3:e@5 G3:e@2 A3:e@1 G3:e@1 | F2:e@5 C3:e@2 D3:e@1 C3:e@2 F2:e@5 C3:e@2 D3:e@1 C3:e@2 | F2:q@5 A2:q@3 C3:q@2 E3:q@1 | F2:e@5 C3:e@2 D3:e@1 C3:e@2 F2:e@5 C3:e@2 D3:e@1 C3:e@2 | A2:e@4 F3:e@1 C3:e@4 F3:e@1 A2:e@5 F3:e@1 C3:e@4 F3:e@1 | C3:e@5 G3:e@2 A3:e@1 G3:e@2 C3:e@5 G3:e@2 A3:e@1 G3:e@1 | C3:q@2 Bb2:q@3 A2:q@3 G2:q@4
+L: F2:e@5 C3:e@2 D3:e@1 C3:e@2 F2:e@5 C3:e@2 D3:e@1 C3:e@2 | F2:q@5 A2:q@3 Eb3:q@1 A2:q@5 | Bb2:e@4 F3:e@2 G3:e@1 F3:e@2 Bb2:e@5 F3:e@2 G3:e@1 F3:e@2 | Bb2:e@5 F3:e@1 Db3:e@3 F3:e@1 Bb2:e@5 F3:e@1 Db3:e@3 F3:e@1 | C3:h@5 D3:h@4 | C3:e@5 G3:e@2 A3:e@1 G3:e@2 C3:e@5 G3:e@2 A3:e@1 G3:e@1 | F2:q@5 A2:q@3 Bb2:q@2 Db3:q@1 | F2+C3:w@5+1
+T: Love, oh love, oh care-less love, _ _ _ love, _ oh love, oh care-less love, _ _ _ love, _ oh love, oh care-less love, you see what love has done to me.
+T: Love, oh love, oh care-less love, _ _ _ love, _ oh love, oh care-less love, _ _ _ love, _ oh love, oh care-less love, you see what love has done to me.

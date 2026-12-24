@@ -1,0 +1,21 @@
+title: Little Brown Jug
+composer: Joseph Eastburn Winner
+lyricist: Joseph Eastburn Winner
+category: Welt
+level: 2
+key: C
+time: 4/4
+pickup: 1
+bpm: 144
+search: little brown jug, glenn miller, swing, big band, kleiner brauner krug, ha ha ha you and me, trinklied, amerika, die glenn miller story
+sections: 8 8 8
+credit: Satz: eigene Bearbeitung
+R: G4:q@3 | E4:q@1 G4:q@3 G4:q@3 G4:q@3 | F4:q@1 A4:q@2 A4:q@2 A4:e@2 A4:e@2 | B4:e@3 B4:e@3 B4:q@3 A4:q@1 B4:q@2 | C5:q@3 D5:q@4 E5:h@5 | E4:q@1 G4:q@2 G4:q@2 G4:q@2 | F4:q@1 A4:q@2 A4:h@2 | B4:q@3 B4:q@3 A4:q@2 B4:q@3 | D5:q@5 C5:q@4 C5:h@4
+R: E4:q@1 G4:q@2 G4:h@2 | F4:q@1 A4:q@2 A4:h@2 | B4:e@3 B4:e@3 B4:q@3 A4:q@1 B4:q@2 | C5:q@3 D5:q@4 E5:h@5 | E4:q@1 G4:q@2 G4:h@2 | F4:q@1 A4:q@2 A4:h@2 | B4:e@3 B4:e@3 B4:q@3 A4:q@2 B4:q@3 | D5:q@5 C5:q@4 C5:h@4
+R: E4:q@1 G4:q@2 G4:h@2 | F4:q@1 A4:q@2 A4:h@2 | B4:e@3 B4:e@3 B4:q@3 A4:q@1 B4:q@2 | C5:q@3 D5:q@4 E5:h@5 | E4:q@1 G4:q@2 G4:h@2 | F4:q@1 A4:q@2 A4:h@2 | B4:e@3 B4:e@3 B4:q@3 A4:q@2 B4:q@3 | D5:q@5 C5:q@4 C5:q@4
+L: r:q | C3:q@5 E3+G3:q@3+1 C3:q@5 E3+G3:q@3+1 | C3:q@5 F3+A3:q@2+1 C3:q@5 F3+A3:q@2+1 | B2:q@5 F3+G3:q@2+1 B2:q@5 F3+G3:q@2+1 | C3:q@4 B2:q@5 C3:q@4 r:q | C3:q@4 E3+G3:q@2+1 C3:q@5 E3+G3:q@3+1 | C3:q@5 F3+A3:q@2+1 C3:q@5 F3+A3:q@2+1 | B2:q@5 F3+G3:q@2+1 B2:q@5 F3+G3:q@2+1 | C3:q@2 G2:q@5 C3:q@2 r:q
+L: C3:q@5 G3:q@1 E3:q@3 G3:q@1 | C3:q@5 A3:q@1 F3:q@2 A3:q@1 | B2:q@5 F3+G3:q@2+1 B2:q@5 F3+G3:q@2+1 | C3:q@2 B2:q@3 A2:q@4 G2:q@5 | C3:q@2 G3:q@1 E3:q@3 G3:q@1 | C3:q@5 A3:q@1 F3:q@2 A3:q@1 | B2:q@5 F3+G3:q@2+1 B2:q@5 F3+G3:q@2+1 | C3:q@2 G2:q@5 C3:q@2 D3:q@1
+L: C3:q@5 E3:q@3 G3:q@2 A3:q@1 | F3:q@2 E3:q@3 D3:q@4 F3:q@2 | G3:q@1 F3:q@2 D3:q@3 B2:q@5 | C3:q@4 E3:q@2 G3:q@1 E3:q@3 | C3:q@5 E3:q@3 G3:q@2 A3:q@1 | F3:q@2 E3:q@3 D3:q@4 F3:q@2 | G3:q@1 F3:q@2 D3:q@3 B2:q@5 | C3:q@1 G2:q@4 C3:q@1
+T: My wife and I lived all a-lone in a lit-tle log hut we called our own; she loved gin and I loved rum, tell you what, we'd lots of fun!
+T: Ha, ha, ha, you and me, lit-tle brown jug, don't I love thee! Ha, ha, ha, you and me, lit-tle brown jug, don't I love thee!
+T: Ha, ha, ha, you and me, lit-tle brown jug, don't I love thee! Ha, ha, ha, you and me, lit-tle brown jug, don't I love thee!

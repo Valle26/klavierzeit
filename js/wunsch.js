@@ -1,4 +1,4 @@
-// Bekannte Popsongs, deren Noten geschützt sind: Sie stehen in der Suche, die Noten bringt man selbst mit.
+// Bekannte Songs aus Pop und Film, deren Noten geschützt sind: Sie stehen in der Suche, die Noten bringt man selbst mit.
 import { norm } from './music.js';
 import { $, icon, esc, dialog, closeDialog } from './ui.js';
 
@@ -12,8 +12,8 @@ export function findWishes(pop, text) {
 }
 export function wishRows(list, { q, open }) {
   if (!list.length) return ''; const cut = !q && !open && list.length > FEW + 4;
-  return `<h2 class="stufe">Bekannte Popsongs${cut ? `<button class="mehr" data-mehr="pop">Alle ${list.length} zeigen</button>` : ''}</h2><p class="stufe mute klein">Diese Lieder sind geschützt, darum fehlen hier die Noten. Mit einer gekauften Notendatei übst du sie genau wie alle anderen.</p>
-  <div class="wuensche">${(cut ? list.slice(0, FEW) : list).map((w) => `<button data-wunsch="${w.i}"><span><b>${esc(w.t)}</b><span class="mute">${esc(w.k)}</span></span>${icon('plus')}</button>`).join('')}</div>`;
+  return `<h2 class="stufe">Pop und Filmmusik${cut ? `<button class="mehr" data-mehr="pop">Alle ${list.length} zeigen</button>` : ''}</h2><p class="stufe mute klein">Diese Lieder sind geschützt, darum fehlen hier die Noten. Mit einer gekauften Notendatei übst du sie genau wie alle anderen.</p>
+  <div class="wuensche">${(cut ? list.filter((w, i) => list.findIndex((x) => x.k === w.k) === i).slice(0, FEW) : list).map((w) => `<button data-wunsch="${w.i}"><span><b>${esc(w.t)}</b><span class="mute">${esc(w.k)}</span></span>${icon('plus')}</button>`).join('')}</div>`;
 }
 export function openWish(w, { songs, go, pick }) {
   const list = LIKE[w.s] || LIKE.ballade, near = songs.find((s) => s.id === 'pop-' + list[w.i % list.length]);

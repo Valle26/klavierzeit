@@ -6,7 +6,9 @@ Eine Klavier-Lernapp für iPad und Handy. Lieder suchen und Schritt für Schritt
 - Zwei Wege: **Lernen** (Schritt für Schritt) oder **Spielen** (vorspielen, nachspielen, Sterne, eine Band wächst mit)
 - **Anspielen**: einfach losspielen, die App erkennt das Lied und spielt mit
 - Ein Lied als **Gruß** verschicken; das Klavierheft als Datei sichern
-- 247 Lieder und Stücke, eigene Noten als MusicXML oder MIDI importierbar
+- 536 Lieder und Stücke zum Sofortspielen: Volkslieder, Weihnachten, Klassik, Welthits und eigene Popstücke
+- Über 500 geschützte Songs aus Pop und Film sind auffindbar; ihre Noten bringt man als gekaufte MIDI-Datei mit, die App macht daraus einen einfachen Klaviersatz
+- Eigene Noten als MusicXML oder MIDI (auch gezippt) importierbar
 - Läuft im Browser, lässt sich auf den Startbildschirm legen und funktioniert dann auch ohne Internet
 - Fortschritt und Einstellungen bleiben auf dem Gerät, das Mikrofon wird nur auf dem Gerät ausgewertet
 
@@ -27,6 +29,6 @@ npm run build
 
 ## Quellen und Lizenzen
 
-- Lieder: gemeinfreie Werke. Herkunft und Lizenz jeder Ausgabe stehen in `songs/LIBRARY-CREDITS.md`, einige Ausgaben stehen unter CC BY oder CC BY-SA.
+- Lieder: gemeinfreie Werke und eigene Stücke (Reiter „Pop“). Herkunft und Lizenz jeder Ausgabe stehen in `songs/LIBRARY-CREDITS.md`, einige Ausgaben stehen unter CC BY oder CC BY-SA.
 - Klavierklänge: Salamander Grand Piano, CC BY 3.0, siehe `samples/CREDITS.txt`.
 - Schriften: Figtree und Bravura, SIL Open Font License, siehe `fonts/`.

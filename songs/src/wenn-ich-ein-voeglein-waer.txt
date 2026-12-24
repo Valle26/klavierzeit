@@ -1,0 +1,15 @@
+title: Wenn ich ein Vöglein wär
+composer: Volksweise
+category: Volkslied
+level: 1
+key: F
+time: 3/4
+bpm: 88
+search: vöglein, voeglein, vogel, flög ich zu dir, floeg, liebeslied, sehnsucht, zwei flügel
+sections: 6 6
+R: F4:q@1 F4:q@1 F4:q@1 | A4:q.@3 G4:e@2 F4:q@1 | A4:q@3 A4:q@3 A4:q@3 | C5:q.@5 Bb4:e@4 A4:q@3 | C5:q@5 Bb4:q@4 A4:q@3 | G4:h@2 r:q
+R: G4:h@3 F4:e@2 E4:e@1 | F4:q@2 G4:q@3 A4:q@4 | Bb4:h@4 A4:e@3 G4:e@2 | A4:q@3 Bb4:q@4 C5:q@5 | C5:e@5 Bb4:e@4 A4:q@3 G4:q@2 | F4:h@1 r:q
+L: F3:q@5 A3:q@3 C4:q@1 | F3:q@5 A3:q@3 C4:q@1 | F3:q@5 A3:q@3 C4:q@1 | F3:q@5 A3:q@3 C4:q@1 | A3:q@2 G3:q@3 F3:q@4 | E3:q@5 G3:q@3 C4:q@1
+L: E3:q@5 G3:q@3 C4:q@1 | F3:q@4 E3:q@5 F3:q@4 | G3:q@3 Bb3:q@2 C4:q@1 | F3:h@5 A3:q@3 | E3:h@5 C4:q@1 | F3+A3:h@4+2 r:q
+T: Wenn ich ein Vög-lein wär und auch zwei Flü-gel hätt, flög ich zu dir.
+T: Weil’s a-ber nicht kann sein, weil’s a-ber nicht kann sein, bleib _ ich all-hier.

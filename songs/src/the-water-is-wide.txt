@@ -1,0 +1,22 @@
+title: The Water Is Wide
+composer: Volksweise aus England und Schottland
+category: Welt
+level: 2
+key: C
+time: 4/4
+pickup: 3
+bpm: 88
+search: the water is wide, o waly waly, waillie, schottland, irland, england, liebeslied, hochzeit, trauung, karla bonoff, james taylor, ed sheeran
+sections: 4 4 4 4 4 4 4 4
+credit: Satz: eigene Bearbeitung
+R: G4:q@1 C5:e@3 C5:e@3 D5:q@4 | E5:w@5~ | E5:q@5 D5:q@4 C5:q.@3 A4:e@2 | G4:w@1~ | G4:q@1 G4:q@1 C5:q@2 B4:q@1 | C5:w@2~ | C5:q@2 D5:q@3 E5:q.@4 F5:e@5 | D5:w@2~ | D5:q@2 D5:q@2 E5:q.@3 F5:e@4
+R: G5:w@5~ | G5:q@5 F5:e@4 E5:e@3 D5:q.@2 C5:e@1 | E5:w@5~ | E5:q@5 D5:q@4 C5:q.@3 A4:e@2 | G4:w@1~ | G4:q@1 G4:q@1 C5:q@4 B4:q@3 | C5:w@4~
+R: C5:q@4 G4:q@1 C5:e@4 C5:e@4 D5:q@5 | G4+E5:w@1+5~ | G4+E5:q@1+5 D5:q@5 F4+C5:q.@1+5 A4:e@3 | E4+G4:w@1+3~ | E4+G4:q@1+3 G4:q@3 E4+C5:q@1+5 D4+B4:q@1+4 | E4+C5:w@1+5~ | E4+C5:q@1+5 D5:q@5 G4+E5:q.@1+5 F5:e@5 | G4+D5:w@1+5~ | G4+D5:q@1+5 D5:q@5 G4+E5:q.@1+5 F5:e@5
+R: B4+G5:w@1+5~ | B4+G5:q@1+5 F5:e@5 E5:e@4 F4+D5:q.@1+4 C5:e@3 | G4+E5:w@1+5~ | G4+E5:q@1+5 D5:q@5 F4+C5:q.@1+5 A4:e@3 | E4+G4:w@1+3~ | E4+G4:q@1+3 G4:q@3 E4+C5:q@1+5 D4+B4:q@1+4 | E4+C5:w@1+5~ | E4+C5:q@1+5
+L: r:h. | C3:e@5 G3:e@2 C4:e@1 G3:e@4 C4:h@1 | F3:h@5 A3+C4:h@3+1 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 C4:h@1 | G2:e@1 C3:e@2 E3:e@1 C3:e@2 G2+F3:h@5+1 | A2:e@5 E3:e@2 A3:e@1 E3:e@2 A3:h@1 | C3+A3:h@5+1 D3+C4:h@5+1 | G3:e@2 D3:e@5 G3:e@3 A3:e@2 B3:h@1 | G3:q@2 F3:q@3 E3:q@4 D3:q@5
+L: E3:e@4 G3:e@2 B3:e@1 G3:e@2 B3:h@1 | F3+C4:h@3+1 D3+C4:h@5+1 | C3:e@5 G3:e@2 C4:e@1 G3:e@4 C4:h@1 | F3:h@5 A3+C4:h@3+1 | G2:e@5 C3:e@2 E3:e@1 C3:e@2 E3:h@1 | G2:h@5 G2+F3:h@5+1 | C3:q@5 E3:q@4 F3:q@3 G3:q@2
+L: C4:q@1 Bb3:q@2 A3:q@3 G3:q@1 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 C3:e@5 G3:e@2 C4:e@1 G3:e@4 | F3:e@5 C4:e@1 A3:e@3 C4:e@1 F3:e@5 C4:e@1 A3:e@3 C4:e@1 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 B2:e@5 G3:e@2 C4:e@1 G3:e@2 | A2:e@5 E3:e@2 A3:e@1 E3:e@2 G2:e@5 D3:e@2 F3:e@1 D3:e@2 | A2:e@5 E3:e@2 A3:e@1 E3:e@2 A2:e@5 E3:e@2 A3:e@1 E3:e@2 | C3:e@4 E3:e@2 A3:e@1 E3:e@4 D3:e@5 A3:e@2 C4:e@1 A3:e@2 | G3:e@3 D4:e@1 B3:e@3 D4:e@1 G3:e@5 D4:e@1 B3:e@3 D4:e@1 | G3:e@5 D4:e@1 B3:e@3 D4:e@1 F3:e@5 D4:e@1 G3:e@3 B3:e@1
+L: E3:e@5 B3:e@1 G3:e@3 B3:e@1 E3:e@5 B3:e@1 G3:e@3 B3:e@1 | F3:e@4 A3:e@2 C4:e@1 A3:e@2 D3:e@5 A3:e@2 C4:e@1 A3:e@2 | C3:e@5 G3:e@2 C4:e@1 G3:e@2 C3:e@5 G3:e@2 C4:e@1 G3:e@4 | F3:e@5 C4:e@1 A3:e@3 C4:e@1 F3:e@5 C4:e@1 A3:e@3 C4:e@2 | G2:e@2 C3:e@1 E3:e@3 G3:e@2 C4:h@1 | G2:e@1 C3:e@2 E3:e@1 C3:e@3 G3:e@1 E3:e@3 F3:e@2 D3:e@4 | C3:e@5 G3:e@1 E3:e@3 G3:e@1 C3:h@5 | C3+G3:q@5+1
+T: The wa-ter is wide, I can't get o'er, and nei-ther have I wings to fly.
+T: Give me a boat that will car-ry two, and both shall row, my love and I.
+T: There is a ship and she sails the sea, she's load-ed deep as deep can be, but not so deep as the love I'm in, I know not if I sink or swim.

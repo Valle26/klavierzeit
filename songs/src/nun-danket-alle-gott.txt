@@ -1,0 +1,23 @@
+title: Nun danket alle Gott
+composer: Johann Crüger
+lyricist: Martin Rinckart
+category: Volkslied
+level: 2
+key: F
+time: 4/4
+pickup: 1
+bpm: 84
+search: kirchenlied, choral, erntedank, dank, danklied, crueger, gottesdienst, hochzeit, now thank we all our god
+sections: 4 4 4 4
+R: C5:q@4 | C5:q@4 C5:q@4 D5:q@5 D5:q@5 | C5:h.@4 A4:q@2 | Bb4:q@4 A4:q@3 G4:q@2 A4:q@3 | G4:h@2 F4:q@1 C5:q@4
+R: C5:q@4 C5:q@4 D5:q@5 D5:q@5 | C5:h.@4 A4:q@2 | Bb4:q@4 A4:q@3 G4:q@2 A4:q@3 | G4:h@2 F4:q@1 G4:q@2
+R: G4:q@2 G4:q@2 A4:q@3 A4:q@3 | G4:h.@2 G4:q@1 | A4:q@2 C5:q@5 C5:q@4 B4:q@3 | C5:h.@4 C5:q@4
+R: D5:q@5 C5:q@4 Bb4:q@3 A4:q@2 | Bb4:h.@3 A4:q@2 | G4:q@1 A4:q@3 G4:q@2 G4:q@2 | F4:h.@1
+L: r:q | F3+A3:h@4+2 F3+Bb3:h@4+1 | F3+A3:h.@4+2 F3:q@3 | G3:q@2 F3:q@3 E3:q@4 F3:q@3 | C3+E3:h@5+3 F3:q@2 r:q
+L: A3:h@2 Bb3:h@1 | A3:q@2 G3:q@3 F3:q@4 F3:q@4 | G3:q@2 F3:q@3 E3:q@4 F3:q@3 | C3+E3:h@5+3 F3:q@2 F3:q@2
+L: E3:h@3 F3:h@2 | C3:q@5 E3:q@3 C3:h@5 | F3:q@2 E3:q@3 D3:q@4 G3:q@1 | C3:q@5 G3:q@2 C4:h@1
+L: Bb3:q@1 A3:q@2 G3:q@3 F3:q@4 | Bb2:q@5 D3:q@3 Bb2:q@5 F3:q@2 | C3:q@5 F3:q@2 C3:h@5 | F3+A3:h.@4+2
+T: Nun dan-ket al-le Gott mit Her-zen, Mund und Hän-den, der
+T: gro-ße Din-ge tut an uns und al-len En-den, der
+T: uns von Mut-ter-leib und Kin-des-bei-nen an un-zäh-lig
+T: viel zu-gut bis hier-her hat ge-tan.

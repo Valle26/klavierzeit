@@ -1,0 +1,22 @@
+title: Backe, backe Kuchen
+composer: Volksweise
+category: Kinderlied
+level: 2
+key: F
+time: 2/4
+bpm: 84
+search: backen, bäcker, baecker, der bäcker hat gerufen, sieben sachen, safran macht den kuchen gehl, kleinkinder, pat a cake
+sections: 4 4 3 4
+# Rechte Hand bleibt die ganze Zeit in einer Lage (F bis D), nur für „Schieb“ geht es einmal nach oben
+R: C5:e@4 C5:e@4 D5:e@5 D5:e@5 | C5:q@4 A4:e@2 A4:e@2 | C5:e@4 C5:e@4 D5:e@5 D5:e@5 | C5:q@4 A4:e@2 r:e
+R: C5:e@4 C5:e@4 D5:e@5 D5:e@5 | C5:e@4 C5:e@4 A4:e@2 A4:e@2 | C5:e@4 C5:e@4 D5:e@5 D5:e@5 | C5:e@4 C5:e@4 A4:e@2 A4:e@2
+R: C5:s@4 C5:s@4 C5:e@4 A4:q@2 | C5:s@4 C5:s@4 C5:e@4 A4:q@2 | C5:e@4 C5:e@4 A4:q@2
+R: C5:e@4 C5:e@4 D5:e@5 D5:e@5 | C5:e@4 C5:e@4 A4:q@2 | F5:q@5 C5:e@3 A4:e@2 | G4:e@1 F4:e@2 F4:q@2
+L: F3:q@5 Bb3:q@2 | A3:q@3 F3:q@5 | F3:q@5 Bb3:q@2 | A3:q@3 F3:q@5
+L: F3:e@5 A3:e@3 Bb3:e@2 A3:e@3 | F3:e@5 A3:e@3 C4:e@1 A3:e@3 | F3:e@5 A3:e@3 Bb3:e@2 A3:e@3 | F3:e@5 A3:e@3 C4:e@1 A3:e@3
+L: F3:q@5 A3:q@3 | F3:q@5 A3:q@3 | F3+A3:h@5+3
+L: F3:q@5 Bb3:q@2 | A3:q@3 F3:q@5 | A3+C4:h@3+1 | Bb3:e@2 A3:e@3 F3:q@5
+T: Ba-cke, ba-cke Ku-chen, der Bä-cker hat ge-ru-fen.
+T: Wer will gu-ten Ku-chen ba-cken, der muss ha-ben sie-ben Sa-chen:
+T: Ei-er und Schmalz, Zu-cker und Salz, Milch und Mehl,
+T: Sa-fran macht den Ku-chen gehl. Schieb, schieb in O-fen ’nein!
