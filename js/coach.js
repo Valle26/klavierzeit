@@ -282,7 +282,7 @@ export function fade(h, e) {
 export function today(index, progress, dateISO) {
   const list = (Array.isArray(index) ? index : []).filter((s) => isObj(s) && s.id), p = cleanProgress(progress), day = dayOf(dateISO) ?? 0;
   const began = (s) => p.songs[s.id] && Object.keys(p.songs[s.id].steps).length > 0;
-  const sp = (s) => p.songs[s.id], level = (s) => num(s.level, 3, 1, 5);
+  const sp = (s) => p.songs[s.id], level = (s) => num(s.level, 3, 1, 6);
   const last = (s) => dayOf(sp(s).last) ?? 0;
   const byId = (a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
   const md = new Date(day * 864e5).toISOString().slice(5, 10), xmas = md >= '11-20' || md <= '01-06', fits = (s) => xmas || s.category !== 'Weihnachten';

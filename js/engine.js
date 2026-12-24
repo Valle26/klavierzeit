@@ -47,7 +47,8 @@ export function createSession({ song, from = 0, to = song.length, hands = 'b', m
   let events = [];
 
   const emit = (e) => { events.push(e); };
-  const speed = (r = rate) => bpm * r / 60000;    // Viertel pro ms
+  const parts = song.tempi || [], pace = (t) => { let f = 1; for (const [a, x] of parts) { if (a > t + 1e-6) break; f = x; } return f; }; // langsame Einleitung, schnelle Coda
+  const speed = (r = rate, t = Math.max(from, pos)) => bpm * pace(t) * r / 60000;    // Viertel pro ms
   const pendingOf = (s) => s ? s.items.filter((i) => i.st === PENDING) : [];
   const brief = (i) => ({ n: i.n, m: i.m, h: i.h, f: i.f });
 
@@ -62,7 +63,7 @@ export function createSession({ song, from = 0, to = song.length, hands = 'b', m
     // Auftakt- und verkürzte Anfangstakte zählen vom gedachten Taktanfang
     const start = b === 0 && end - bars[0] < len - 1e-6 && bars.length > 1 ? end - len : bars[b];
     let beat = den === 8 && num % 3 === 0 && num > 3 ? 1.5 : den >= 8 ? 4 / den : 1;
-    if (beat === 1.5 && 1.5 / speed(base) > 1100) beat = 0.5;
+    if (beat === 1.5 && 1.5 / speed(base, bars[b]) > 1100) beat = 0.5;
     return { start, end, len, beat };
   }
   let gate = null;
@@ -90,7 +91,7 @@ export function createSession({ song, from = 0, to = song.length, hands = 'b', m
   function sound(n, extra) {
     const strong = beats.some((b) => b.strong && Math.abs(b.t - n.t) < EPS);
     const vel = (listen ? (n.h === 'r' ? 0.74 : 0.5) : 0.46) + (strong ? 0.05 : 0);
-    emit({ type: 'play', m: n.m, d: n.d, h: n.h, vel, n: n.n, t: n.t, ms: Math.round(n.d / speed()), ...extra });
+    emit({ type: 'play', m: n.m, d: n.d, h: n.h, vel, n: n.n, t: n.t, ms: Math.round(n.d / speed(rate, n.t)), ...extra });
     remember(n.m, true);
   }
   function flushPlays(t) { while (playIdx < plays.length && plays[playIdx].t <= t) sound(plays[playIdx++]); }

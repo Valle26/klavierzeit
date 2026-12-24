@@ -71,7 +71,7 @@ const near = (a, b) => { // Abstand von a zum besten Wortanfang von b
   for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], pp[j - 2] + 1); } pp = p; p = c; }
   return Math.min(...p);
 };
-const GRAD = ['', 'sehr leicht einfach', 'leicht einfach', 'mittel', 'anspruchsvoll', 'schwer'];
+const GRAD = ['', 'sehr leicht einfach', 'leicht einfach', 'mittel', 'anspruchsvoll', 'schwer', 'sehr schwer schwierig virtuos'];
 export function search(list, text) {
   const q = norm(text), words = q.split(' ').filter(Boolean); if (!words.length) return { list, exact: true };
   const rows = list.map((s) => ({ s, t: norm(s.title), h: norm([s.title, s.composer, s.search, s.lyricist, s.category, GRAD[s.level]].filter(Boolean).join(' ')) }));

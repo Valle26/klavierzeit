@@ -1,0 +1,469 @@
+{
+ "waldstein-1": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "beethoven-hammerklavier-1": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "mz-311-2": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "mz-330-1": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "mz-331-1": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "schuim-1": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "schubert-d935-4": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "schub-d760-2": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "schub-d960-1": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "038-1-bh": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "047-1-bh": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "052-1-sm": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "020-1-bh": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "039-1-bh": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "025-7-12-1a-bh-009": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "034-1-1-bh": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "034-2-1-bh-002": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "042-1-bh": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "069-1a-sam-001": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "waltzem-1b-sch": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "055-1-bh-001": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "pm-chpn-op53": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "040-1a-bh-001": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "026-1-bh-001": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "pm-chpn-p8": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "017-1-bh-004": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "067-1-sam-004": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "068-1-sam-002": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "060-1-bh": {
+  "von": "The Fryderyk Chopin Institute, chopinscores.org",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-chopin-first-editions"
+ },
+ "pm-liz-et3": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "pm-liz-rhap02": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "pd-liszt-hr6": {
+  "von": "PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/NobiDevs/keyframe-library",
+  "datei": "pd-liszt-hr6.mxl"
+ },
+ "pd-liszt-gnomen": {
+  "von": "PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/NobiDevs/keyframe-library",
+  "datei": "pd-liszt-gnomen.mxl"
+ },
+ "pd-liszt-valseoubliee": {
+  "von": "PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/NobiDevs/keyframe-library",
+  "datei": "pd-liszt-valseoubliee.mxl"
+ },
+ "pm-liz-et-trans5": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "pd-schumann-desabends": {
+  "von": "PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/NobiDevs/keyframe-library",
+  "datei": "pd-schumann-desabends.mxl"
+ },
+ "pd-schumann-toccata": {
+  "von": "PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/NobiDevs/keyframe-library",
+  "datei": "pd-schumann-toccata.mxl"
+ },
+ "pm-mendel-op62-3": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "pm-brahms-opus117-2": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "pd-brahms79": {
+  "von": "PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/NobiDevs/keyframe-library",
+  "datei": "pd-brahms79.mxl"
+ },
+ "pd-brahms10-1": {
+  "von": "PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/NobiDevs/keyframe-library",
+  "datei": "pd-brahms10-1.mxl"
+ },
+ "pm-burg-quelle": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "pd-weber24": {
+  "von": "PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/NobiDevs/keyframe-library",
+  "datei": "pd-weber24.mxl"
+ },
+ "pd-heller45-2": {
+  "von": "PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/NobiDevs/keyframe-library",
+  "datei": "pd-heller45-2.mxl"
+ },
+ "toccata-k141": {
+  "von": "Knute Snortum",
+  "lizenz": "cc-by-sa-4.0",
+  "url": "https://github.com/ksnortum"
+ },
+ "sonata-k380": {
+  "von": "Knute Snortum",
+  "lizenz": "cc-by-sa-4.0",
+  "url": "https://github.com/ksnortum"
+ },
+ "sonata-k1": {
+  "von": "Knute Snortum",
+  "lizenz": "cc-by-sa-4.0",
+  "url": "https://github.com/ksnortum"
+ },
+ "sonata-k9": {
+  "von": "Knute Snortum",
+  "lizenz": "cc-by-sa-4.0",
+  "url": "https://github.com/ksnortum"
+ },
+ "sonata-k27": {
+  "von": "Knute Snortum",
+  "lizenz": "cc-by-sa-4.0",
+  "url": "https://github.com/ksnortum"
+ },
+ "sonata-k30": {
+  "von": "Knute Snortum",
+  "lizenz": "cc-by-sa-4.0",
+  "url": "https://github.com/ksnortum"
+ },
+ "sonata-k96": {
+  "von": "Knute Snortum",
+  "lizenz": "cc-by-sa-4.0",
+  "url": "https://github.com/ksnortum"
+ },
+ "deb-prel-3": {
+  "von": "Glen Larsen, Mutopia Project Nr. 1995",
+  "lizenz": "cc-by-sa-4.0",
+  "url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1995"
+ },
+ "rav-eau": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "rav-ondi": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "rav-scarbo": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "grieg-spring": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "ty-september": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "ty-november": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "muss-gnomus": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "muss-kuechlein": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "muss-katakomben": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "alb-se5": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "islamei": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "fruehlingsrauschen": {
+  "von": "Bernd Krueger, piano-midi.de",
+  "lizenz": "cc-by-sa-3.0-de",
+  "url": "http://www.piano-midi.de/"
+ },
+ "joplin-cascades": {
+  "von": "James Brigham",
+  "lizenz": "cc-by-4.0",
+  "url": "https://imslp.org/wiki/The_Cascades_%28Joplin,_Scott%29",
+  "datei": "joplin-cascades.mxl"
+ },
+ "joplin-gladiolus-rag": {
+  "von": "James Brigham, PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin",
+  "datei": "joplin-gladiolus-rag.mxl"
+ },
+ "joplin-heliotrope-bouquet": {
+  "von": "James Brigham, PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin",
+  "datei": "joplin-heliotrope-bouquet.mxl"
+ },
+ "joplin-fig-leaf-rag": {
+  "von": "James Brigham, PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin",
+  "datei": "joplin-fig-leaf-rag.mxl"
+ },
+ "joplin-euphonic-sounds": {
+  "von": "James Brigham, PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin",
+  "datei": "joplin-euphonic-sounds.mxl"
+ },
+ "joplin-paragon-rag": {
+  "von": "James Brigham, PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin",
+  "datei": "joplin-paragon-rag.mxl"
+ },
+ "joplin-new-rag": {
+  "von": "James Brigham, PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin",
+  "datei": "joplin-new-rag.mxl"
+ },
+ "joplin-ragtime-dance": {
+  "von": "James Brigham, PDMX/MuseScore",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin",
+  "datei": "joplin-ragtime-dance.mxl"
+ },
+ "weeping-willow": {
+  "von": "pfolta, scottjoplin-ragtimes",
+  "lizenz": "publicdomain",
+  "url": "https://github.com/pfolta/scottjoplin-ragtimes"
+ },
+ "krell-mississippi-rag": {
+  "von": "James Brigham",
+  "lizenz": "cc-by-4.0",
+  "url": "https://imslp.org/wiki/The_Mississippi_Rag_%28Krell,_William%29",
+  "datei": "krell-mississippi-rag.mxl"
+ },
+ "morton-new-orleans-blues": {
+  "von": "James Brigham",
+  "lizenz": "cc-by-4.0",
+  "url": "https://imslp.org/wiki/New_Orleans_Blues_%28Morton,_Jelly_Roll%29",
+  "datei": "morton-new-orleans-blues.mxl"
+ },
+ "gershwin-prelude-1": {
+  "von": "Opuslin",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin"
+ },
+ "gershwin-prelude-2": {
+  "von": "Opuslin",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin"
+ },
+ "gershwin-prelude-3": {
+  "von": "Opuslin",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/fjswhl/opuslin"
+ },
+ "05ab2b3304e990": {
+  "von": "Andrzej Kubiczek, Fryderyk Chopin Institute",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-polish-scores",
+  "datei": "05ab2b3304e990.mxl"
+ },
+ "a3616e06b80b78": {
+  "von": "Filip Voros, Andrzej Kubiczek, Fryderyk Chopin Institute",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/pl-wnifc/humdrum-polish-scores",
+  "datei": "a3616e06b80b78.mxl"
+ },
+ "name-of-snow": {
+  "von": "Katherine Eaton",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/ktmeaton/The-Name-Of-Snow"
+ },
+ "mccarty-prelude": {
+  "von": "Patrick McCarty",
+  "lizenz": "cc-zero",
+  "url": "https://github.com/phmccarty/compositions"
+ },
+ "honky-tonk-villain": {
+  "von": "Tanner Helland",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/tannerhelland/free-music",
+  "fassung": "Klavierfassung: Klavierzeit"
+ },
+ "leaving-millie": {
+  "von": "Tanner Helland",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/tannerhelland/free-music",
+  "fassung": "Klavierfassung: Klavierzeit"
+ },
+ "nevermore": {
+  "von": "Tanner Helland",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/tannerhelland/free-music",
+  "fassung": "Klavierfassung: Klavierzeit"
+ },
+ "hidden-tears": {
+  "von": "Tanner Helland",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/tannerhelland/free-music",
+  "fassung": "Klavierfassung: Klavierzeit"
+ },
+ "home": {
+  "von": "Tanner Helland",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/tannerhelland/free-music",
+  "fassung": "Klavierfassung: Klavierzeit"
+ },
+ "destiny": {
+  "von": "Tanner Helland",
+  "lizenz": "cc-by-4.0",
+  "url": "https://github.com/tannerhelland/free-music",
+  "fassung": "Klavierfassung: Klavierzeit"
+ }
+}

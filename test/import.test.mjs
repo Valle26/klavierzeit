@@ -168,11 +168,11 @@ test('Bibliothek: jede Datei ist gültig und passt zum Verzeichnis', { skip: !ex
   for (const m of index) {
     const txt = readFileSync(new URL(`../songs/${m.id}.json`, import.meta.url), 'utf8'), s = unpack(JSON.parse(txt)); size += txt.length;
     assert.ok(!ids.has(m.id), m.id); ids.add(m.id); const key = m.title + '|' + m.composer; assert.ok(!titles.has(key), key); titles.add(key);
-    assert.deepEqual(checkSong(s), [], m.id); assert.equal(m.bars, s.bars.length); assert.ok(m.bars <= 200 && m.level >= 1 && m.level <= 5 && m.credit && m.search && m.preview.length > 5, m.id);
-    assert.ok(['Volkslied', 'Weihnachten', 'Klassik', 'Kinderlied', 'Welt'].includes(m.category)); assert.ok(s.notes.every((n) => n.f >= 1 && n.f <= 5), 'Finger ' + m.id);
+    assert.deepEqual(checkSong(s), [], m.id); assert.equal(m.bars, s.bars.length); assert.ok(m.bars <= 800 && m.level >= 1 && m.level <= 6 && m.credit && m.search && m.preview.length > 5, m.id);
+    assert.ok(['Volkslied', 'Weihnachten', 'Klassik', 'Kinderlied', 'Welt', 'Pop'].includes(m.category)); assert.ok(s.notes.every((n) => n.f >= 1 && n.f <= 5), 'Finger ' + m.id);
     for (const h of ['r', 'l']) assert.ok(s.notes.some((n) => n.h === h), m.id); assert.ok(s.sections.every((x) => x.bar1 - x.bar0 >= 1 && x.bar1 - x.bar0 <= 5), 'Abschnitte ' + m.id); assert.ok(difficulty(s) > 0);
   }
-  assert.ok(size < 6e6);
+  assert.ok(size < 32e6);
 });
 
 test('ZIP aus dem Notenladen: MIDI darin wird gefunden', async () => {

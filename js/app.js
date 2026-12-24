@@ -11,7 +11,7 @@ import { tips, closeTips, known as knownTips, freshTips } from './tipps.js';
 import { openWish, wishRows, findWishes, alike } from './wunsch.js';
 import { gruss, verschenken, sichern, leise } from './post.js';
 
-const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer'];
+const LEVEL = ['', 'Sehr leicht', 'Leicht', 'Mittel', 'Anspruchsvoll', 'Schwer', 'Sehr schwer'];
 const app = { index: [], songs: new Map(), own: read('own', null) || {}, progress: { ...cleanProgress(read('progress', null)), last: read('progress', null)?.last }, filter: 'Beliebt', open: new Set(), pop: [], q: '', tapes: {} };
 const day = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 const ownMeta = () => Object.values(app.own).flatMap((s) => { try { const { notes, bars, ...m } = s; return [{ ...m, category: 'Eigene', bars: bars.length, preview: preview(unpack(s)) }]; } catch { return []; } });
@@ -79,7 +79,7 @@ $('#sichern').onclick = () => sichern({ progress: app.progress, own: app.own, da
   write('own', app.own); write('progress', app.progress); start();
 } });
 $('#rundgang-los').onclick = () => { drop('rundgang'); write('rundgang', null); freshTips(); go('rundgang'); };
-$('#quellen').onclick = () => { dialog(`<h2>Quellen und Lizenzen</h2><p>Alle Lieder sind gemeinfreie Werke. Ihre einfachen Fassungen sind eigens für diese App gesetzt, die Stücke im Popstil eigens dafür geschrieben. Die übrigen Noten stammen aus dem Mutopia Project und der Sammlung PDMX, sie wurden für die App angepasst. Die meisten sind gemeinfrei oder CC0, einige stehen unter CC BY oder CC BY-SA. Notensetzer, Lizenz und Quelle stehen bei jedem Lied ganz unten.</p><p>Klavierklang: Salamander Grand Piano V3 von Alexander Holm, CC BY 3.0, Auswahl gekürzt. Schriften: Figtree und Bravura, SIL Open Font License.</p><div class="acts"><button class="btn">Schließen</button></div>`).querySelector('.btn').onclick = closeDialog; };
+$('#quellen').onclick = () => { dialog(`<h2>Quellen und Lizenzen</h2><p>Die Werke sind gemeinfrei oder von ihren Urhebern freigegeben. Die einfachen Fassungen sind eigens für diese App gesetzt, viele Stücke im Popstil eigens dafür geschrieben. Die übrigen Noten stammen vor allem aus der Sammlung PDMX, dem Mutopia Project, von Bernd Krueger (piano-midi.de) und vom Fryderyk-Chopin-Institut, sie wurden für die App angepasst. Die meisten sind gemeinfrei oder CC0, einige stehen unter CC BY oder CC BY-SA. Notensetzer, Lizenz und Quelle stehen bei jedem Lied ganz unten.</p><p>Klavierklang: Salamander Grand Piano V3 von Alexander Holm, CC BY 3.0, Auswahl gekürzt. Schriften: Figtree und Bravura, SIL Open Font License.</p><div class="acts"><button class="btn">Schließen</button></div>`).querySelector('.btn').onclick = closeDialog; };
 
 // ---------- Lied und Lernweg
 const ROWS = [['listen', 'Hören'], ['right', 'Rechte Hand'], ['left', 'Linke Hand'], ['both', 'Beide Hände'], ['flow', 'Im Fluss'], ['join', 'Verbinden']];

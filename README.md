@@ -6,7 +6,7 @@ Eine Klavier-Lernapp für iPad und Handy. Lieder suchen und Schritt für Schritt
 - Zwei Wege: **Lernen** (Schritt für Schritt) oder **Spielen** (vorspielen, nachspielen, Sterne, eine Band wächst mit)
 - **Anspielen**: einfach losspielen, die App erkennt das Lied und spielt mit
 - Ein Lied als **Gruß** verschicken; das Klavierheft als Datei sichern
-- 556 Lieder und Stücke zum Sofortspielen: Volkslieder, Weihnachten, Klassik, Welthits und eigene Popstücke
+- 935 Lieder und Stücke zum Sofortspielen: Volkslieder, Weihnachten, Klassik von leicht bis sehr schwer, Ragtime, Welthits, eigene und freigegebene Popstücke
 - Über 500 geschützte Songs aus Pop und Film sind auffindbar; ihre Noten bringt man als gekaufte MIDI-Datei mit, die App macht daraus einen einfachen Klaviersatz
 - Eigene Noten als MusicXML oder MIDI (auch gezippt) importierbar
 - Läuft im Browser, lässt sich auf den Startbildschirm legen und funktioniert dann auch ohne Internet

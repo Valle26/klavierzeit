@@ -146,3 +146,388 @@
 1947|adagio-marcello-bach|Adagio aus dem Konzert in d-Moll (BWV 974)|Alessandro Marcello|K|5|36|oboenkonzert bach transkription oboe concerto traurig film
 1105|nocturne-10-field|Nocturne Nr. 10|John Field|K|5|84|john field irland notturno
 2063|prelude-op23-4-rachmaninow|Prélude in D-Dur op. 23 Nr. 4|Sergei Rachmaninow|K|5|50|rachmaninoff rachmaninov prelude d major
+# Wiener Klassik
+6429|mondscheinsonate-2-satz|Mondscheinsonate, 2. Satz (op. 27 Nr. 2)|Ludwig van Beethoven|K|4|176|moonlight sonata 2nd movement, allegretto, des-dur, op 27, sonate nr 14, mondschein
+6430|mondscheinsonate-3-satz|Mondscheinsonate, 3. Satz (op. 27 Nr. 2)|Ludwig van Beethoven|K|6|164|moonlight sonata 3rd movement, presto agitato, cis-moll, op 27, sonate nr 14, mondschein, sturmisch
+6454|pathetique-1-satz|Sonate „Pathétique“, 1. Satz (op. 13)|Ludwig van Beethoven|K|6|150|pathetique, grave, allegro di molto e con brio, c-moll, op 13, sonate nr 8
+5746|pathetique-2-satz-adagio-cantabile|Sonate „Pathétique“, 2. Satz: Adagio cantabile (op. 13)|Ludwig van Beethoven|K|5|30|pathetique 2nd movement, adagio cantabile, as-dur, op 13, sonate nr 8, original, langsam
+6455|pathetique-3-satz|Sonate „Pathétique“, 3. Satz: Rondo (op. 13)|Ludwig van Beethoven|K|5|192|pathetique 3rd movement, rondo, allegro, c-moll, op 13, sonate nr 8
+6263|appassionata-1-satz|Appassionata, 1. Satz (op. 57)|Ludwig van Beethoven|K|6|172|appassionata, allegro assai, f-moll, op 57, sonate nr 23
+6264|appassionata-2-satz|Appassionata, 2. Satz (op. 57)|Ludwig van Beethoven|K|5|50|appassionata, andante con moto, variationen, des-dur, op 57, sonate nr 23
+6265|appassionata-3-satz|Appassionata, 3. Satz (op. 57)|Ludwig van Beethoven|K|6|138|appassionata finale, allegro ma non troppo, presto, f-moll, op 57, sonate nr 23
+n:waldstein-1|waldsteinsonate-1-satz|Waldsteinsonate, 1. Satz (op. 53)|Ludwig van Beethoven|K|6|160|waldstein sonata, allegro con brio, c-dur, op 53, sonate nr 21, aurora
+6519|waldsteinsonate-2-satz|Waldsteinsonate, 2. Satz: Introduzione (op. 53)|Ludwig van Beethoven|K|5|24|waldstein sonata, introduzione, adagio molto, f-dur, op 53, sonate nr 21
+6520|waldsteinsonate-3-satz|Waldsteinsonate, 3. Satz: Rondo (op. 53)|Ludwig van Beethoven|K|6|108|waldstein sonata, rondo, allegretto moderato, prestissimo, c-dur, op 53, sonate nr 21
+m1509|sturmsonate-1-satz|Sturmsonate, 1. Satz (op. 31 Nr. 2)|Ludwig van Beethoven|K|6|200|der sturm, tempest sonata, largo, allegro, d-moll, op 31, sonate nr 17, shakespeare
+6057|sturmsonate-2-satz|Sturmsonate, 2. Satz (op. 31 Nr. 2)|Ludwig van Beethoven|K|5|42|der sturm, tempest sonata, adagio, b-dur, op 31, sonate nr 17
+6270|les-adieux-1-satz|Sonate „Les Adieux“, 1. Satz: Das Lebewohl (op. 81a)|Ludwig van Beethoven|K|6|116|les adieux, das lebewohl, farewell, es-dur, op 81a, sonate nr 26, abschied
+6271|les-adieux-2-satz|Sonate „Les Adieux“, 2. Satz: Abwesenheit (op. 81a)|Ludwig van Beethoven|K|5|60|les adieux, l'absence, die abwesenheit, c-moll, op 81a, sonate nr 26
+6272|les-adieux-3-satz|Sonate „Les Adieux“, 3. Satz: Das Wiedersehen (op. 81a)|Ludwig van Beethoven|K|6|164|les adieux, le retour, das wiedersehen, es-dur, op 81a, sonate nr 26
+m498|die-wut-ueber-den-verlorenen-groschen|Die Wut über den verlorenen Groschen (op. 129)|Ludwig van Beethoven|K|6|144|rondo a capriccio, rage over a lost penny, alla ingharese, g-dur, op 129, groschen
+6022|beethoven-sonate-op-2-nr-1-1-satz|Sonate in f-Moll, 1. Satz (op. 2 Nr. 1)|Ludwig van Beethoven|K|5|208|klaviersonate nr 1, allegro, f-moll, op 2, mannheimer rakete, sonata no 1
+6030|beethoven-sonate-op-2-nr-1-4-satz|Sonate in f-Moll, 4. Satz: Prestissimo (op. 2 Nr. 1)|Ludwig van Beethoven|K|6|208|klaviersonate nr 1, finale, prestissimo, f-moll, op 2, sonata no 1
+6273|beethoven-sonate-op-10-nr-1-1-satz|Sonate in c-Moll, 1. Satz (op. 10 Nr. 1)|Ludwig van Beethoven|K|5|180|klaviersonate nr 5, allegro molto e con brio, c-moll, op 10, kleine pathetique
+5975|beethoven-sonate-op-49-nr-1-1-satz|Sonate in g-Moll, 1. Satz (op. 49 Nr. 1)|Ludwig van Beethoven|K|4|60|leichte sonate, klaviersonate nr 19, andante, g-moll, op 49, sonate facile
+5976|beethoven-sonate-op-49-nr-1-2-satz|Sonate in g-Moll, 2. Satz: Rondo (op. 49 Nr. 1)|Ludwig van Beethoven|K|4|138|leichte sonate, klaviersonate nr 19, rondo allegro, g-dur, op 49
+5899|beethoven-sonate-op-49-nr-2-1-satz|Sonate in G-Dur, 1. Satz (op. 49 Nr. 2)|Ludwig van Beethoven|K|4|184|leichte sonate, klaviersonate nr 20, allegro ma non troppo, g-dur, op 49
+m955|beethoven-sonate-op-79-1-satz|Sonate in G-Dur, 1. Satz: Presto alla tedesca (op. 79)|Ludwig van Beethoven|K|5|232|kuckuckssonate, cuckoo sonata, klaviersonate nr 25, g-dur, op 79
+5983|beethoven-sonate-op-79-3-satz|Sonate in G-Dur, 3. Satz: Vivace (op. 79)|Ludwig van Beethoven|K|5|138|kuckuckssonate, cuckoo sonata, klaviersonate nr 25, vivace, g-dur, op 79
+6279|beethoven-sonate-op-90-1-satz|Sonate in e-Moll, 1. Satz (op. 90)|Ludwig van Beethoven|K|5|152|klaviersonate nr 27, mit lebhaftigkeit, e-moll, op 90
+6280|beethoven-sonate-op-90-2-satz|Sonate in e-Moll, 2. Satz (op. 90)|Ludwig van Beethoven|K|5|84|klaviersonate nr 27, nicht zu geschwind und sehr singbar, e-dur, op 90
+n:beethoven-hammerklavier-1|hammerklaviersonate-1-satz|Hammerklaviersonate, 1. Satz (op. 106)|Ludwig van Beethoven|K|6|108|hammerklavier sonata, allegro, b-dur, op 106, sonate nr 29, schwerste sonate
+m1022|beethoven-sonate-op-111-1-satz|Sonate in c-Moll, 1. Satz (op. 111)|Ludwig van Beethoven|K|6|124|klaviersonate nr 32, maestoso, allegro con brio ed appassionato, c-moll, op 111, letzte sonate
+1768|mozart-sonate-kv-310-1-satz|Sonate in a-Moll, 1. Satz (KV 310)|Wolfgang Amadeus Mozart|K|5|126|klaviersonate nr 8, allegro maestoso, a-moll, kv 310, k 310, 300d
+6436|mozart-sonate-kv-311-1-satz|Sonate in D-Dur, 1. Satz (KV 311)|Wolfgang Amadeus Mozart|K|5|138|klaviersonate nr 9, allegro con spirito, d-dur, kv 311, k 311, 284c
+n:mz-311-2|mozart-sonate-kv-311-2-satz|Sonate in D-Dur, 2. Satz (KV 311)|Wolfgang Amadeus Mozart|K|4|46|klaviersonate nr 9, andante con espressione, g-dur, kv 311, k 311
+6437|mozart-sonate-kv-311-3-satz|Sonate in D-Dur, 3. Satz: Rondo (KV 311)|Wolfgang Amadeus Mozart|K|5|144|klaviersonate nr 9, rondo allegro, d-dur, kv 311, k 311
+n:mz-330-1|mozart-sonate-kv-330-1-satz|Sonate in C-Dur, 1. Satz (KV 330)|Wolfgang Amadeus Mozart|K|5|68|klaviersonate nr 10, allegro moderato, c-dur, kv 330, k 330
+6439|mozart-sonate-kv-330-3-satz|Sonate in C-Dur, 3. Satz (KV 330)|Wolfgang Amadeus Mozart|K|5|92|klaviersonate nr 10, allegretto, c-dur, kv 330, k 330
+n:mz-331-1|mozart-sonate-kv-331-1-satz|Sonate in A-Dur, 1. Satz: Thema mit Variationen (KV 331)|Wolfgang Amadeus Mozart|K|5|68|klaviersonate nr 11, andante grazioso, variationen, a-dur, kv 331, k 331, alla turca sonate
+6440|mozart-sonate-kv-331-2-satz|Sonate in A-Dur, 2. Satz: Menuett (KV 331)|Wolfgang Amadeus Mozart|K|5|122|klaviersonate nr 11, menuetto, a-dur, kv 331, k 331, alla turca sonate
+6442|mozart-sonate-kv-332-1-satz|Sonate in F-Dur, 1. Satz (KV 332)|Wolfgang Amadeus Mozart|K|5|150|klaviersonate nr 12, allegro, f-dur, kv 332, k 332
+6443|mozart-sonate-kv-332-2-satz|Sonate in F-Dur, 2. Satz: Adagio (KV 332)|Wolfgang Amadeus Mozart|K|5|72|klaviersonate nr 12, adagio, b-dur, kv 332, k 332
+6444|mozart-sonate-kv-332-3-satz|Sonate in F-Dur, 3. Satz (KV 332)|Wolfgang Amadeus Mozart|K|6|152|klaviersonate nr 12, allegro assai, f-dur, kv 332, k 332
+6445|mozart-sonate-kv-333-1-satz|Sonate in B-Dur, 1. Satz (KV 333)|Wolfgang Amadeus Mozart|K|5|128|linzer sonate, klaviersonate nr 13, allegro, b-dur, kv 333, k 333
+6446|mozart-sonate-kv-333-2-satz|Sonate in B-Dur, 2. Satz (KV 333)|Wolfgang Amadeus Mozart|K|5|56|linzer sonate, klaviersonate nr 13, andante cantabile, es-dur, kv 333, k 333
+6447|mozart-sonate-kv-333-3-satz|Sonate in B-Dur, 3. Satz (KV 333)|Wolfgang Amadeus Mozart|K|5|152|linzer sonate, klaviersonate nr 13, allegretto grazioso, b-dur, kv 333, k 333
+5754|mozart-sonate-kv-457-1-satz|Sonate in c-Moll, 1. Satz (KV 457)|Wolfgang Amadeus Mozart|K|5|160|klaviersonate nr 14, molto allegro, c-moll, kv 457, k 457
+m357|mozart-sonate-kv-457-2-satz|Sonate in c-Moll, 2. Satz: Adagio (KV 457)|Wolfgang Amadeus Mozart|K|5|36|klaviersonate nr 14, adagio, es-dur, kv 457, k 457
+m358|mozart-sonate-kv-457-3-satz|Sonate in c-Moll, 3. Satz (KV 457)|Wolfgang Amadeus Mozart|K|5|152|klaviersonate nr 14, allegro assai, c-moll, kv 457, k 457
+6449|sonata-facile-2-satz|Sonata facile, 2. Satz (KV 545)|Wolfgang Amadeus Mozart|K|4|56|sonata facile, sonate facile, andante, g-dur, kv 545, k 545, klaviersonate nr 16
+6451|mozart-sonate-kv-570-1-satz|Sonate in B-Dur, 1. Satz (KV 570)|Wolfgang Amadeus Mozart|K|5|156|klaviersonate nr 17, allegro, b-dur, kv 570, k 570
+6452|mozart-sonate-kv-570-2-satz|Sonate in B-Dur, 2. Satz: Adagio (KV 570)|Wolfgang Amadeus Mozart|K|5|46|klaviersonate nr 17, adagio, es-dur, kv 570, k 570
+6453|mozart-sonate-kv-570-3-satz|Sonate in B-Dur, 3. Satz (KV 570)|Wolfgang Amadeus Mozart|K|5|146|klaviersonate nr 17, allegretto, b-dur, kv 570, k 570
+m2034|mozart-fantasie-d-moll-kv-397|Fantasie in d-Moll (KV 397)|Wolfgang Amadeus Mozart|K|5|66|fantasia in d minor, k 397, 385g, andante, adagio, d-moll
+n:schuim-1|schubert-impromptu-op-90-nr-1|Impromptu in c-Moll (op. 90 Nr. 1)|Franz Schubert|K|5|108|impromptu, d 899, c-moll, op 90, allegro molto moderato
+6478|schubert-impromptu-op-90-nr-2|Impromptu in Es-Dur (op. 90 Nr. 2)|Franz Schubert|K|6|192|impromptu, d 899, es-dur, op 90, allegro, triolen
+6479|schubert-impromptu-op-90-nr-3|Impromptu in Ges-Dur (op. 90 Nr. 3)|Franz Schubert|K|6|132|impromptu, d 899, ges-dur, op 90, andante, gesangvoll
+6480|schubert-impromptu-op-90-nr-4|Impromptu in As-Dur (op. 90 Nr. 4)|Franz Schubert|K|6|144|impromptu, d 899, as-dur, as-moll, op 90, allegretto
+6475|schubert-impromptu-op-142-nr-1|Impromptu in f-Moll (op. 142 Nr. 1)|Franz Schubert|K|6|116|impromptu, d 935, f-moll, op 142, allegro moderato
+6476|schubert-impromptu-op-142-nr-2|Impromptu in As-Dur (op. 142 Nr. 2)|Franz Schubert|K|4|108|impromptu, d 935, as-dur, op 142, allegretto
+6477|schubert-impromptu-op-142-nr-3|Impromptu in B-Dur (op. 142 Nr. 3)|Franz Schubert|K|6|86|impromptu, d 935, rosamunde, variationen, b-dur, op 142, andante
+n:schubert-d935-4|schubert-impromptu-op-142-nr-4|Impromptu in f-Moll (op. 142 Nr. 4)|Franz Schubert|K|6|140|impromptu, d 935, f-moll, op 142, allegro scherzando, ungarisch
+6466|wandererfantasie-1-satz|Wandererfantasie, 1. Satz (op. 15)|Franz Schubert|K|6|134|wanderer fantasy, d 760, allegro con fuoco, c-dur, op 15
+n:schub-d760-2|wandererfantasie-2-satz|Wandererfantasie, 2. Satz: Adagio (op. 15)|Franz Schubert|K|6|56|wanderer fantasy, d 760, adagio, cis-moll, op 15, der wanderer
+6467|wandererfantasie-3-satz|Wandererfantasie, 3. Satz: Presto (op. 15)|Franz Schubert|K|6|126|wanderer fantasy, d 760, presto, scherzo, as-dur, op 15
+6468|wandererfantasie-4-satz|Wandererfantasie, 4. Satz: Allegro (op. 15)|Franz Schubert|K|6|138|wanderer fantasy, d 760, finale, fuge, c-dur, op 15
+n:schub-d960-1|schubert-sonate-d-960-1-satz|Sonate in B-Dur, 1. Satz (D 960)|Franz Schubert|K|6|100|letzte sonate, klaviersonate nr 21, molto moderato, b-dur, d 960
+6469|schubert-sonate-d-960-2-satz|Sonate in B-Dur, 2. Satz: Andante sostenuto (D 960)|Franz Schubert|K|5|48|letzte sonate, klaviersonate nr 21, andante sostenuto, cis-moll, d 960
+6470|schubert-sonate-d-960-3-satz|Sonate in B-Dur, 3. Satz: Scherzo (D 960)|Franz Schubert|K|5|126|letzte sonate, klaviersonate nr 21, scherzo, allegro vivace con delicatezza, b-dur, d 960
+6471|schubert-sonate-d-960-4-satz|Sonate in B-Dur, 4. Satz (D 960)|Franz Schubert|K|6|130|letzte sonate, klaviersonate nr 21, allegro ma non troppo, finale, b-dur, d 960
+6483|schubert-moment-musical-nr-2|Moment musical Nr. 2 in As-Dur (op. 94)|Franz Schubert|K|4|74|moments musicaux, d 780, andantino, as-dur, op 94
+5892|schubert-ungarische-melodie|Ungarische Melodie in h-Moll (D 817)|Franz Schubert|K|5|76|hungarian melody, d 817, h-moll, divertissement a la hongroise
+6397|haydn-sonate-hob-xvi-35-1-satz|Sonate in C-Dur, 1. Satz (Hob. XVI:35)|Joseph Haydn|K|4|156|klaviersonate nr 48, allegro con brio, c-dur, hob xvi 35
+6399|haydn-sonate-hob-xvi-35-3-satz|Sonate in C-Dur, 3. Satz (Hob. XVI:35)|Joseph Haydn|K|4|184|klaviersonate nr 48, finale, allegro, c-dur, hob xvi 35
+6392|haydn-sonate-hob-xvi-40-1-satz|Sonate in G-Dur, 1. Satz (Hob. XVI:40)|Joseph Haydn|K|5|90|klaviersonate nr 54, allegretto innocente, g-dur, hob xvi 40
+6393|haydn-sonate-hob-xvi-40-2-satz|Sonate in G-Dur, 2. Satz: Presto (Hob. XVI:40)|Joseph Haydn|K|5|160|klaviersonate nr 54, presto, g-dur, hob xvi 40
+# Romantik
+6328|ballade-1-g-moll-chopin|Ballade Nr. 1 in g-Moll (op. 23)|Frédéric Chopin|K|6|128|ballade no 1 g minor, op 23, der pianist, erste ballade
+n:038-1-bh|ballade-2-f-dur-chopin|Ballade Nr. 2 in F-Dur (op. 38)|Frédéric Chopin|K|6|88|ballade no 2 f major, op 38, zweite ballade
+n:047-1-bh|ballade-3-as-dur-chopin|Ballade Nr. 3 in As-Dur (op. 47)|Frédéric Chopin|K|6|100|ballade no 3 a flat major, op 47, dritte ballade
+n:052-1-sm|ballade-4-f-moll-chopin|Ballade Nr. 4 in f-Moll (op. 52)|Frédéric Chopin|K|6|72|ballade no 4 f minor, op 52, vierte ballade
+n:020-1-bh|scherzo-1-h-moll-chopin|Scherzo Nr. 1 in h-Moll (op. 20)|Frédéric Chopin|K|6|270|scherzo no 1 b minor, op 20, lulajze jezuniu
+6303|scherzo-2-b-moll-chopin|Scherzo Nr. 2 in b-Moll (op. 31)|Frédéric Chopin|K|6|125|scherzo no 2 b flat minor, op 31
+n:039-1-bh|scherzo-3-cis-moll-chopin|Scherzo Nr. 3 in cis-Moll (op. 39)|Frédéric Chopin|K|6|270|scherzo no 3 c sharp minor, op 39
+6326|etuede-op10-1-chopin|Etüde in C-Dur (op. 10 Nr. 1)|Frédéric Chopin|K|6|168|wasserfall, waterfall etude, c major, arpeggien
+m508|etuede-op10-2-chopin|Etüde in a-Moll (op. 10 Nr. 2)|Frédéric Chopin|K|6|138|chromatische etüde, chromatic etude, a minor
+1771|tristesse-etuede-chopin|Tristesse, Etüde in E-Dur (op. 10 Nr. 3)|Frédéric Chopin|K|5|42|tristesse, in mir klingt ein lied, abschied, e major, farewell
+3065|etuede-op10-4-chopin|Etüde in cis-Moll (op. 10 Nr. 4)|Frédéric Chopin|K|6|160|torrent, sturzbach, c sharp minor
+m926-2|schwarze-tasten-etuede|Schwarze-Tasten-Etüde (op. 10 Nr. 5)|Frédéric Chopin|K|6|108|black key etude, ges-dur, g flat major, schwarze tasten
+m484|etuede-op10-9-chopin|Etüde in f-Moll (op. 10 Nr. 9)|Frédéric Chopin|K|5|132|f minor etude
+6329|aeolsharfe-etuede-chopin|Äolsharfe, Etüde in As-Dur (op. 25 Nr. 1)|Frédéric Chopin|K|5|100|aeolian harp, harfenetüde, a flat major
+6332|etuede-op25-2-chopin|Etüde in f-Moll (op. 25 Nr. 2)|Frédéric Chopin|K|5|100|die bienen, the bees, f minor
+1098|cello-etuede-chopin|Cello-Etüde in cis-Moll (op. 25 Nr. 7)|Frédéric Chopin|K|5|56|cello etude, c sharp minor
+n:025-7-12-1a-bh-009|schmetterlingsetuede-chopin|Schmetterlingsetüde (op. 25 Nr. 9)|Frédéric Chopin|K|6|108|butterfly etude, ges-dur, g flat major, schmetterling
+6330|wintersturm-etuede-chopin|Wintersturm, Etüde in a-Moll (op. 25 Nr. 11)|Frédéric Chopin|K|6|130|winter wind, winterwind, a minor
+6331|ozean-etuede-chopin|Ozean-Etüde in c-Moll (op. 25 Nr. 12)|Frédéric Chopin|K|6|146|ocean etude, ozean, c minor
+6302|grande-valse-brillante-chopin|Grande Valse brillante in Es-Dur (op. 18)|Frédéric Chopin|K|5|216|großer walzer, waltz e flat major, op 18
+n:034-1-1-bh|walzer-op34-1-chopin|Walzer in As-Dur (op. 34 Nr. 1)|Frédéric Chopin|K|5|210|valse brillante, waltz a flat major
+n:034-2-1-bh-002|walzer-op34-2-chopin|Walzer in a-Moll (op. 34 Nr. 2)|Frédéric Chopin|K|4|126|valse brillante, waltz a minor, langsamer walzer
+n:042-1-bh|walzer-op42-chopin|Großer Walzer in As-Dur (op. 42)|Frédéric Chopin|K|6|250|grande valse, two four waltz, a flat major
+2203|walzer-op64-2-chopin|Walzer in cis-Moll (op. 64 Nr. 2)|Frédéric Chopin|K|4|156|waltz c sharp minor, valse
+n:069-1a-sam-001|abschiedswalzer-chopin|Abschiedswalzer in As-Dur (op. 69 Nr. 1)|Frédéric Chopin|K|4|126|l'adieu, farewell waltz, a flat major
+n:waltzem-1b-sch|walzer-e-moll-chopin|Walzer in e-Moll (op. posth.)|Frédéric Chopin|K|5|210|waltz e minor, posthum
+5828|nocturne-op9-1-chopin|Nocturne in b-Moll (op. 9 Nr. 1)|Frédéric Chopin|K|5|108|nocturne no 1, b flat minor, nachtstück
+4375|nocturne-op15-2-chopin|Nocturne in Fis-Dur (op. 15 Nr. 2)|Frédéric Chopin|K|5|40|nocturne no 5, f sharp major, nachtstück
+6335|nocturne-op27-1-chopin|Nocturne in cis-Moll (op. 27 Nr. 1)|Frédéric Chopin|K|5|76|nocturne no 7, c sharp minor, nachtstück
+6336|nocturne-op27-2-chopin|Nocturne in Des-Dur (op. 27 Nr. 2)|Frédéric Chopin|K|5|60|nocturne no 8, d flat major, nachtstück
+2221|nocturne-op48-1-chopin|Nocturne in c-Moll (op. 48 Nr. 1)|Frédéric Chopin|K|6|56|nocturne no 13, c minor, nachtstück
+n:055-1-bh-001|nocturne-op55-1-chopin|Nocturne in f-Moll (op. 55 Nr. 1)|Frédéric Chopin|K|4|84|nocturne no 15, f minor, nachtstück
+m509|nocturne-op72-1-chopin|Nocturne in e-Moll (op. 72 Nr. 1)|Frédéric Chopin|K|4|63|nocturne no 19, e minor, posthum, nachtstück
+4539|nocturne-cis-moll-posthum-chopin|Nocturne in cis-Moll (op. posth.)|Frédéric Chopin|K|4|56|nocturne no 20, c sharp minor, lento con gran espressione, der pianist
+n:pm-chpn-op53|heroische-polonaise-chopin|Heroische Polonaise in As-Dur (op. 53)|Frédéric Chopin|K|6|86|polonaise heroique, heroic, a flat major
+n:040-1a-bh-001|militaerpolonaise-chopin|Militärpolonaise in A-Dur (op. 40 Nr. 1)|Frédéric Chopin|K|5|92|military polonaise, a major
+n:026-1-bh-001|polonaise-op26-1-chopin|Polonaise in cis-Moll (op. 26 Nr. 1)|Frédéric Chopin|K|5|84|polonaise c sharp minor
+6339|trauermarsch-sonate-1-satz|Trauermarsch-Sonate, 1. Satz (op. 35)|Frédéric Chopin|K|6|95|sonate nr 2 b-moll, funeral march sonata, grave, doppio movimento
+6340|trauermarsch-sonate-2-satz|Trauermarsch-Sonate, 2. Satz: Scherzo (op. 35)|Frédéric Chopin|K|6|190|sonate nr 2 b-moll, funeral march sonata, scherzo es-moll
+6341|trauermarsch-sonate-3-satz|Trauermarsch-Sonate, 3. Satz: Trauermarsch (op. 35)|Frédéric Chopin|K|5|54|marche funèbre, funeral march, sonate nr 2 b-moll, beerdigung, original
+6342|trauermarsch-sonate-4-satz|Trauermarsch-Sonate, 4. Satz: Finale (op. 35)|Frédéric Chopin|K|6|200|sonate nr 2 b-moll, funeral march sonata, presto
+6320|prelude-g-dur-chopin|Prélude in G-Dur (op. 28 Nr. 3)|Frédéric Chopin|K|5|144|prelude no 3, g major
+n:pm-chpn-p8|prelude-fis-moll-chopin|Prélude in fis-Moll (op. 28 Nr. 8)|Frédéric Chopin|K|6|76|prelude no 8, f sharp minor, molto agitato
+6310|prelude-b-moll-chopin|Prélude in b-Moll (op. 28 Nr. 16)|Frédéric Chopin|K|6|168|prelude no 16, b flat minor, presto con fuoco
+6311|prelude-as-dur-chopin|Prélude in As-Dur (op. 28 Nr. 17)|Frédéric Chopin|K|4|92|prelude no 17, a flat major
+6319|prelude-d-moll-chopin|Prélude in d-Moll (op. 28 Nr. 24)|Frédéric Chopin|K|6|100|prelude no 24, d minor, sturm
+6344|mazurka-op7-1-chopin|Mazurka in B-Dur (op. 7 Nr. 1)|Frédéric Chopin|K|4|156|mazurka b flat major
+n:017-1-bh-004|mazurka-op17-4-chopin|Mazurka in a-Moll (op. 17 Nr. 4)|Frédéric Chopin|K|4|100|mazurka a minor, lento
+6337|mazurka-op33-2-chopin|Mazurka in D-Dur (op. 33 Nr. 2)|Frédéric Chopin|K|4|176|mazurka d major
+n:067-1-sam-004|mazurka-op67-4-chopin|Mazurka in a-Moll (op. 67 Nr. 4)|Frédéric Chopin|K|3|120|mazurka a minor, posthum
+n:068-1-sam-002|mazurka-op68-2-chopin|Mazurka in a-Moll (op. 68 Nr. 2)|Frédéric Chopin|K|3|116|mazurka a minor, posthum
+2516|berceuse-chopin|Berceuse in Des-Dur (op. 57)|Frédéric Chopin|K|6|50|wiegenlied, cradle song, lullaby, d flat major
+n:060-1-bh|barcarolle-chopin|Barcarolle in Fis-Dur (op. 60)|Frédéric Chopin|K|6|86|gondellied, f sharp major
+6414|liebestraum-3-original|Liebestraum Nr. 3 in As-Dur (Original)|Franz Liszt|K|6|118|love dream, liebesträume, o lieb so lang du lieben kannst, a flat major
+n:pm-liz-et3|la-campanella|La Campanella (Paganini-Etüde Nr. 3)|Franz Liszt|K|6|96|das glöckchen, gis-moll, g sharp minor, paganini, glocke
+n:pm-liz-rhap02|ungarische-rhapsodie-2|Ungarische Rhapsodie Nr. 2 in cis-Moll|Franz Liszt|K|6|108|hungarian rhapsody no 2, tom und jerry, bugs bunny, lassan, friska
+n:pd-liszt-hr6|ungarische-rhapsodie-6|Ungarische Rhapsodie Nr. 6 in Des-Dur|Franz Liszt|K|6|100|hungarian rhapsody no 6, d flat major
+6415|rakoczi-marsch-liszt|Ungarische Rhapsodie Nr. 15 (Rákóczi-Marsch)|Franz Liszt|K|6|176|hungarian rhapsody no 15, rakoczy march, rakoczi
+6101|consolation-3-liszt|Consolation Nr. 3 in Des-Dur|Franz Liszt|K|4|62|trost, tröstung, d flat major, lento placido
+n:pd-liszt-gnomen|gnomenreigen|Gnomenreigen (Konzertetüde)|Franz Liszt|K|6|180|dance of the gnomes, zwei konzertetüden, fis-moll
+n:pd-liszt-valseoubliee|valse-oubliee-1|Valse oubliée Nr. 1|Franz Liszt|K|5|210|vergessener walzer, forgotten waltz
+n:pm-liz-et-trans5|irrlichter-liszt|Irrlichter (Études d’exécution transcendante Nr. 5)|Franz Liszt|K|6|72|feux follets, will o the wisps, transcendental etude no 5
+1267|transzendentale-etuede-10|Études d’exécution transcendante Nr. 10 in f-Moll|Franz Liszt|K|6|84|appassionata, transcendental etude no 10, f minor
+4819|erlkoenig-liszt|Erlkönig (Schubert, Klavierfassung von Liszt)|Franz Liszt|K|6|138|schubert, goethe, wer reitet so spät durch nacht und wind, erl king
+6493|kuriose-geschichte|Kuriose Geschichte (Kinderszenen op. 15 Nr. 2)|Robert Schumann|K|3|112|a curious story, scenes from childhood
+6494|hasche-mann|Hasche-Mann (Kinderszenen op. 15 Nr. 3)|Robert Schumann|K|4|132|blind man's bluff, catch me if you can, fangen, scenes from childhood
+6495|bittendes-kind|Bittendes Kind (Kinderszenen op. 15 Nr. 4)|Robert Schumann|K|3|50|pleading child, scenes from childhood
+6496|glueckes-genug|Glückes genug (Kinderszenen op. 15 Nr. 5)|Robert Schumann|K|4|72|happy enough, scenes from childhood
+6497|wichtige-begebenheit|Wichtige Begebenheit (Kinderszenen op. 15 Nr. 6)|Robert Schumann|K|3|126|an important event, scenes from childhood
+6499|am-kamin|Am Kamin (Kinderszenen op. 15 Nr. 8)|Robert Schumann|K|4|100|at the fireside, scenes from childhood
+6500|ritter-vom-steckenpferd|Ritter vom Steckenpferd (Kinderszenen op. 15 Nr. 9)|Robert Schumann|K|4|216|knight of the hobby horse, scenes from childhood
+6489|fast-zu-ernst|Fast zu ernst (Kinderszenen op. 15 Nr. 10)|Robert Schumann|K|4|42|almost too serious, scenes from childhood
+6490|fuerchtenmachen|Fürchtenmachen (Kinderszenen op. 15 Nr. 11)|Robert Schumann|K|4|84|frightening, scenes from childhood
+1439|kind-im-einschlummern|Kind im Einschlummern (Kinderszenen op. 15 Nr. 12)|Robert Schumann|K|3|44|child falling asleep, scenes from childhood
+6492|der-dichter-spricht|Der Dichter spricht (Kinderszenen op. 15 Nr. 13)|Robert Schumann|K|3|56|the poet speaks, scenes from childhood
+6481|abegg-variationen|Abegg-Variationen (op. 1)|Robert Schumann|K|6|138|variations on the name abegg, thema, f-dur
+6501|kreisleriana-1|Kreisleriana Nr. 1: Äußerst bewegt (op. 16)|Robert Schumann|K|6|104|kreisleriana no 1, d-moll, e t a hoffmann
+n:pd-schumann-desabends|des-abends|Des Abends (Fantasiestücke op. 12 Nr. 1)|Robert Schumann|K|4|28|in the evening, fantasy pieces, des-dur
+n:pd-schumann-toccata|toccata-schumann|Toccata in C-Dur (op. 7)|Robert Schumann|K|6|116|toccata c major
+6508|knecht-ruprecht|Knecht Ruprecht (op. 68 Nr. 12)|Robert Schumann|K|3|126|album für die jugend, nikolaus, weihnachten, santa claus
+1693|lied-ohne-worte-op19-1|Lied ohne Worte in E-Dur (op. 19 Nr. 1)|Felix Mendelssohn Bartholdy|K|4|66|song without words, sweet remembrance, süße erinnerung
+6418|jaegerlied-op19-3|Jägerlied, Lied ohne Worte (op. 19 Nr. 3)|Felix Mendelssohn Bartholdy|K|5|180|hunting song, song without words, a-dur, jagd
+6110|venezianisches-gondellied-op30-6|Venezianisches Gondellied (op. 30 Nr. 6)|Felix Mendelssohn Bartholdy|K|3|72|venetian boat song, lied ohne worte, fis-moll
+6425|volkslied-op53-5|Volkslied, Lied ohne Worte (op. 53 Nr. 5)|Felix Mendelssohn Bartholdy|K|5|120|folk song, song without words, a-moll
+n:pm-mendel-op62-3|trauermarsch-op62-3-mendelssohn|Trauermarsch, Lied ohne Worte (op. 62 Nr. 3)|Felix Mendelssohn Bartholdy|K|4|66|funeral march, song without words, e-moll
+6427|venezianisches-gondellied-op62-5|Venezianisches Gondellied (op. 62 Nr. 5)|Felix Mendelssohn Bartholdy|K|4|72|venetian boat song, lied ohne worte, a-moll
+m1653|scherzo-e-moll-mendelssohn|Scherzo in e-Moll (op. 16 Nr. 2)|Felix Mendelssohn Bartholdy|K|5|168|scherzo e minor, trompete, the trumpeter
+6292|intermezzo-op117-1-brahms|Intermezzo in Es-Dur (op. 117 Nr. 1)|Johannes Brahms|K|4|42|schlaf sanft mein kind, wiegenlied, e flat major
+n:pm-brahms-opus117-2|intermezzo-op117-2-brahms|Intermezzo in b-Moll (op. 117 Nr. 2)|Johannes Brahms|K|5|32|b flat minor
+5819|intermezzo-op118-2-brahms|Intermezzo in A-Dur (op. 118 Nr. 2)|Johannes Brahms|K|4|66|a major, andante teneramente
+6291|rhapsodie-op119-4-brahms|Rhapsodie in Es-Dur (op. 119 Nr. 4)|Johannes Brahms|K|6|138|rhapsody e flat major
+n:pd-brahms79|rhapsodie-op79-1-brahms|Rhapsodie in h-Moll (op. 79 Nr. 1)|Johannes Brahms|K|6|124|rhapsody b minor, agitato
+n:pd-brahms10-1|edward-ballade-brahms|Edward-Ballade in d-Moll (op. 10 Nr. 1)|Johannes Brahms|K|5|66|ballade d minor, edward
+6300|die-perlen-burgmueller|Die Perlen (op. 109 Nr. 2)|Friedrich Burgmüller|K|4|116|les perles, pearls, 18 etüden
+n:pm-burg-quelle|die-quelle-burgmueller|Die Quelle (op. 109 Nr. 5)|Friedrich Burgmüller|K|4|104|la source, the spring, 18 etüden
+6299|das-gewitter-burgmueller|Das Gewitter (op. 109 Nr. 13)|Friedrich Burgmüller|K|4|126|l'orage, the storm, 18 etüden
+6301|spinnerlied-burgmueller|Spinnerlied (op. 109 Nr. 18)|Friedrich Burgmüller|K|4|126|la fileuse, spinning song, 18 etüden
+2631|nocturne-1-field|Nocturne Nr. 1 in Es-Dur|John Field|K|4|100|nocturne no 1, e flat major, nachtstück
+n:pd-weber24|perpetuum-mobile-weber|Perpetuum mobile (aus der Sonate op. 24)|Carl Maria von Weber|K|6|160|rondo, sonate nr 1 c-dur, perpetual motion
+n:pd-heller45-2|die-lawine-heller|Die Lawine (op. 45 Nr. 2)|Stephen Heller|K|3|144|avalanche, l'avalanche, etüde
+2581|schule-der-gelaeufigkeit-1|Schule der Geläufigkeit Nr. 1 (op. 299)|Carl Czerny|K|4|180|school of velocity, etüde c-dur
+# Barock, Spätromantik und Moderne
+m550|bach-praeludium-c-moll-bwv847|Präludium in c-Moll (BWV 847)|Johann Sebastian Bach|K|5|112|wohltemperiertes klavier 1 well-tempered clavier wtc prelude c minor präludium nr 2 bwv 847
+6128|bach-fuge-c-moll-bwv847|Fuge in c-Moll (BWV 847)|Johann Sebastian Bach|K|5|80|wohltemperiertes klavier 1 well-tempered clavier wtc fugue c minor fuge nr 2 bwv 847
+5624|bach-fuge-c-dur-bwv846|Fuge in C-Dur (BWV 846)|Johann Sebastian Bach|K|5|66|wohltemperiertes klavier 1 well-tempered clavier wtc fugue c major fuge nr 1 bwv 846
+m1496|bach-praeludium-d-dur-bwv850|Präludium in D-Dur (BWV 850)|Johann Sebastian Bach|K|5|126|wohltemperiertes klavier 1 well-tempered clavier wtc prelude d major bwv 850
+5821|bach-praeludium-d-moll-bwv851|Präludium in d-Moll (BWV 851)|Johann Sebastian Bach|K|5|76|wohltemperiertes klavier 1 well-tempered clavier wtc prelude d minor bwv 851
+5822|bach-praeludium-e-moll-bwv855|Präludium in e-Moll (BWV 855)|Johann Sebastian Bach|K|5|76|wohltemperiertes klavier 1 well-tempered clavier wtc prelude e minor bwv 855
+5681|bach-invention-6|Invention Nr. 6 in E-Dur|Johann Sebastian Bach|K|5|60|zweistimmige invention two-part e major bwv 777
+5643|bach-invention-7|Invention Nr. 7 in e-Moll|Johann Sebastian Bach|K|5|66|zweistimmige invention two-part e minor bwv 778
+5641|bach-invention-11|Invention Nr. 11 in g-Moll|Johann Sebastian Bach|K|5|66|zweistimmige invention two-part g minor bwv 782
+5642|bach-invention-14|Invention Nr. 14 in B-Dur|Johann Sebastian Bach|K|5|66|zweistimmige invention two-part b flat major bwv 785
+5639|bach-invention-15|Invention Nr. 15 in h-Moll|Johann Sebastian Bach|K|5|76|zweistimmige invention two-part b minor bwv 786
+5668|bach-sinfonia-1|Sinfonia Nr. 1 in C-Dur|Johann Sebastian Bach|K|5|72|dreistimmige invention three-part c major bwv 787
+5671|bach-sinfonia-15|Sinfonia Nr. 15 in h-Moll|Johann Sebastian Bach|K|5|96|dreistimmige invention three-part b minor bwv 801
+6117|bach-italienisches-konzert-1|Italienisches Konzert, 1. Satz (BWV 971)|Johann Sebastian Bach|K|6|104|italian concerto f major f-dur bwv 971
+6118|bach-italienisches-konzert-2|Italienisches Konzert, 2. Satz (BWV 971)|Johann Sebastian Bach|K|5|34|italian concerto andante d minor d-moll bwv 971
+5833|bach-partita-2-sinfonia|Sinfonia in c-Moll (Partita Nr. 2)|Johann Sebastian Bach|K|6|72|partita no 2 c minor bwv 826
+1465|bach-franzoesische-suite-5-gigue|Gigue in G-Dur (Französische Suite Nr. 5)|Johann Sebastian Bach|K|6|126|french suite no 5 g major bwv 816 jig
+1890|bach-englische-suite-2-prelude|Prélude in a-Moll (Englische Suite Nr. 2)|Johann Sebastian Bach|K|6|108|english suite no 2 a minor bwv 807 prelude
+m979|bach-goldberg-aria|Aria aus den „Goldberg-Variationen“ (BWV 988)|Johann Sebastian Bach|K|4|50|goldberg variations aria g major g-dur bwv 988
+m980|bach-goldberg-variation-1|Goldberg-Variationen, Variation 1 (BWV 988)|Johann Sebastian Bach|K|5|96|goldberg variations g major g-dur bwv 988
+m1603|bach-chromatische-fantasie|Chromatische Fantasie in d-Moll (BWV 903)|Johann Sebastian Bach|K|6|72|chromatic fantasia and fugue d minor chromatische fantasie und fuge bwv 903
+m1604|bach-chromatische-fuge|Chromatische Fuge in d-Moll (BWV 903)|Johann Sebastian Bach|K|6|96|chromatic fantasia and fugue d minor chromatische fantasie und fuge bwv 903
+3072|bach-busoni-ich-ruf-zu-dir|„Ich ruf zu dir, Herr Jesu Christ“ (BWV 639, Bearbeitung: Busoni)|Johann Sebastian Bach|K|5|34|choralvorspiel chorale prelude f minor f-moll ferruccio busoni bwv 639
+859|bach-busoni-nun-komm|„Nun komm, der Heiden Heiland“ (BWV 659, Bearbeitung: Busoni)|Johann Sebastian Bach|K|5|32|choralvorspiel chorale prelude g minor g-moll ferruccio busoni advent bwv 659
+5479|haendel-passacaglia|Passacaglia in g-Moll (HWV 432)|Georg Friedrich Händel|K|5|84|handel passacaille suite nr 7 g minor hwv 432
+n:toccata-k141|scarlatti-toccata-k141|Toccata in d-Moll (K. 141)|Domenico Scarlatti|K|6|150|sonata sonate d minor l 422 tonwiederholungen k 141
+n:sonata-k380|scarlatti-sonate-k380|Sonate in E-Dur (K. 380)|Domenico Scarlatti|K|5|96|sonata e major l 23 k 380
+n:sonata-k1|scarlatti-sonate-k1|Sonate in d-Moll (K. 1)|Domenico Scarlatti|K|5|108|sonata d minor l 366 essercizi k 1
+n:sonata-k9|scarlatti-sonate-k9|Sonate in d-Moll „Pastorale“ (K. 9)|Domenico Scarlatti|K|5|100|sonata d minor l 413 k 9
+n:sonata-k27|scarlatti-sonate-k27|Sonate in h-Moll (K. 27)|Domenico Scarlatti|K|5|108|sonata b minor l 449 k 27
+n:sonata-k30|scarlatti-katzenfuge|Katzenfuge in g-Moll (K. 30)|Domenico Scarlatti|K|6|108|cat's fugue g minor l 499 katze k 30
+4414|scarlatti-sonate-k87|Sonate in h-Moll (K. 87)|Domenico Scarlatti|K|5|66|sonata b minor l 33 k 87
+n:sonata-k96|scarlatti-sonate-k96|Sonate in D-Dur „La Caccia“ (K. 96)|Domenico Scarlatti|K|6|138|sonata d major l 465 jagd hunt la chasse k 96
+5162|scarlatti-sonate-k213|Sonate in d-Moll (K. 213)|Domenico Scarlatti|K|5|60|sonata d minor l 108 k 213
+840|daquin-der-kuckuck|Der Kuckuck (Le coucou)|Louis-Claude Daquin|K|5|116|the cuckoo e minor e-moll cembalo
+m414|rameau-les-tendres-plaintes|Les tendres plaintes (Zärtliche Klagen)|Jean-Philippe Rameau|K|4|84|d minor d-moll rondeau cembalo tender complaints
+6365|debussy-suite-bergamasque-prelude|Prélude (Suite bergamasque)|Claude Debussy|K|5|88|prelude f major f-dur
+6363|debussy-suite-bergamasque-menuet|Menuet (Suite bergamasque)|Claude Debussy|K|6|76|minuet menuett a minor a-moll
+6364|debussy-suite-bergamasque-passepied|Passepied (Suite bergamasque)|Claude Debussy|K|6|160|f sharp minor fis-moll
+6366|debussy-doctor-gradus|Doctor Gradus ad Parnassum (Children’s Corner)|Claude Debussy|K|5|126|children's corner kinderecke no 1 c major c-dur
+6367|debussy-jimbos-lullaby|Jimbos Wiegenlied (Children’s Corner)|Claude Debussy|K|4|96|jimbo's lullaby children's corner no 2 elefant b-dur
+6368|debussy-serenade-for-the-doll|Serenade für die Puppe (Children’s Corner)|Claude Debussy|K|5|132|serenade for the doll children's corner no 3 e major e-dur
+6369|debussy-der-schnee-tanzt|Der Schnee tanzt (Children’s Corner)|Claude Debussy|K|5|120|the snow is dancing children's corner no 4 d minor d-moll winter
+6371|debussy-golliwoggs-cakewalk|Golliwogg’s Cakewalk (Children’s Corner)|Claude Debussy|K|5|108|cake walk children's corner no 6 es-dur e flat major ragtime
+5456|debussy-maedchen-mit-dem-flachshaar|Das Mädchen mit dem flachsblonden Haar (La fille aux cheveux de lin)|Claude Debussy|K|5|54|girl with the flaxen hair prélude prelude heft 1 nr 8 ges-dur g flat major
+3300|debussy-versunkene-kathedrale|Die versunkene Kathedrale (La cathédrale engloutie)|Claude Debussy|K|6|84|the sunken cathedral submerged prélude prelude heft 1 nr 10
+n:deb-prel-3|debussy-wind-in-der-ebene|Der Wind in der Ebene (Le vent dans la plaine)|Claude Debussy|K|6|126|the wind in the plain prélude prelude heft 1 nr 3
+157|debussy-la-plus-que-lente|La plus que lente (Walzer)|Claude Debussy|K|5|100|valse waltz ges-dur g flat major
+2190|debussy-sarabande|Sarabande (Pour le piano)|Claude Debussy|K|5|50|cis-moll c sharp minor
+4746|debussy-hommage-a-rameau|Hommage à Rameau (Images, Heft 1)|Claude Debussy|K|6|72|images book 1 no 2 gis-moll g sharp minor sarabande
+5389|ravel-pavane|Pavane für eine verstorbene Prinzessin (Pavane pour une infante défunte)|Maurice Ravel|K|6|54|pavane for a dead princess infantin g major g-dur
+n:rav-eau|ravel-jeux-d-eau|Wasserspiele (Jeux d’eau)|Maurice Ravel|K|6|132|jeux d'eau fountains water e major e-dur
+n:rav-ondi|ravel-ondine|Ondine (Gaspard de la nuit)|Maurice Ravel|K|6|58|undine wassernixe cis-dur c sharp major
+n:rav-scarbo|ravel-scarbo|Scarbo (Gaspard de la nuit)|Maurice Ravel|K|6|116|kobold schwerstes klavierstück most difficult
+m2035|satie-gnossienne-1-original|Gnossienne Nr. 1 (Original)|Erik Satie|K|4|80|gnossienne no 1 f minor f-moll
+3031|faure-nocturne-6|Nocturne Nr. 6 in Des-Dur (op. 63)|Gabriel Fauré|K|6|88|faure nocturne d flat major op 63
+6390|grieg-hochzeitstag-auf-troldhaugen|Hochzeitstag auf Troldhaugen (op. 65 Nr. 6)|Edvard Grieg|K|6|126|wedding day at troldhaugen lyric pieces lyrische stücke d-dur d major op 65 nr 6
+m246|grieg-ases-tod|Åses Tod (op. 46 Nr. 2)|Edvard Grieg|K|4|50|death of ase aase peer gynt suite h-moll b minor op 46 nr 2
+n:grieg-spring|grieg-an-den-fruehling|An den Frühling (op. 43 Nr. 6)|Edvard Grieg|K|5|190|to spring lyric pieces lyrische stücke fis-dur f sharp major op 43 nr 6
+6379|grieg-schmetterling|Schmetterling (op. 43 Nr. 1)|Edvard Grieg|K|5|116|butterfly papillon lyric pieces lyrische stücke a-dur a major op 43 nr 1
+6386|grieg-voeglein|Vöglein (op. 43 Nr. 4)|Edvard Grieg|K|5|120|little bird lyric pieces lyrische stücke d-moll d minor op 43 nr 4
+6391|grieg-zug-der-zwerge|Zug der Zwerge (op. 54 Nr. 3)|Edvard Grieg|K|5|152|march of the dwarfs trolls lyric pieces lyrische stücke d-moll d minor op 54 nr 3
+6378|grieg-baechlein|Bächlein (op. 62 Nr. 4)|Edvard Grieg|K|5|160|brooklet lyric pieces lyrische stücke h-moll b minor op 62 nr 4
+6382|grieg-kobold|Kobold (op. 71 Nr. 3)|Edvard Grieg|K|5|190|puck lyric pieces lyrische stücke es-moll e flat minor op 71 nr 3
+6513|tschaikowsky-januar-am-kamin|Januar: Am Kamin|Pjotr Iljitsch Tschaikowsky|K|5|69|january by the fireside the seasons die jahreszeiten op 37a a-dur a major winter
+6512|tschaikowsky-februar-karneval|Februar: Karneval|Pjotr Iljitsch Tschaikowsky|K|6|134|february carnival fasching the seasons die jahreszeiten op 37a d-dur d major
+6515|tschaikowsky-juni-barkarole|Juni: Barkarole|Pjotr Iljitsch Tschaikowsky|K|5|96|june barcarolle barcarole the seasons die jahreszeiten op 37a g-moll g minor
+6510|tschaikowsky-august-die-ernte|August: Die Ernte|Pjotr Iljitsch Tschaikowsky|K|6|186|august harvest the seasons die jahreszeiten op 37a h-moll b minor
+n:ty-september|tschaikowsky-september-die-jagd|September: Die Jagd|Pjotr Iljitsch Tschaikowsky|K|6|132|september hunt the seasons die jahreszeiten op 37a g-dur g major
+n:ty-november|tschaikowsky-november-troika|November: Troikafahrt|Pjotr Iljitsch Tschaikowsky|K|5|112|november troika sleigh ride schlitten the seasons die jahreszeiten op 37a e-dur e major winter
+6511|tschaikowsky-dezember-weihnachten|Dezember: Weihnachten|Pjotr Iljitsch Tschaikowsky|K|5|190|december christmas walzer waltz the seasons die jahreszeiten op 37a as-dur a flat major
+5749|tschaikowsky-dumka|Dumka in c-Moll (op. 59)|Pjotr Iljitsch Tschaikowsky|K|6|80|dumka doumka c minor russische dorfszene op 59
+m2033|rachmaninow-prelude-cis-moll|Prélude in cis-Moll op. 3 Nr. 2|Sergei Rachmaninow|K|6|60|prelude c sharp minor rachmaninoff glocken von moskau bells of moscow op 3 nr 2
+m1960|rachmaninow-prelude-b-dur|Prélude in B-Dur op. 23 Nr. 2|Sergei Rachmaninow|K|6|76|prelude b flat major rachmaninoff maestoso op 23 nr 2
+m1996|rachmaninow-prelude-es-dur|Prélude in Es-Dur op. 23 Nr. 6|Sergei Rachmaninow|K|6|69|prelude e flat major rachmaninoff andante op 23 nr 6
+6457|rachmaninow-prelude-c-moll|Prélude in c-Moll op. 23 Nr. 7|Sergei Rachmaninow|K|6|164|prelude c minor rachmaninoff allegro op 23 nr 7
+1815|rachmaninow-prelude-h-moll|Prélude in h-Moll op. 32 Nr. 10|Sergei Rachmaninow|K|6|52|prelude b minor rachmaninoff op 32 nr 10
+2707|rachmaninow-elegie|Elegie in es-Moll (op. 3 Nr. 1)|Sergei Rachmaninow|K|5|72|elegy e flat minor rachmaninoff op 3 nr 1
+4434|rachmaninow-moment-musical-e-moll|Moment musical in e-Moll (op. 16 Nr. 4)|Sergei Rachmaninow|K|6|104|moments musicaux no 4 e minor rachmaninoff presto op 16 nr 4
+6459|rachmaninow-etude-tableau-es-dur|Étude-tableau in Es-Dur (op. 33 Nr. 6)|Sergei Rachmaninow|K|6|124|etudes-tableaux e flat major rachmaninoff op 33 nr 7 op 33 nr 6
+m1029|skrjabin-etuede-cis-moll-op2|Etüde in cis-Moll (op. 2 Nr. 1)|Alexander Skrjabin|K|5|63|scriabin etude c sharp minor op 2 nr 1
+5194|skrjabin-etuede-dis-moll-op8|Etüde in dis-Moll (op. 8 Nr. 12)|Alexander Skrjabin|K|6|150|scriabin etude d sharp minor patetico op 8 nr 12
+5341|skrjabin-etuede-cis-moll-op42|Etüde in cis-Moll (op. 42 Nr. 5)|Alexander Skrjabin|K|6|126|scriabin etude c sharp minor affanato op 42 nr 5
+m475-11|mussorgsky-promenade|Bilder einer Ausstellung: Promenade|Modest Mussorgsky|K|5|100|pictures at an exhibition b-dur b flat major
+n:muss-gnomus|mussorgsky-gnomus|Bilder einer Ausstellung: Gnomus|Modest Mussorgsky|K|6|112|pictures at an exhibition zwerg gnome es-moll
+m475-10|mussorgsky-das-alte-schloss|Bilder einer Ausstellung: Das alte Schloss|Modest Mussorgsky|K|5|78|pictures at an exhibition il vecchio castello the old castle gis-moll g sharp minor
+m475-9|mussorgsky-tuilerien|Bilder einer Ausstellung: Tuilerien|Modest Mussorgsky|K|6|112|pictures at an exhibition tuileries spielende kinder h-dur b major
+m475-12|mussorgsky-bydlo|Bilder einer Ausstellung: Bydło|Modest Mussorgsky|K|5|50|pictures at an exhibition bydlo ochsenkarren ox-cart gis-moll g sharp minor
+n:muss-kuechlein|mussorgsky-ballett-der-kuechlein|Bilder einer Ausstellung: Ballett der Küchlein in ihren Eierschalen|Modest Mussorgsky|K|6|184|pictures at an exhibition ballet of the unhatched chicks f-dur f major
+m475-3|mussorgsky-goldenberg-und-schmuyle|Bilder einer Ausstellung: Samuel Goldenberg und Schmuÿle|Modest Mussorgsky|K|6|54|pictures at an exhibition schmuyle b-moll b flat minor
+m475-2|mussorgsky-marktplatz-von-limoges|Bilder einer Ausstellung: Der Marktplatz von Limoges|Modest Mussorgsky|K|6|112|pictures at an exhibition the market place at limoges es-dur e flat major
+n:muss-katakomben|mussorgsky-katakomben|Bilder einer Ausstellung: Katakomben|Modest Mussorgsky|K|5|66|pictures at an exhibition catacombs catacombae cum mortuis in lingua mortua h-moll b minor
+m475-6|mussorgsky-huette-der-baba-jaga|Bilder einer Ausstellung: Die Hütte der Baba-Jaga|Modest Mussorgsky|K|6|152|pictures at an exhibition baba yaga the hut on fowl's legs hexe
+m475-5|mussorgsky-das-grosse-tor-von-kiew|Bilder einer Ausstellung: Das große Tor von Kiew|Modest Mussorgsky|K|6|152|pictures at an exhibition the great gate of kiev es-dur e flat major
+n:alb-se5|albeniz-asturias|Asturias (Leyenda, op. 47 Nr. 5)|Isaac Albéniz|K|6|126|suite española espanola g-moll g minor gitarre op 47 nr 5
+6258|albeniz-sevilla|Sevilla (op. 47 Nr. 3)|Isaac Albéniz|K|6|104|sevillanas suite española espanola g-dur g major op 47 nr 3
+6256|albeniz-granada|Granada (op. 47 Nr. 1)|Isaac Albéniz|K|5|66|serenata suite española espanola f-dur f major op 47 nr 1
+6251|albeniz-tango|Tango in D-Dur (op. 165 Nr. 2)|Isaac Albéniz|K|4|60|tango d major españa espana op 165 nr 2
+6374|granados-oriental|Oriental (Spanischer Tanz Nr. 2)|Enrique Granados|K|5|105|danzas españolas spanish dance no 2 c-moll c minor
+6281|borodin-im-kloster|Im Kloster (Petite Suite Nr. 1)|Alexander Borodin|K|5|80|au couvent in the monastery kleine suite cis-moll c sharp minor glocken
+n:islamei|balakirew-islamey|Islamey (Orientalische Fantasie)|Mili Balakirew|K|6|120|islamei balakirev oriental fantasy b-moll b flat minor schwerstes klavierstück most difficult
+5145|glinka-balakirew-die-lerche|Die Lerche (Bearbeitung: Balakirew)|Michail Glinka|K|6|66|the lark l'alouette mily balakirev b-moll b flat minor
+n:fruehlingsrauschen|sinding-fruehlingsrauschen|Frühlingsrauschen (op. 32 Nr. 3)|Christian Sinding|K|6|88|rustle of spring des-dur d flat major op 32 nr 3
+# Ragtime, Tänze und Schlager
+5627|maple-leaf-rag|Maple Leaf Rag|Scott Joplin|G|5|92|ragtime 1899 as-dur klassiker könig des ragtime
+5751|the-easy-winners|The Easy Winners|Scott Joplin|G|5|84|ragtime two step 1901 as-dur der clou the sting film
+6065|elite-syncopations|Elite Syncopations|Scott Joplin|G|5|84|ragtime 1902 f-dur ballett macmillan
+6119|pine-apple-rag|Pine Apple Rag|Scott Joplin|G|5|88|pineapple rag ragtime 1908 b-dur ananas der clou the sting film
+5789|bethena|Bethena, Konzertwalzer|Scott Joplin|G|5|120|bethena a concert waltz ragtime walzer 1905 g-dur benjamin button film
+m441|magnetic-rag|Magnetic Rag|Scott Joplin|G|5|92|ragtime 1914 b-dur letzter rag
+5748|peacherine-rag|Peacherine Rag|Scott Joplin|G|5|88|ragtime 1901 as-dur
+n:joplin-cascades|the-cascades|The Cascades|Scott Joplin|G|6|84|cascades rag ragtime 1904 c-dur weltausstellung st. louis wasserspiele oktaven
+5806|solace-joplin|Solace (vollständig)|Scott Joplin|G|4|72|solace a mexican serenade habanera tango 1909 der clou the sting film
+n:joplin-gladiolus-rag|gladiolus-rag|Gladiolus Rag|Scott Joplin|G|5|80|ragtime 1907 as-dur der clou the sting film
+n:joplin-heliotrope-bouquet|heliotrope-bouquet|Heliotrope Bouquet|Scott Joplin, Louis Chauvin|G|5|76|ragtime slow drag two step 1907 g-dur chauvin
+n:joplin-fig-leaf-rag|fig-leaf-rag|Fig Leaf Rag|Scott Joplin|G|6|80|ragtime 1908 es-dur feigenblatt
+n:joplin-euphonic-sounds|euphonic-sounds|Euphonic Sounds|Scott Joplin|G|6|76|ragtime 1909 b-dur syncopated novelty
+n:joplin-paragon-rag|paragon-rag|Paragon Rag|Scott Joplin|G|5|80|ragtime 1909 g-dur
+n:joplin-new-rag|scott-joplins-new-rag|Scott Joplin’s New Rag|Scott Joplin|G|6|96|ragtime 1912 c-dur
+n:joplin-ragtime-dance|the-ragtime-dance|The Ragtime Dance|Scott Joplin|G|5|88|ragtime 1906 b-dur stop time two step stampfen der clou the sting film
+5740|search-light-rag|Search-Light Rag|Scott Joplin|G|5|84|searchlight rag ragtime 1907 b-dur scheinwerfer
+5750|original-rags|Original Rags|Scott Joplin|G|5|84|ragtime 1899 g-dur
+5790|sun-flower-slow-drag|Sun Flower Slow Drag|Scott Joplin, Scott Hayden|G|5|76|sunflower slow drag ragtime 1901 hayden sonnenblume
+n:weeping-willow|weeping-willow|Weeping Willow|Scott Joplin|G|5|88|weeping willow rag ragtime 1903 g-dur trauerweide
+n:krell-mississippi-rag|the-mississippi-rag|The Mississippi Rag|William Krell|G|4|92|mississippi rag ragtime 1897 erster rag cakewalk
+5785|the-harlem-rag|The Harlem Rag|Tom Turpin|G|5|92|harlem rag ragtime 1897 turpin
+5757|the-st-louis-rag|The St. Louis Rag|Tom Turpin|G|5|92|saint louis rag ragtime 1903 turpin
+1066|frog-legs-rag|Frog Legs Rag|James Scott|G|5|88|ragtime 1906 des-dur froschschenkel scott
+550|dill-pickles|Dill Pickles|Charles L. Johnson|G|5|100|dill pickles rag two step ragtime 1906 essiggurken saure gurken
+2716|castle-house-rag|Castle House Rag|James Reese Europe|G|5|184|ragtime foxtrott 1914 castle früher jazz
+n:morton-new-orleans-blues|new-orleans-blues|New Orleans Blues|Jelly Roll Morton|G|5|120|jazz blues 1925 b-dur jelly roll früher jazz habanera
+n:gershwin-prelude-1|prelude-1-gershwin|Prelude Nr. 1 in B-Dur (Three Preludes)|George Gershwin|K|6|100|gershwin präludium jazz 1927 allegro ben ritmato e deciso drei preludes
+n:gershwin-prelude-2|prelude-2-gershwin|Prelude Nr. 2 in cis-Moll (Three Preludes)|George Gershwin|K|5|80|gershwin präludium jazz blues 1927 andante con moto drei preludes
+n:gershwin-prelude-3|prelude-3-gershwin|Prelude Nr. 3 in es-Moll (Three Preludes)|George Gershwin|K|6|116|gershwin präludium jazz 1927 allegro ben ritmato e deciso drei preludes
+5854|the-liberty-bell|The Liberty Bell|John Philip Sousa|G|5|180|liberty bell marsch march 1893 monty python flying circus freiheitsglocke
+6031|the-washington-post|The Washington Post|John Philip Sousa|G|5|180|washington post marsch march 1889 twostep zeitung
+5852|the-gladiator|The Gladiator|John Philip Sousa|G|5|220|gladiator marsch march 1886
+m600|el-capitan|El Capitan|John Philip Sousa|G|5|180|el capitan marsch march 1896 operette
+5843|unter-donner-und-blitz|Unter Donner und Blitz (op. 324)|Johann Strauss (Sohn)|G|5|150|thunder and lightning polka schnell strauss donner blitz neujahrskonzert wien ball
+n:05ab2b3304e990|gebet-einer-jungfrau|Gebet einer Jungfrau (op. 4)|Tekla Bądarzewska|K|4|76|la prière d'une vierge the maiden's prayer badarzewska es-dur salon müllauto taiwan
+n:a3616e06b80b78|das-erwachen-des-loewen|Das Erwachen des Löwen (op. 115)|Anton de Kontski|K|6|104|le réveil du lion awakening of the lion katski kątski caprice héroïque salon des-dur
+3061|gottschalk-walzer|Gottschalk-Walzer (op. 1)|Teresa Carreño|K|5|180|gottschalk waltz carreno venezuela 1863 walzer salon
+2536|grande-polka-de-concert|Grande Polka de Concert (op. 1)|Homer N. Bartlett|K|6|112|konzertpolka bartlett salon virtuos polka
+5294|salut-damour|Salut d’amour (op. 12)|Edward Elgar|K|4|76|liebesgruß love's greeting elgar e-dur hochzeit
+5374|chopsticks-walzer|Chopsticks (The Celebrated Chop Waltz)|Euphemia Allen|G|2|160|chop waltz arthur de lulli walzer c-dur esstäbchen flohwalzer koteletten
+m635|carmen-vorspiel|Carmen: Vorspiel|Georges Bizet|K|5|116|carmen prelude ouvertüre overture torero toreador oper a-dur
+5858|carmen-zwischenspiel-2-akt|Carmen: Zwischenspiel zum 2. Akt|Georges Bizet|K|3|92|carmen entr'acte les dragons d'alcala dragoner oper g-moll suite
+6023|la-traviata-vorspiel|La Traviata: Vorspiel|Giuseppe Verdi|K|3|66|la traviata preludio prelude ouvertüre oper violetta e-dur
+6025|la-traviata-brindisi|La Traviata: Brindisi (vollständig)|Giuseppe Verdi|K|4|104|libiamo ne' lieti calici trinklied oper traviata drinking song duett chor
+m1218|la-traviata-sempre-libera|La Traviata: Ah fors’è lui und Sempre libera|Giuseppe Verdi|K|5|100|arie der violetta oper traviata e strano sempre libera follie
+6061|la-traviata-addio-del-passato|La Traviata: Addio del passato|Giuseppe Verdi|K|4|76|arie violetta oper traviata lebewohl teneste la promessa
+6059|la-traviata-stierkaempferchor|La Traviata: Stierkämpferchor|Giuseppe Verdi|K|4|138|di madride noi siam mattadori matadore chor oper traviata
+2593|elsas-brautgang-liszt|Elsas Brautgang aus „Lohengrin“ (Bearbeitung: Liszt)|Richard Wagner|K|5|60|elsa's bridal procession elsas zug zum münster oper wagner liszt s445
+3801|trauermarsch-goetterdaemmerung|Trauermarsch aus „Götterdämmerung“ (Bearbeitung: Busoni)|Richard Wagner|K|6|48|siegfrieds trauermarsch siegfried's funeral march ring des nibelungen oper wagner busoni excalibur
+966|isoldes-liebestod|Isoldes Liebestod aus „Tristan und Isolde“ (Bearbeitung: Winkler)|Richard Wagner|K|6|66|liebestod verklärung transfiguration mild und leise oper wagner tristan
+4231|god-save-the-queen-liszt|God Save the Queen (Konzertparaphrase, S. 235)|Franz Liszt|K|6|100|god save the king englische nationalhymne national anthem heil dir im siegerkranz liszt paraphrase
+1468|beethoven-6-sinfonie-gewitter-liszt|Sinfonie Nr. 6 „Pastorale“, 4. Satz: Gewitter, Sturm (Bearbeitung: Liszt)|Ludwig van Beethoven|K|6|160|pastoral symphony storm thunderstorm op 68 f-moll symphonie liszt
+5050|pathetique-finale-tschaikowsky|Sinfonie Nr. 6 „Pathétique“, 4. Satz: Finale (Bearbeitung: Pachulski)|Pjotr Iljitsch Tschaikowsky|K|5|56|pathetique symphony op 74 h-moll adagio lamentoso symphonie tchaikovsky
+1840|bach-busoni-nun-freut-euch|„Nun freut euch, lieben Christen g’mein“ (BWV 734, Bearbeitung: Busoni)|Johann Sebastian Bach|K|6|104|bach busoni choralvorspiel rejoice beloved christians g-dur
+3124|fuge-g-moll-bwv-542-liszt|Fuge in g-Moll (BWV 542, Bearbeitung: Liszt)|Johann Sebastian Bach|K|6|84|bach liszt great fugue große fuge orgel fantasie und fuge
+# Neue freie Musik
+n:name-of-snow|the-name-of-snow|The Name of Snow|Katherine Eaton|P|4|110|der name des schnees, modern, ruhig, filmmusik, winter, neoklassik, es-dur
+n:mccarty-prelude|prelude-in-e-dur-mccarty|Prelude in E-Dur (2006)|Patrick McCarty|P|4|72|präludium, prelude in e major, barock klingend, fließend, modern, 2006
+n:honky-tonk-villain|honky-tonk-villain|Honky-Tonk Villain (Klavierfassung)|Tanner Helland|P|4|120|schurke, stummfilm, western, saloon, spielmusik, witzig, schnell, c-moll
+n:leaving-millie|leaving-millie|Leaving Millie (Klavierfassung)|Tanner Helland|P|3|108|abschied, walzer, filmmusik, melancholisch, ballade, a-moll
+n:nevermore|nevermore|Nevermore (Klavierfassung)|Tanner Helland|P|3|88|nimmermehr, spielmusik, geheimnisvoll, traurig, arpeggio, d-moll
+n:hidden-tears|hidden-tears|Hidden Tears (Klavierfassung)|Tanner Helland|P|3|94|verborgene tränen, filmmusik, traurig, akkorde, chor, d-moll
+n:home|home-helland|Home (Klavierfassung)|Tanner Helland|P|3|82|zuhause, heimat, ruhig, filmmusik, warm, fis-dur, schwarze tasten
+n:destiny|destiny-helland|Destiny (Klavierfassung)|Tanner Helland|P|2|78|schicksal, ballade, filmmusik, ruhig, a-moll
+5820|enchanted-island|Enchanted Island|Stephen C. Doonan|P|5|150|verzauberte insel, jazz, latin, walzer, ostinato, 1976, große akkorde
+5886|a-childs-wish|A Child’s Wish|Grigor Iliev|P|4|81|wunsch eines kindes, a childs wish, ruhig, romantisch, wiegend, e-moll
+5974|miniature-nr-2-sidwell|Miniature Nr. 2|Andrew Sidwell|P|4|60|miniatur, modern, jazzig, zart, kurz, d-dur
+6041|toccatina-brown|Toccatina|Chris Brown|P|3|108|toccata, minimalistisch, moderne klassik, ostinato, fließend
+2096|lost-stark|Lost|Dennis Stark|P|3|80|verloren, ruhig, traurig, modern, filmmusik, g-moll
+619|prelude-in-e-moll-reich|Prélude in e-Moll|Patrice Reich|P|4|90|prelude in e minor, präludium, neoklassik, lyrisch
+3075|prelude-nr-2-reich|Prélude Nr. 2|Patrice Reich|P|5|90|prelude 2, präludium, jazz, reiche akkorde, impressionistisch
+5392|pop-etude-nr-2|Pop Etude Nr. 2 (op. 3 Nr. 2)|Phalla Phoap|P|3|85|pop-etüde, modern, ballade, begleitmuster, synkopen, d-moll
+2069|left-behind|Left Behind|Ragdoll X|P|4|70|zurückgelassen, ballade, spielmusik, gefühlvoll, fis-moll
+2344|jazz-piece-one-in-c|Jazz Piece One in C|Mark Thalacker|P|3|90|jazz, blues, swing, blue notes, c-dur
+3470|the-bells-seem-to-say-to-me|The Bells Seem to Say to Me|Matthew Farnsworth|P|5|100|glocken, modern, schwungvoll, klangvoll, d-dur
+3777|first-snow|First Snow|Dang Tung Long|P|2|90|erster schnee, winter, ruhig, einfach, modern, c-dur
+1121|autumn-sonata|Autumn Sonata|Oka Adimchi Sylvester|P|3|80|herbstsonate, herbst, ruhig, dreivierteltakt, romantisch
+409|poignant-emptiness|Poignant Emptiness|Anshari H|P|4|71|untitled piece 2, leere, langsam, ballade, modern, gefühlvoll
+4549|waltz-in-a-minor-huerta|Walzer in a-Moll (Huerta)|Isaac Marquez Huerta|P|3|90|waltz in a minor, vals, romantisch, leicht
+4487|lied-ohne-worte-keller|Lied ohne Worte in d-Moll|Dávid Keller|P|4|53|lieder ohne worte, songs without words, romantisch, langsam, lento
+3362|italska|Italská|Martin Výtisk|P|4|60|die italienische, italian, romantisch, warm, arpeggio, c-dur
+1427|rain-dance|Rain Dance|Patrichi Ștefan|P|3|110|regentanz, regen, modern, filmmusik, es-moll
+1588|memories-perkins|Memories|Rachael Perkins|P|4|100|erinnerungen, for grandad, für großvater, modern, gefühlvoll, ais-moll
+250|solar|Solar|David Caetano|P|5|71|sonne, modern, treibend, spielmusik, e-moll
+4729|rondo-in-as-dur-ploskonka|Rondo in As-Dur|Thomas Ploskonka|P|4|90|rondo in ab, klassisch, heiter
+1778|sunset-in-d-major|Sunset in D Major|A. J. Johnson|P|4|80|sonnenuntergang, ruhig, modern, filmmusik, d-dur
+2101|fragile-schmitt|Fragile|Alexander Schmitt|P|3|108|zerbrechlich, ruhig, modern, neoklassik, d-moll
+1294|summer-night-in-california-hills|Summer Night in California Hills|A. Kratimenos|P|4|60|sommernacht, kalifornien, träumerisch, langsam, arpeggio, c-dur
+3463|a-new-life-begins|A New Life Begins|Danyel Hauser|P|4|70|ein neues leben beginnt, hoffnungsvoll, modern, filmmusik, b-dur
+2810|the-end-long|The End|Dang Tung Long|P|2|140|das ende, ruhig, einfach, modern, d-dur
+3914|balade-du-printemps|Balade du printemps|Emma Casares|P|3|100|frühlingsspaziergang, frühling, ballade, französisch, e-moll
+3051|nocturne-in-es-dur-zhang|Nocturne in Es-Dur „Le Voyage dans la Lune“ (op. 20)|Peter Zhang|P|5|55|reise zum mond, notturno, nachtstück, romantisch, oktaven
+1673|an-ode-to-the-frozen-kiwi|An Ode to the Frozen Kiwi|Oliver Smith|P|3|114|ode an die gefrorene kiwi, jazz, popballade, aaba, a-moll
+4310|tretakt|Tretakt|Aksel Evensen|P|3|140|norwegisch, jazzig, tanz, a-moll
+1155|over-het-gebergte|Over het gebergte|Finn Bernaerdt|P|3|50|über das gebirge, song 1, niederländisch, ruhig, modern, c-moll
+2826|winter-melancholy|Winter Melancholy|T. K. Ambrose|P|4|85|wintermelancholie, winter, sonatensatz, klassisch, traurig, fis-moll
+914|geluksalig|Geluksalig|Tirzah Baluch|P|6|60|glückselig, blissful happiness, romantisch, vollgriffig, as-dur
+# Weitere
+6362|clair-de-lune|Clair de lune (Suite bergamasque)|Claude Debussy|K|5|66|clair de lune mondschein mondlicht suite bergamasque des-dur träumerisch filmmusik twilight ocean's eleven
+m1888|bergkoenig-original|In der Halle des Bergkönigs (Original)|Edvard Grieg|K|5|138|peer gynt bergkönig hall of the mountain king op. 46 nr. 4 h-moll
+6456|rachmaninow-prelude-g-moll|Prélude in g-Moll op. 23 Nr. 5|Sergei Rachmaninow|K|6|108|alla marcia prelude g minor marsch
+6343|fantaisie-impromptu|Fantaisie-Impromptu in cis-Moll (op. 66)|Frédéric Chopin|K|6|150|fantasie impromptu cis-moll c sharp minor virtuos
+6327|revolutionsetuede|Revolutionsetüde in c-Moll (op. 10 Nr. 12)|Frédéric Chopin|K|6|147|revolutionary etude c minor étude révolutionnaire virtuos

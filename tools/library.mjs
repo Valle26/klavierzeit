@@ -1,21 +1,26 @@
 // Notenbibliothek bauen: ausgewählte freie Stücke → songs/lib-*.json, songs/library-index.json, songs/LIBRARY-CREDITS.md
 //
-//   node --no-warnings tools/library.mjs <quelle> <xmldom> [--check]
+//   node --no-warnings tools/library.mjs <quelle> <xmldom> <midi> [--check]
 //
 // <quelle>: Ordner mit index.sqlite und mxl-000.zip aus https://github.com/mkanada/partituras-livres (Release dados-v4)
 // <xmldom>: Ordner des npm-Pakets @xmldom/xmldom (nur zum Bauen nötig, die App nutzt den DOMParser des Browsers)
+// <midi>:   Ordner mit mid-000.zip (aus derselben Sammlung), mutneu.json und mid/m<Nr>.mid: Stücke des Mutopia Project,
+//           die in der Sammlung fehlen, mit LilyPond aus den dortigen .ly-Dateien in MIDI umgewandelt
+// tools/noten/: weitere freie MIDI-Dateien (n:Name), Herkunft in quellen.json
 // --check:  nur prüfen und berichten, nichts schreiben
+// --neu:    nur Stücke bauen, die es in songs/ noch nicht gibt; die übrigen von dort übernehmen (nach Änderungen am Umwandler ohne --neu)
 // Danach `node tools/songs.mjs` laufen lassen: das hängt library-index.json an index.json an.
-import { readFileSync, writeFileSync, readdirSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { parseMusicXML, readMxl, applyFingering, checkSong, difficulty, spellIn } from '../js/import.js';
-import { pack, preview } from '../js/music.js';
+import { pack, unpack, preview } from '../js/music.js';
+import { fromMidi, twoHands, evenBars } from './midi.mjs';
 import { korrigiere, WEG, STUFE, SUCHE } from './korrektur.mjs';
 
 const SONGS = new URL('../songs/', import.meta.url);
-const CAT = { K: 'Klassik', V: 'Volkslied', W: 'Weihnachten', G: 'Welt', Z: 'Kinderlied' };
+const CAT = { K: 'Klassik', V: 'Volkslied', W: 'Weihnachten', G: 'Welt', Z: 'Kinderlied', P: 'Pop' };
 const WHO = {
   bach: 'Johann Sebastian Bach', amb: 'Notenbüchlein für Anna Magdalena Bach', petz: 'Christian Petzold', cpe: 'Carl Philipp Emanuel Bach', krie: 'Johann Krieger', viv: 'Antonio Vivaldi',
   haen: 'Georg Friedrich Händel', tele: 'Georg Philipp Telemann', rame: 'Jean-Philippe Rameau', scar: 'Domenico Scarlatti', lull: 'Jean-Baptiste Lully', lmoz: 'Leopold Mozart', nlm: 'Notenbuch für Wolfgang',
@@ -234,21 +239,28 @@ const PIECES = (`
 4939|il-est-ne|Il est né, le divin enfant|trad|W|3|108|frankreich noël
 2720|lulajze-jezuniu|Lulajże, Jezuniu|trad|W|2|88|polen wiegenlied kolęda
 4044|herbei-o-ihr-glaeubigen|Herbei, o ihr Gläubigen|John Francis Wade|W|2|100|adeste fideles o come all ye faithful
-`.trim() + '\n' + readFileSync(new URL('bibliothek.txt', import.meta.url), 'utf8').trim()).split('\n').filter((l) => l && !l.startsWith('#')).map((l) => { const [id, slug, title, who, cat, level, bpm, search] = l.split('|'); return { id: +id, slug, title, composer: WHO[who] || who, category: CAT[cat], level: +level, bpm: +bpm, search }; });
+`.trim() + '\n' + readFileSync(new URL('bibliothek.txt', import.meta.url), 'utf8').trim()).split('\n').filter((l) => l && !l.startsWith('#')).map((l) => { const [id, slug, title, who, cat, level, bpm, search] = l.split('|'); return { id: /^(m|n:)/.test(id) ? id : +id, slug, title, composer: WHO[who] || who, category: CAT[cat], level: +level, bpm: +bpm, search }; });
 
 // Vorlagen ohne (oder mit falschem) Vorzeichen am Zeilenanfang: [Quinten, Moll]
 const KEY = { 765: [1, false], 3016: [1, false], 4458: [2, true], 4680: [1, true] };
 
+// Angaben für Vorlagen im MIDI-Format, siehe fromMidi in tools/midi.mjs
+const MIDI = {};
+
 const LICENCE = {
   'cc-zero': ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/'], publicdomain: ['gemeinfrei', 'https://creativecommons.org/publicdomain/mark/1.0/'],
   'cc-by-2.5': ['CC BY 2.5', 'https://creativecommons.org/licenses/by/2.5/'], 'cc-by-3.0': ['CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'], 'cc-by-4.0': ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'],
+  'cc-by-sa-3.0-de': ['CC BY-SA 3.0 DE', 'https://creativecommons.org/licenses/by-sa/3.0/de/'],
   'cc-by-sa-2.5': ['CC BY-SA 2.5', 'https://creativecommons.org/licenses/by-sa/2.5/'], 'cc-by-sa-3.0': ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'], 'cc-by-sa-4.0': ['CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'],
 };
+const SETTER = { 5886: 'Grigor Iliev', 5833: 'Carl Bolstad' }; // in der Sammlung nicht genannt
 function creditFor(w) {
   const lic = LICENCE[w.license]; if (!lic) throw new Error('Lizenz unbekannt: ' + w.license);
+  if (w.von) return { credit: w.fassung ? `Musik: ${w.von}, ${lic[0]}, ${w.fassung}` : `Notensatz: ${w.von}, ${lic[0]}, angepasst`, by: w.von, url: w.url, lic };
   if (w.source === 'PDMX') return { credit: `Notensatz: PDMX/MuseScore, ${lic[0]}`, by: 'PDMX/MuseScore', url: w.source_url || '', lic };
+  if (/piano-midi/i.test(w.source)) return { credit: `Notensatz: Bernd Krueger, piano-midi.de, ${lic[0]}, angepasst`, by: 'Bernd Krueger, piano-midi.de', url: 'http://www.piano-midi.de/', lic };
   if (w.source !== 'Mutopia Project') throw new Error('Quelle nicht vorgesehen: ' + w.source);
-  const by = /by (.+?), published in the Mutopia Project/.exec(w.attribution || '')?.[1], nr = /piece (\d+)/.exec(w.attribution || '')?.[1];
+  const by = SETTER[w.id] || /by (.+?), published in the Mutopia Project/.exec(w.attribution || '')?.[1], nr = /piece (\d+)/.exec(w.attribution || '')?.[1];
   if (!by || !nr) throw new Error('Notensetzer fehlt: ' + w.attribution);
   return { credit: `Notensatz: ${by}, Mutopia Project Nr. ${nr}, ${lic[0]}, angepasst`, by, url: `https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=${nr}`, lic };
 }
@@ -281,33 +293,39 @@ function respell(notes, bars, keys, fifths) {
   return k;
 }
 
-const [src, dom, flag] = process.argv.slice(2);
-if (!src || !dom) { console.error('Aufruf: node --no-warnings tools/library.mjs <quelle> <xmldom> [--check]'); process.exit(2); }
+const [src, dom, mids, flag] = process.argv.slice(2);
+if (!src || !dom || !mids) { console.error('Aufruf: node --no-warnings tools/library.mjs <quelle> <xmldom> <midi> [--check]'); process.exit(2); }
 const { DOMParser: Base } = createRequire(import.meta.url)(resolve(dom));
 class DOMParser extends Base { constructor() { super({ onError() {} }); } }
 const db = new DatabaseSync(join(src, 'index.sqlite'), { readOnly: true }), zip = readFileSync(join(src, 'mxl-000.zip'));
-const get = db.prepare('select * from works where id=?');
+const read = db.prepare('select * from works where id=?'), midi = readFileSync(join(mids, 'mid-000.zip')), more = new Map(JSON.parse(readFileSync(join(mids, 'mutneu.json'))).map((o) => [o.k, o]));
+const NOTEN = new URL('noten/', import.meta.url), own = JSON.parse(readFileSync(new URL('quellen.json', NOTEN)));
+const get = (id) => { const n = typeof id === 'string' && id.startsWith('n:') && own[id.slice(2)]; if (n) return { id, source: 'eigene Datei', license: n.lizenz, ...n }; const o = more.get(id); return o ? { id, source: 'Mutopia Project', license: o.lizenz.toLowerCase().replace(/^cc0.*/, 'cc-zero').replace(/^public domain$/, 'publicdomain'), attribution: `by ${o.von}, published in the Mutopia Project, piece ${o.nr}` } : read.get(id); };
+const isMidi = (w) => !w.datei && typeof w.id === 'string' || /piano-midi/i.test(w.source);
 
 const done = [], bad = [], hints = [], seen = new Set();
 for (const p of PIECES) {
   if (WEG.includes(p.slug)) continue; if (STUFE[p.slug]) p.level = STUFE[p.slug]; if (SUCHE[p.slug]) p.search = SUCHE[p.slug];
   try {
     if (seen.has(p.slug) || seen.has(p.id)) throw new Error('doppelt in der Liste'); seen.add(p.slug); seen.add(p.id);
-    const w = get.get(p.id); if (!w) throw new Error('nicht in der Datenbank');
-    const c = creditFor(w), report = [];
-    const xml = await readMxl(new Uint8Array(zip.subarray(w.mxl_off, w.mxl_off + w.mxl_len)));
-    const raw = parseMusicXML(xml, { DOMParser, report, repeats: 'once', id: 'lib-' + p.slug, fingers: false });
-    const { bars, sections, notes, times, keys } = raw; share(notes);
+    const w = get(p.id); if (!w) throw new Error('nicht in der Datenbank');
+    const c = creditFor(w), report = [], old = new URL(`lib-${p.slug}.json`, SONGS);
+    if (flag === '--neu' && existsSync(old)) { const song = { ...unpack(JSON.parse(readFileSync(old))), title: p.title, composer: p.composer, category: p.category, level: p.level, bpm: p.bpm, search: p.search }; done.push({ p, w, c, song, x: 0 }); continue; }
+    const raw = isMidi(w) ? fromMidi(typeof w.id === 'string' ? readFileSync(w.von ? new URL(w.id.slice(2) + '.mid', NOTEN) : join(mids, 'mid', w.id + '.mid')) : midi.subarray(w.mid_off, w.mid_off + w.mid_len), { report, ...MIDI[p.id] })
+      : parseMusicXML(await readMxl(new Uint8Array(w.datei ? readFileSync(new URL(w.datei, NOTEN)) : zip.subarray(w.mxl_off, w.mxl_off + w.mxl_len))), { DOMParser, report, repeats: 'once', id: 'lib-' + p.slug, fingers: false });
+    const odd0 = report.filter((x) => /^Takt \d+ ist zu lang/.test(x)), long = raw.times?.some(([, n, d]) => n * 4 / d > 6.5); const tiny = report.filter((x) => { const q = /^Takt \d+ war zu kurz \(([\d.]+) statt ([\d.]+)\)/.exec(x); return q && q[2] - q[1] < 0.02; }); for (const x of tiny) report.splice(report.indexOf(x), 1);
+    if (odd0.length || long) { evenBars(raw); hints.push(`${p.id} ${p.title}: Takte geglättet ${odd0.slice(0, 3).join(' ')}`); for (const x of odd0) report.splice(report.indexOf(x), 1); }
+    const { bars, sections, notes, times, keys, tempi } = raw; share(notes); twoHands(notes);
     const mode = /-(Dur|Moll)\b/.exec(p.title)?.[1], minor = KEY[p.id]?.[1] ?? (mode ? mode === 'Moll' : raw.minor);
     for (const n of notes) delete n.w; // Liedtexte der Vorlagen sind ungeprüft
-    const song = { id: 'lib-' + p.slug, title: p.title, composer: p.composer, category: p.category, level: p.level, fifths: KEY[p.id]?.[0] ?? raw.fifths, minor, time: raw.time, pickup: raw.pickup, bpm: p.bpm, length: raw.length, credit: c.credit, search: p.search, bars, ...(times?.length ? { times } : {}), ...(keys?.length ? { keys } : {}), sections, notes };
+    const song = { id: 'lib-' + p.slug, title: p.title, composer: p.composer, category: p.category, level: p.level, fifths: KEY[p.id]?.[0] ?? raw.fifths, minor, time: raw.time, pickup: raw.pickup, bpm: p.bpm, length: raw.length, credit: c.credit, search: p.search, bars, ...(times?.length ? { times } : {}), ...(keys?.length ? { keys } : {}), ...(tempi ? { tempi } : {}), sections, notes };
     const re = respell(notes, bars, keys, song.fifths); if (re) hints.push(`${p.id} ${p.title}: ${re} Töne neu benannt`);
     applyFingering(song); korrigiere(song);
     const err = checkSong(song);
-    if (bars.length > 200) err.push(`${bars.length} Takte`);
+    if (bars.length > 800) err.push(`${bars.length} Takte`);
     const odd = report.filter((x) => /^Takt \d+ (ist zu lang|war zu kurz)/.test(x)); if (odd.some((x) => /zu lang/.test(x)) || odd.length > 2) err.push(odd.slice(0, 3).join(' ')); else if (odd.length) hints.push(`${p.id} ${p.title}: ${odd.join(' ')}`);
     if (report.parts > 1) err.push(`${report.parts} Stimmen`);
-    if (notes.some((n) => !n.f)) err.push('Finger fehlen');
+    if (notes.some((n) => !n.f)) { const n = notes.find((n) => !n.f); err.push(`Finger fehlen, Takt ${bars.findLastIndex((b) => b <= n.t + 0.001) + 1}: ${notes.filter((o) => o.h === n.h && Math.abs(o.t - n.t) < 0.01).map((o) => o.s).join(' ')}`); };
     if (!notes.some((n) => n.h === 'r') || !notes.some((n) => n.h === 'l')) err.push('eine Hand leer');
     const wide = notes.filter((n) => notes.some((o) => o !== n && o.h === n.h && o.t === n.t && o.m - n.m > 16)).length; if (wide) hints.push(`${p.id} ${p.title}: ${wide}× weiter als eine Dezime`);
     if (err.length) throw new Error(err.slice(0, 4).join('; '));
@@ -319,7 +337,7 @@ const size = files.reduce((a, [, s]) => a + Buffer.byteLength(s), 0);
 if (flag === '--check') for (const { p, song, x } of done) console.log(`${String(p.id).padStart(5)} L${p.level} ~${x.toFixed(1)} ${String(song.bars.length).padStart(3)}T ${song.fifths}${song.minor ? 'm' : ''} ${song.time.join('/')} ${p.title} | ${p.composer} | ${song.sections.map((s) => s.bar1 - s.bar0).join(' ')}`);
 const count = (f) => Object.entries(done.reduce((a, d) => ((a[f(d.song)] = (a[f(d.song)] || 0) + 1), a), {})).map(([k, v]) => `${k}: ${v}`).join(', ');
 console.log(`${done.length} Stücke, ${(size / 1e6).toFixed(2)} MB\n${count((s) => s.category)}\nStufen ${count((s) => s.level)}`);
-if (hints.length && flag === '--check') console.log('Hinweise:\n  ' + hints.join('\n  '));
+if (hints.length && flag) console.log('Hinweise:\n  ' + hints.join('\n  '));
 if (bad.length) console.log('Nicht übernommen:\n  ' + bad.join('\n  '));
 if (flag !== '--check') {
   const keep = new Set(files.map(([f]) => f));
@@ -332,11 +350,12 @@ if (flag !== '--check') {
 Alle Stücke in \`songs/lib-*.json\` stammen aus der Sammlung [partituras-livres](https://github.com/mkanada/partituras-livres) (Release \`dados-v4\`). Darin enthalten:
 
 - **PDMX v9**: Long et al., „PDMX: A Large-Scale Public Domain MusicXML Dataset“, arXiv:2409.10831, Zenodo, DOI 10.5281/zenodo.15571083, CC BY 4.0. Die einzelnen Notensätze sind von den Hochladenden als CC0 oder gemeinfrei gekennzeichnet.
-- **Mutopia Project**: https://www.mutopiaproject.org, Notensetzer und Lizenz je Stück unten.
+- **Mutopia Project**: https://www.mutopiaproject.org, Notensetzer und Lizenz je Stück unten. Einige Stücke stammen direkt aus dem dortigen Bestand und wurden mit LilyPond in MIDI umgewandelt.
+- **piano-midi.de**: Bernd Krueger, http://www.piano-midi.de, CC BY-SA 3.0 DE.
 
 ## Was geändert wurde
 
-Die Vorlagen wurden mit \`tools/library.mjs\` umgewandelt: Titel und Tempo neu gesetzt, Fingersätze ergänzt, Lernabschnitte eingeteilt, Vorschlagsnoten und Liedtexte weggelassen. Wiederholungen stehen nur einmal in den Noten; ein „D.C. al Fine“ ist ausgeschrieben. „Nr.“ in der letzten Spalte ist die Nummer in \`index.sqlite\` der Sammlung.
+Die Vorlagen wurden mit \`tools/library.mjs\` umgewandelt: Titel und Tempo neu gesetzt, Fingersätze ergänzt, Notenwerte geglättet, Lernabschnitte eingeteilt, Vorschlagsnoten und Liedtexte weggelassen. Wiederholungen stehen nur einmal in den Noten; ein „D.C. al Fine“ ist ausgeschrieben. „Nr.“ in der letzten Spalte ist die Nummer in \`index.sqlite\` der Sammlung.
 
 Stücke unter CC BY und CC BY-SA sind also Bearbeitungen. Die umgewandelten Dateien der CC-BY-SA-Stücke stehen unter derselben Lizenz wie ihre Vorlage.
 

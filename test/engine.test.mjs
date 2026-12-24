@@ -312,3 +312,12 @@ test('Mikrofon überhört einen Akkordton: noch einmal angeschlagen geht es weit
   const t = createSession({ song: make([[0, 60], [0, 64], [1, 62]]), hands: 'r' }); now = 1000; t.start(now); for (let i = 0; i < 5; i++) { for (let j = 0; j < 50; j++) t.tick((now += 16)); t.noteOn(60, now, 'touch'); }
   assert.deepEqual(t.expected.map((e) => e.m), [64], 'auf dem Bildschirm wird genau gezählt');
 });
+
+test('Tempowechsel im Stück: langsame Einleitung, dann schnell', () => {
+  const song = make(Array.from({ length: 8 }, (_, i) => [i, 60 + i]), [], { bpm: 120, tempi: [[0, 0.5], [4, 1]] });
+  const s = createSession({ song, mode: 'listen', tempo: 1 }), at = []; let now = 0; s.start(now);
+  while (s.state !== 'done' && now < 20000) { now += 10; s.tick(now); for (const e of s.drain()) if (e.type === 'play') at.push([now, e.ms]); }
+  assert.equal(at.length, 8); const gap = (i) => at[i + 1][0] - at[i][0];
+  for (const i of [0, 1, 2]) assert.ok(Math.abs(gap(i) - 1000) < 60, `langsam ${gap(i)}`); for (const i of [4, 5, 6]) assert.ok(Math.abs(gap(i) - 500) < 40, `schnell ${gap(i)}`);
+  assert.equal(at[0][1], 1000); assert.equal(at[7][1], 500);
+});
