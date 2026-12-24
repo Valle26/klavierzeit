@@ -52,13 +52,13 @@ function start() {
   let exact = true; if (app.q.trim()) { const r = norm(app.q) ? search(all, app.q) : { list: [], exact: true }; list = r.list; exact = r.exact; }
   const el = $('#liste'), wishes = q ? findWishes(app.pop, app.q) : app.filter === 'Pop' ? app.pop : [];
   if (!list.length && !wishes.length) { el.className = ''; el.innerHTML = `<div class="none"><h2>Dazu habe ich noch keine Noten.</h2><p class="mute">Vielleicht steht es unter einem anderen Titel. Wenn du das Stück als MusicXML- oder MIDI-Datei hast, kannst du es importieren. Die App macht daraus einen Lernweg wie bei jedem anderen Lied.</p><button class="btn">${icon('plus')}Noten importieren</button></div>`; $('button', el).onclick = () => pick(); return; }
-  const lib = (s) => s.id.startsWith('lib-') ? 1 : 0, heads = !q && app.filter !== 'Eigene', FEW = 8;
+  const lib = (s) => s.id.startsWith('lib-') ? 1 : 0, pop = !q && app.filter === 'Pop', heads = !q && !pop && app.filter !== 'Eigene', FEW = 8; // Pop: oben die bekannten Songs, darunter die eigenen Stücke
   const card = (s) => `<button class="song" data-id="${esc(s.id)}"><span class="art">${known(melodyArt(s.preview), pct(s))}</span><b>${esc(s.title)}</b><span class="by">${esc(s.composer)}</span>${heads ? '' : `<span class="by">${LEVEL[s.level] || ''}</span>`}</button>`;
   // Nach Schwierigkeit gegliedert, Bekanntes zuerst. Lange Gruppen zeigen erst einen Anfang.
   const more = (k, n) => (app.open.has(k) ? '' : `<button class="mehr" data-mehr="${k}">Alle ${n} zeigen</button>`);
   const groups = heads ? LEVEL.map((name, l) => [name, l, list.filter((s) => s.level === l).sort((a, b) => (a.hit || 999) - (b.hit || 999) || lib(a) - lib(b))]).filter((g) => g[2].length) : [];
   const songsHtml = heads ? groups.map(([name, l, g]) => { const cut = app.filter !== 'Beliebt' && g.length > FEW + 4 && !app.open.has('' + l); return `<h2 class="stufe">${name}${cut ? more('' + l, g.length) : ''}</h2>` + (cut ? g.slice(0, FEW) : g).map(card).join(''); }).join('') : list.map(card).join('');
-  el.className = 'grid'; el.innerHTML = (exact || !list.length || wishes.length ? '' : '<p class="stufe mute">Meintest du das hier?</p>') + (exact || !wishes.length ? songsHtml : '') + wishRows(wishes, { q, open: app.open.has('pop') });
+  el.className = 'grid'; el.innerHTML = (exact || !list.length || wishes.length ? '' : '<p class="stufe mute">Meintest du das hier?</p>') + (pop ? wishRows(wishes, { q, open: app.open.has('pop') }) + '<h2 class="stufe">Gleich spielbar</h2>' + songsHtml : (exact || !wishes.length ? songsHtml : '') + wishRows(wishes, { q, open: app.open.has('pop') }));
 }
 $('#anspielen').onclick = () => go('anspielen');
 $('#heute').addEventListener('click', (e) => { const b = e.target.closest('.auch'); if (b) go('lied-' + b.dataset.id); });
