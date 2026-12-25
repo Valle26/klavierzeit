@@ -582,11 +582,12 @@ function build(song, { names = true, fingers = true }) {
   // Triolenziffern und -klammern
   for (const bar of perBar) for (const h of [0, 1]) drawTuplets(bar.st[h], out[h], h, rx, above, below, mark);
   // Fingersätze: rechte Hand über, linke Hand unter dem System
+  const fs = names ? FINGER_SIZE : 1.36, fw = names ? 0.45 : 0.78; // schmale Köpfe: Hals neben der Ziffer mitzählen
   if (fingers) for (const bar of perBar) for (const h of [0, 1]) for (const c of bar.cols) {
     const ks = c.st[h].filter((p) => p.notes && !p.cont).flatMap((p) => p.notes).filter((k) => k.n.f && !k.n.from).sort((a, b) => (h ? a.y - b.y : b.y - a.y));
     if (!ks.length) continue;
-    const x = c.x, cap = FINGER_SIZE * 0.72; let y = h ? Math.max(4.55, below(h, x - 0.45, x + 0.45) + 0.45) + cap : Math.min(-0.6, above(h, x - 0.45, x + 0.45) - 0.42);
-    for (const k of ks) { out[h].texts.push({ x, y, str: String(k.n.f), role: 'finger', n: k.n.i, t: c.st[h][0].t }); mark(h, x - 0.4, x + 0.4, y - cap, y); y += (h ? 1 : -1) * (cap + 0.32); }
+    const x = c.x, cap = fs * 0.72; let y = h ? Math.max(4.55, below(h, x - fw, x + fw) + 0.45) + cap : Math.min(-0.6, above(h, x - fw, x + fw) - 0.42);
+    for (const k of ks) { out[h].texts.push({ x, y, str: String(k.n.f), role: 'finger', n: k.n.i, t: c.st[h][0].t }); mark(h, x - 0.4, x + 0.4, y - cap, y); y += (h ? 1 : -1) * (cap + (names ? 0.32 : 0.2)); }
   }
   for (const o of ottavas) drawOttava(o, out[o.h], above, below, mark);
 
@@ -627,6 +628,6 @@ function build(song, { names = true, fingers = true }) {
   for (let i = 0; i < bins; i++) { top = Math.min(top, sky[0].up[i]); bottom = Math.max(bottom, bass + sky[1].dn[i]); }
   for (const k of ['heads', 'glyphs', 'lines', 'beams', 'curves', 'texts']) R[k].sort((a, b) => a.t - b.t);
   memo.set(song, { bass, clefs, bars });
-  return { width: X, bass, top: round(top - 0.1), bottom: round(bottom + 0.1), measures, anchors, ...R, headRx: rx, headRy: ry, clefs, lyricSize: LYRIC_SIZE, fingerSize: FINGER_SIZE, lyricY };
+  return { width: X, bass, top: round(top - 0.1), bottom: round(bottom + 0.1), measures, anchors, ...R, headRx: rx, headRy: ry, clefs, lyricSize: LYRIC_SIZE, fingerSize: names ? FINGER_SIZE : 1.36, lyricY };
 }
 const round = (x) => Math.round(x * 1e4) / 1e4;

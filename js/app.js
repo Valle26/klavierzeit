@@ -5,6 +5,7 @@ import { read, write, disk, drop, mergeProgress, connect, settings, saveSettings
 import { board, stageStep, finaleStep, BAND } from './spiel.js';
 import { $, $$, icon, esc, dialog, closeDialog, seg, onSeg } from './ui.js';
 import { openPractice, leavePractice } from './practice.js';
+import { createSheet, blattStep } from './blatt.js';
 import { openTry, leaveTry } from './anspielen.js';
 import { openTour, leaveTour, tourAtStart } from './rundgang.js';
 import { tips, closeTips, known as knownTips, freshTips } from './tipps.js';
@@ -96,35 +97,37 @@ async function lied(id) {
   const lo = Math.min(...tones.map((n) => n.m)), hi = Math.max(...tones.map((n) => n.m));
   const art = (x) => { const p = tones.filter((n) => n.t >= x.from - 0.01 && n.t < x.to - 0.01).map((n) => [n.t, n.d, n.m]); if (!p.length) return melodyArt([]); const mid = (lo + hi) / 2, sp = Math.max(hi - lo, 7), th = 7; return `<svg viewBox="0 0 200 128" preserveAspectRatio="none" aria-hidden="true">${p.map(([t, d, m]) => { const a = 12 + (t - x.from) / (x.to - x.from) * 176, w = Math.max(5, d / (x.to - x.from) * 176 - 2.5); return `<rect x="${a.toFixed(1)}" y="${(64 - (m - mid) / sp * 78 - th / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${th}" rx="3"/>`; }).join('')}</svg>`; };
   // Spielmodus: Etappen, Sterne und Band
-  const play = settings.modus === 'spiel', hand = app.hand?.[id] || (board(s, prog(id), 'r').finale.stars ? 'b' : 'r'), b = board(s, prog(id), hand), gnow = b.next ? stageStep(b.next, hand) : finaleStep(s, hand);
+  const play = settings.modus === 'spiel', blatt = settings.modus === 'blatt', hand = app.hand?.[id] || (board(s, prog(id), 'r').finale.stars ? 'b' : 'r'), b = board(s, prog(id), hand), gnow = b.next ? stageStep(b.next, hand) : finaleStep(s, hand);
   const star = (n) => `<span class="punkte" aria-hidden="true">${[1, 2, 3].map((i) => `<i class="${i <= n ? 'voll' : ''}">${icon('star')}</i>`).join('')}</span>`;
-  const gameHtml = !play ? '' : `<div class="band" aria-label="Deine Band">${BAND.slice(0, b.total).map((k, i) => `<span class="${i < b.band ? 'da' : ''}">${k === 'Besen' ? 'Schlagzeug' : k}</span>`).join('')}</div>
+  const gameHtml = blatt ? '<button class="vorschau" id="vorschau" aria-label="Notenblatt öffnen"><canvas></canvas></button>' : !play ? '' : `<div class="band" aria-label="Deine Band">${BAND.slice(0, b.total).map((k, i) => `<span class="${i < b.band ? 'da' : ''}">${k === 'Besen' ? 'Schlagzeug' : k}</span>`).join('')}</div>
   ${board(s, prog(id), 'r').finale.stars || hand === 'b' ? seg('Hand', hand, [['r', 'Rechte Hand'], ['b', 'Beide Hände']]) : ''}
   <div class="etappen">${b.stages.map((e, i) => `<button data-e="${i}" class="etappe ${b.next === e ? 'now' : ''}" aria-label="Etappe ${i + 1}, ${takte(s, e.from, e.to)}, ${e.stars} von 3 Sternen"><span class="art">${e.stars ? known(art(e), 1) : art(e)}</span><b>${takte(s, e.from, e.to)}</b>${star(e.stars)}</button>`).join('')}
   <button class="etappe finale ${b.finale.open ? 'now' : ''}" data-e="f" aria-label="Konzert mit Band, ${b.finale.stars} von 3 Sternen"><span class="art">${known(melodyArt(preview(s)), b.finale.stars ? 1 : 0)}</span><b>Konzert mit Band</b>${star(b.finale.stars)}</button></div>`;
   const doneSec = (i) => steps.filter((x) => x.section === i && x.kind !== 'join' && x.kind !== 'concert').every((x) => x.state === 'done');
   el.innerHTML = `<header class="bar"><button class="round" id="zur" aria-label="Zurück zur Suche">${icon('back')}</button><span style="flex:1"></span>${app.own[id] ? `<button class="tool" id="weg">${icon('trash')}<span>Entfernen</span></button>` : ''}</header>
-  <div class="scroller"><div class="wrap"><div class="head"><div><h1>${esc(s.title)}</h1><p>${esc([s.composer, LEVEL[s.level], `${s.bars.length - (s.pickup ? 1 : 0)} Takte`].filter(Boolean).join(', '))}</p></div><div class="los">${play ? `<button class="btn" id="los">${icon('play')}${esc(gnow.kind === 'finale' ? 'Konzert mit Band' : stepName(s, gnow))}</button>` : `${weak ? '<button class="btn quiet" id="knifflig">Knifflige Stelle</button>' : ''}${concert && now !== concert ? '<button class="btn quiet" id="ganz">Ganzes Lied</button>' : ''}<button class="btn" id="los">${icon('play')}${esc(stepName(s, now))}</button>`}</div></div>
-  <div class="wahl">${seg('Modus', play ? 'spiel' : 'lernen', [['lernen', 'Lernen'], ['spiel', 'Spielen']])}<p class="mute">${play ? 'Vorspielen, nachspielen, und die Reihe wächst. Mit jeder Etappe kommt ein Instrument dazu.' : 'Schritt für Schritt, erst jede Hand für sich, dann zusammen.'}</p></div>
-  ${play ? gameHtml : `<div class="path"><div style="grid-template-columns:var(--name) repeat(${cols},minmax(${cols > 6 ? 132 : 110}px,1fr))"><span></span>${s.sections.map((x, i) => `<span class="art ${now.section === i && now.kind !== 'concert' ? 'now' : ''}">${doneSec(i) ? known(art(x), 1) : art(x)}</span>`).join('')}<span class="rowname" style="height:auto"></span>${s.sections.map((x) => `<span class="takt">${takte(s, x.from, x.to)}</span>`).join('')}
+  <div class="scroller"><div class="wrap"><div class="head"><div><h1>${esc(s.title)}</h1><p>${esc([s.composer, LEVEL[s.level], `${s.bars.length - (s.pickup ? 1 : 0)} Takte`].filter(Boolean).join(', '))}</p></div><div class="los">${blatt ? `<button class="btn" id="los">${icon('play')}Selbst spielen</button>` : play ? `<button class="btn" id="los">${icon('play')}${esc(gnow.kind === 'finale' ? 'Konzert mit Band' : stepName(s, gnow))}</button>` : `${weak ? '<button class="btn quiet" id="knifflig">Knifflige Stelle</button>' : ''}${concert && now !== concert ? '<button class="btn quiet" id="ganz">Ganzes Lied</button>' : ''}<button class="btn" id="los">${icon('play')}${esc(stepName(s, now))}</button>`}</div></div>
+  <div class="wahl">${seg('Modus', play ? 'spiel' : blatt ? 'blatt' : 'lernen', [['lernen', 'Lernen'], ['spiel', 'Spielen'], ['blatt', 'Notenblatt']])}<p class="mute">${blatt ? 'Nur die Noten mit Fingersatz. Du spielst das Stück selbst, ich lese mit und blättere um.' : play ? 'Vorspielen, nachspielen, und die Reihe wächst. Mit jeder Etappe kommt ein Instrument dazu.' : 'Schritt für Schritt, erst jede Hand für sich, dann zusammen.'}</p></div>
+  ${play || blatt ? gameHtml : `<div class="path"><div style="grid-template-columns:var(--name) repeat(${cols},minmax(${cols > 6 ? 132 : 110}px,1fr))"><span></span>${s.sections.map((x, i) => `<span class="art ${now.section === i && now.kind !== 'concert' ? 'now' : ''}">${doneSec(i) ? known(art(x), 1) : art(x)}</span>`).join('')}<span class="rowname" style="height:auto"></span>${s.sections.map((x) => `<span class="takt">${takte(s, x.from, x.to)}</span>`).join('')}
   ${rows.map(([name, lane], r) => `<span class="rowname" style="grid-row:${r + 3};grid-column:1">${name}</span>` + lane.map(({ x, i, a, b }) => `<span class="cell ${b > a ? 'wide' : ''}" style="grid-row:${r + 3};grid-column:${a + 2}/${b + 3}"><button data-i="${i}" class="${x === now ? 'now' : x.state}" aria-label="${esc(stepName(s, x))}${x.state === 'done' ? ', geschafft' : ''}"><i>${x === now ? icon('play') : x.state === 'done' ? icon('check') : ''}</i></button></span>`).join('')).join('')}</div></div>`}
   ${app.own[id] ? '' : '<button class="schenk" id="schenk">Dieses Lied verschicken</button>'}<p class="credit">${esc(s.credit || '')}</p></div></div>`;
   if ($('#schenk')) $('#schenk').onclick = () => verschenken(s, app.tapes[id]);
   $('#zur').onclick = () => go('start');
   const run = (x) => { app.step = x; go('ueben-' + id); };
   onSeg(el, 'Modus', (v) => { saveSettings({ modus: v }); lied(id); });
-  if (play) {
+  if (blatt) {
+    $('#los').onclick = $('#vorschau').onclick = () => run(blattStep(s)); app.sheet?.destroy(); app.sheet = createSheet($('#vorschau canvas'), { still: true }); app.sheet.set({ song: s, names: !!settings.blattNamen }); const v = $('#vorschau'), more = app.sheet.height > v.clientHeight; v.classList.toggle('mehr', more); if (!more) v.style.height = app.sheet.height + 8 + 'px';
+  } else if (play) {
     $('#los').onclick = () => run(gnow); $$('.etappe', el).forEach((q) => (q.onclick = () => run(q.dataset.e === 'f' ? finaleStep(s, hand) : stageStep(b.stages[+q.dataset.e], hand))));
     if ($('[data-seg="Hand"]', el)) onSeg(el, 'Hand', (v) => { app.hand = { ...app.hand, [id]: v }; lied(id); });
-  } else $('#los').onclick = () => run(now); if (!play && concert && now !== concert) $('#ganz').onclick = () => run(concert); if (!play && weak) $('#knifflig').onclick = () => run(weak);
+  } else $('#los').onclick = () => run(now); if (!play && !blatt && concert && now !== concert) $('#ganz').onclick = () => run(concert); if (!play && !blatt && weak) $('#knifflig').onclick = () => run(weak);
   $$('.cell button', el).forEach((b) => (b.onclick = () => run(steps[+b.dataset.i])));
   if (app.own[id]) $('#weg').onclick = () => { const d = dialog(`<h2>„${esc(s.title)}“ entfernen?</h2><p>Das Lied und dein Fortschritt dazu werden von diesem Gerät gelöscht.</p><div class="acts"><button class="btn quiet" data-a="0">Behalten</button><button class="btn" data-a="1">Entfernen</button></div>`); d.addEventListener('click', (e) => { const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return; closeDialog(); if (a === '1') { delete app.own[id]; const { [id]: _, ...rest } = app.progress.songs; app.progress = { ...app.progress, songs: rest }; write('entfernt', [...read('entfernt', []), id]); write('own', app.own); write('progress', app.progress); app.songs.delete(id); go('start'); } }); };
   tips(el, [
-    ['wege', '.wahl .seg', 'Zwei Wege', '„Lernen“ geht Schritt für Schritt. „Spielen“ macht daraus ein Spiel mit Sternen und einer Band.'],
+    ['wege', '.wahl .seg', 'Drei Wege', '„Lernen“ geht Schritt für Schritt. „Spielen“ macht daraus ein Spiel mit Sternen und einer Band. Im „Notenblatt“ stehen nur die Noten, und du spielst selbst.'],
     ...(play ? [['etappen', '.etappe', 'Etappen', 'Jede Karte ist ein Stück des Lieds. Hast du es nachgespielt, bekommst du bis zu drei Sterne.'],
       ['band', '.band', 'Deine Band', 'Mit den Etappen kommen Instrumente dazu. Sie spielen mit, wenn du ein Stück am Ende ganz durchspielst.'],
       ['finale', '.etappe.finale', 'Konzert mit Band', 'Zum Schluss spielt ihr das ganze Lied zusammen.']]
-      : [['weg', '.path', 'Dein Weg', 'Jede Spalte ist ein Stück des Lieds. Du gehst Kreis für Kreis nach unten und kannst jeden davon antippen.']]),
+      : blatt ? [] : [['weg', '.path', 'Dein Weg', 'Jede Spalte ist ein Stück des Lieds. Du gehst Kreis für Kreis nach unten und kannst jeden davon antippen.']]),
     ['los', '#los', 'Hier geht es los', 'Ich merke mir, wo du stehst. Ein Tipp genügt, und es geht dort weiter.'],
   ]);
   requestAnimationFrame(() => { const p = $('.path', el), n = $('.cell .now', el); if (p && n) p.scrollLeft = n.getBoundingClientRect().left - p.getBoundingClientRect().left - p.clientWidth / 2; });

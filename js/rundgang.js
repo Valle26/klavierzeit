@@ -102,7 +102,7 @@ export function openTour(el, ctx) {
   }
 
   function ways() {
-    say('Lernen oder Spielen?', 'Beides bringt dir dasselbe Lied bei. Wähle, worauf du Lust hast. Bei jedem Lied kannst du oben umschalten.');
+    say('Lernen oder Spielen?', 'Beides bringt dir dasselbe Lied bei, und bei jedem Lied kannst du oben umschalten. Dort findest du auch das Notenblatt: nur Noten und Finger, und du spielst ganz für dich.');
     const row = (list) => `<span class="folge">${list.map((w, i) => `<span style="--i:${i}"><i></i>${w}</span>`).join('')}</span>`;
     bild.classList.add('wege'); bild.innerHTML = `<button class="weg2" data-m="lernen"><b>Lernen</b><span class="mute">Schritt für Schritt. Erst zuhören, dann jede Hand für sich, dann beide zusammen.</span>${row(['Hören', 'Rechts', 'Links', 'Beide'])}</button>
       <button class="weg2" data-m="spiel"><b>Spielen</b><span class="mute">Ich spiele ein paar Töne vor, du spielst sie nach, und die Reihe wächst. Dafür gibt es Sterne und eine Band.</span><span class="perlen2">${Array.from({ length: 9 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</span><span class="punkte">${[0, 1, 2].map((i) => `<i class="voll" style="--i:${i}">${icon('star')}</i>`).join('')}</span></button>`;
