@@ -193,7 +193,7 @@ export class Net {
 }
 
 // ---------- Entscheidung ----------
-export const TUNING = { expect: 0.5, sure: 0.85, wrong: 0.95, still: 0.85, rearm: 0.3, lock: 90, back: 320, tail: 260, quiet: 7, mate: 0.2, mate8: 0.05, mateWait: 48, mateTime: 420, mateStill: 0.5, mateSure: 0.7 };
+export const TUNING = { expect: 0.5, sure: 0.85, wrong: 0.985, still: 0.85, rearm: 0.3, lock: 90, back: 320, tail: 260, quiet: 7, mate: 0.2, mate8: 0.05, mateWait: 48, mateTime: 420, mateStill: 0.5, mateSure: 0.8, octave: 0.9, ease: 0.2, easeFrom: 1800, easeTime: 2500 };
 const RELATED = new Set([12, 19, 24, 28, 31, 36, -12, -24, 7, -7, 5, -5, 1, -1]);
 
 // process(samples, tMs): tMs = Uhrzeit des letzten Samples. Liefert [{m, conf, t, expected}], t = geschätzter Anschlag.
@@ -202,14 +202,14 @@ export class Detector {
     this.front = new Front(sampleRate); this.net = new Net(model); this.rate = sampleRate; this.o = { ...TUNING, ...tuning };
     this.expected = new Set(); this.masked = new Map(); this.time = 0; this.events = []; this.base = null; this.from = 0;
     this.p = this.net.p; const z = () => new Float64Array(NOTES);
-    this.fired = z().fill(-1e9); this.armed = new Uint8Array(NOTES).fill(1); this.best = new Float32Array(NOTES); this.bestAt = z().fill(-1e9); this.right = z().fill(-1e9); this.chord = new Set(); this.mateAt = -1e9; this.mates = []; this.freeAt = -1e9; this.peak = new Float32Array(NOTES); this.peakAt = z().fill(-1e9); this.last = Array.from({ length: 4 }, () => new Float32Array(NOTES)); this.run = new Uint8Array(NOTES); this.wait = [];
+    this.fired = z().fill(-1e9); this.armed = new Uint8Array(NOTES).fill(1); this.best = new Float32Array(NOTES); this.bestAt = z().fill(-1e9); this.right = z().fill(-1e9); this.chord = new Set(); this.asked = 0; this.mateAt = -1e9; this.mates = []; this.freeAt = -1e9; this.peak = new Float32Array(NOTES); this.peakAt = z().fill(-1e9); this.last = Array.from({ length: 4 }, () => new Float32Array(NOTES)); this.run = new Uint8Array(NOTES); this.wait = [];
     this.front.onHop = () => this.hop();
   }
   get cents() { return this.front.cents; }
   get level() { const { level, floor } = this.front; return Math.max(0, Math.min(1, (level - Math.max(floor + 6, -78)) / 50)); }
   // chord: die Töne, die JETZT zusammen dran sind (list enthält auch schon die nächsten). Wird der Akkord nur kleiner, ist es noch derselbe Griff
   setExpected(list, chord = list) {
-    this.expected = new Set(list); if (!chord.every((m) => this.chord.has(m))) { this.mateAt = -1e9; this.mates = []; } this.chord = new Set(chord); this.hint();
+    this.expected = new Set(list); if (!chord.every((m) => this.chord.has(m))) { this.mateAt = -1e9; this.mates = []; this.asked = this.time; } this.chord = new Set(chord); this.hint();
   }
   hint() { const w = new Set(this.expected); for (let n = 0; n < NOTES; n++) if (this.right[n] > this.time - 1200) w.add(NOTE0 + n); this.front.want = w; }
   setMasked(list) { for (const [m, end] of this.masked) if (end === Infinity) this.masked.set(m, this.time + this.o.tail); for (const m of list) this.masked.set(m, Infinity); }
@@ -242,22 +242,26 @@ export class Detector {
     this.time += HOP_MS; const { o, p, time, front } = this;
     for (const [m, end] of this.masked) if (time > end) this.masked.delete(m);
     if (front.count < 6 || front.level < front.floor + o.quiet || front.level < -80) p.fill(0); else this.net.run(front);
+    // Wartet die App schon länger auf einen Ton, hört sie dort allmählich genauer hin: Dann genügt eine schwächere Spur
+    const soft = o.expect - o.ease * Math.max(0, Math.min(1, (time - this.asked - o.easeFrom) / o.easeTime));
     for (let n = 0; n < NOTES; n++) {
-      const v = p[n], m = NOTE0 + n;
+      const v = p[n], m = NOTE0 + n, aim = this.chord.has(m) ? soft : o.expect;
       if (!this.armed[n] && time - this.fired[n] > o.lock && v < o.rearm) this.armed[n] = 1;
       if (this.masked.has(m)) { this.last[front.count & 3][n] = v; this.best[n] = 0; this.run[n] = 0; if (v > o.expect) { this.fired[n] = time; this.armed[n] = 0; } continue; }
       if (time - this.bestAt[n] > o.back) this.best[n] = 0;
       // sicher: sofort; sonst muss die Vermutung vier Hops lang tragen (Sprache und Nebengeräusche flackern nur kurz auf)
-      const old = this.last[front.count & 3], q = v >= o.sure ? v : (v + this.last[0][n] + this.last[1][n] + this.last[2][n] + this.last[3][n] - old[n]) / 4 >= o.expect ? v : 0; old[n] = v;
+      const old = this.last[front.count & 3], q = v >= o.sure ? v : (v + this.last[0][n] + this.last[1][n] + this.last[2][n] + this.last[3][n] - old[n]) / 4 >= aim ? v : 0; old[n] = v;
       if (this.armed[n] && q > this.best[n]) { this.best[n] = q; this.bestAt[n] = time; }
       if (v > this.peak[n] || time - this.peakAt[n] > o.back) { this.peak[n] = v; this.peakAt[n] = time; }
       this.run[n] = v > o.wrong ? Math.min(9, this.run[n] + 1) : 0;
       if (!this.armed[n]) continue;
       if (this.expected.has(m)) {
-        let need = o.expect; for (const k of this.masked.keys()) if (RELATED.has(m - k) && p[k - NOTE0] > 0.2) need = 0.8;
+        let need = aim; for (const k of this.masked.keys()) if (RELATED.has(m - k) && p[k - NOTE0] > 0.2) need = 0.8;
+        // Klingt gerade deutlich eine nicht verlangte Oktave daneben, muss der verlangte Ton selbst deutlich sein
+        if (need < o.octave) for (const k of [n - 12, n + 12]) if (k >= 0 && k < NOTES && !this.expected.has(NOTE0 + k) && time - this.right[k] > 700 && this.peak[k] > 0.8 && time - this.peakAt[k] < 160) need = o.octave;
         if (this.best[n] >= need) this.emit(n, this.best[n], true);
         // Ein Ton des Akkords ist da: Der andere wird leicht von ihm verdeckt (besonders die Oktave), deshalb reicht jetzt eine schwächere Spur
-        else if (need === o.expect && this.chord.has(m) && time - this.mateAt >= o.mateWait && time - this.mateAt < o.mateTime && this.peakAt[n] > this.mateAt - 120
+        else if (need === aim && this.chord.has(m) && time - this.mateAt >= o.mateWait && time - this.mateAt < o.mateTime && this.peakAt[n] > this.mateAt - 120
           && this.peak[n] >= (this.mates.some((k) => (m - k) % 12 === 0 || Math.abs(m - k) === 19) ? o.mate8 : o.mate)) this.emit(n, this.peak[n], true);
       } else if (this.run[n] === 3 || (time - this.freeAt < 240 && this.peak[n] >= o.mateSure && this.peakAt[n] > this.freeAt - 150 && this.peakAt[n] > this.fired[n] + o.lock && !this.wait.some((w) => w.n === n))) this.wait.push({ n, at: time, v: this.peak[n] });
     }
