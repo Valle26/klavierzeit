@@ -193,7 +193,7 @@ export class Net {
 }
 
 // ---------- Entscheidung ----------
-export const TUNING = { expect: 0.5, sure: 0.85, wrong: 0.985, still: 0.85, rearm: 0.3, lock: 90, back: 320, tail: 260, quiet: 7, mate: 0.2, mate8: 0.05, mateWait: 48, mateTime: 420, mateStill: 0.5, mateSure: 0.8, octave: 0.9, ease: 0.2, easeFrom: 1800, easeTime: 2500 };
+export const TUNING = { expect: 0.5, sure: 0.85, wrong: 0.985, still: 0.85, rearm: 0.3, lock: 90, back: 320, tail: 260, quiet: 7, mate: 0.2, mate8: 0.04, mateWait: 48, mateTime: 420, late: 0.15, late8: 0.025, lateAt: 850, lateEnd: 1200, mateStill: 0, mateSure: 0.6, pair: 0.9, beside: 0.95, besideRel: 2, octave: 0.9, ease: 0.2, easeFrom: 1800, easeTime: 2500 };
 const RELATED = new Set([12, 19, 24, 28, 31, 36, -12, -24, 7, -7, 5, -5, 1, -1]);
 
 // process(samples, tMs): tMs = Uhrzeit des letzten Samples. Liefert [{m, conf, t, expected}], t = geschätzter Anschlag.
@@ -202,14 +202,17 @@ export class Detector {
     this.front = new Front(sampleRate); this.net = new Net(model); this.rate = sampleRate; this.o = { ...TUNING, ...tuning };
     this.expected = new Set(); this.masked = new Map(); this.time = 0; this.events = []; this.base = null; this.from = 0;
     this.p = this.net.p; const z = () => new Float64Array(NOTES);
-    this.fired = z().fill(-1e9); this.armed = new Uint8Array(NOTES).fill(1); this.best = new Float32Array(NOTES); this.bestAt = z().fill(-1e9); this.right = z().fill(-1e9); this.chord = new Set(); this.asked = 0; this.mateAt = -1e9; this.mates = []; this.freeAt = -1e9; this.peak = new Float32Array(NOTES); this.peakAt = z().fill(-1e9); this.last = Array.from({ length: 4 }, () => new Float32Array(NOTES)); this.run = new Uint8Array(NOTES); this.wait = [];
+    this.fired = z().fill(-1e9); this.armed = new Uint8Array(NOTES).fill(1); this.best = new Float32Array(NOTES); this.bestAt = z().fill(-1e9); this.right = z().fill(-1e9); this.chord = new Set(); this.asked = 0; this.mateAt = -1e9; this.mates = []; this.trace = new Map(); this.freeAt = this.goodAt = -1e9; this.good = 0; this.peak = new Float32Array(NOTES); this.peakAt = z().fill(-1e9); this.last = Array.from({ length: 4 }, () => new Float32Array(NOTES)); this.run = new Uint8Array(NOTES); this.held = new Float32Array(NOTES); this.heldAt = z().fill(-1e9); this.wait = [];
     this.front.onHop = () => this.hop();
   }
   get cents() { return this.front.cents; }
   get level() { const { level, floor } = this.front; return Math.max(0, Math.min(1, (level - Math.max(floor + 6, -78)) / 50)); }
   // chord: die Töne, die JETZT zusammen dran sind (list enthält auch schon die nächsten). Wird der Akkord nur kleiner, ist es noch derselbe Griff
-  setExpected(list, chord = list) {
-    this.expected = new Set(list); if (!chord.every((m) => this.chord.has(m))) { this.mateAt = -1e9; this.mates = []; this.asked = this.time; } this.chord = new Set(chord); this.hint();
+  // wait: die App steht still, bis der Griff vollständig ist
+  setExpected(list, chord = list, wait = true) {
+    this.waits = wait;
+    this.expected = new Set(list); const same = chord.some((m) => this.chord.has(m)); // auch wenn zwei Töne im selben Moment kamen und erst einer abgehakt ist
+    if (!chord.every((m) => this.chord.has(m) || (same && this.mates.includes(m) && this.time - this.fired[m - NOTE0] < 60))) { this.mateAt = -1e9; this.mates = []; this.trace.clear(); this.asked = this.time; } this.chord = new Set(chord); this.hint();
   }
   hint() { const w = new Set(this.expected); for (let n = 0; n < NOTES; n++) if (this.right[n] > this.time - 1200) w.add(NOTE0 + n); this.front.want = w; }
   setMasked(list) { for (const [m, end] of this.masked) if (end === Infinity) this.masked.set(m, this.time + this.o.tail); for (const m of list) this.masked.set(m, Infinity); }
@@ -234,9 +237,14 @@ export class Detector {
     return all ? ok / all : 0;
   }
   emit(n, conf, expected) {
-    const t = Math.max(this.onset(n), this.fired[n] + 60); this.fired[n] = this.time; this.armed[n] = 0; this.best[n] = 0; if (!expected && this.time - this.freeAt > 300) this.freeAt = this.time; if (expected) this.right[n] = this.time;
-    if (this.chord.delete(NOTE0 + n)) { if (!this.mates.length) this.mateAt = this.time; this.mates.push(NOTE0 + n); }
+    const t = Math.max(this.onset(n), this.fired[n] + 60); this.fired[n] = this.time; this.armed[n] = 0; this.best[n] = 0; if (!expected && this.time - this.freeAt > 300) this.freeAt = this.time; if (expected) { this.right[n] = this.goodAt = this.time; this.good = n; }
+    if (this.chord.delete(NOTE0 + n)) { if (!this.mates.length) { this.mateAt = this.time; this.trace.clear(); } this.mates.push(NOTE0 + n); }
     this.events.push({ m: NOTE0 + n, conf, expected, t: this.base === null ? t : this.base + (t - this.from), at: this.time });
+  }
+  // Kam gerade ein anderer Ton, genügt für die Taste daneben eine weniger sichere Spur. War jener verlangt, gilt das strenger, bei seinen Obertönen am strengsten
+  beside(n) {
+    const near = (at) => this.time - at < 240 && this.heldAt[n] > at - 150; if (near(this.freeAt) && this.held[n] >= this.o.mateSure) return true;
+    return near(this.goodAt) && this.held[n] >= (RELATED.has(n - this.good) ? this.o.besideRel : this.o.beside);
   }
   hop() {
     this.time += HOP_MS; const { o, p, time, front } = this;
@@ -254,6 +262,7 @@ export class Detector {
       if (this.armed[n] && q > this.best[n]) { this.best[n] = q; this.bestAt[n] = time; }
       if (v > this.peak[n] || time - this.peakAt[n] > o.back) { this.peak[n] = v; this.peakAt[n] = time; }
       this.run[n] = v > o.wrong ? Math.min(9, this.run[n] + 1) : 0;
+      const hold = (this.last[0][n] + this.last[1][n] + this.last[2][n] + this.last[3][n]) / 4; if (!this.armed[n]) this.held[n] = 0; else if (hold > this.held[n] || time - this.heldAt[n] > o.back) { this.held[n] = hold; this.heldAt[n] = time; } // was noch vom letzten Anschlag klingt, zählt nicht
       if (!this.armed[n]) continue;
       if (this.expected.has(m)) {
         let need = aim; for (const k of this.masked.keys()) if (RELATED.has(m - k) && p[k - NOTE0] > 0.2) need = 0.8;
@@ -261,16 +270,20 @@ export class Detector {
         if (need < o.octave) for (const k of [n - 12, n + 12]) if (k >= 0 && k < NOTES && !this.expected.has(NOTE0 + k) && time - this.right[k] > 700 && this.peak[k] > 0.8 && time - this.peakAt[k] < 160) need = o.octave;
         if (this.best[n] >= need) this.emit(n, this.best[n], true);
         // Ein Ton des Akkords ist da: Der andere wird leicht von ihm verdeckt (besonders die Oktave), deshalb reicht jetzt eine schwächere Spur
-        else if (need === aim && this.chord.has(m) && time - this.mateAt >= o.mateWait && time - this.mateAt < o.mateTime && this.peakAt[n] > this.mateAt - 120
-          && this.peak[n] >= (this.mates.some((k) => (m - k) % 12 === 0 || Math.abs(m - k) === 19) ? o.mate8 : o.mate)) this.emit(n, this.peak[n], true);
-      } else if (this.run[n] === 3 || (time - this.freeAt < 240 && this.peak[n] >= o.mateSure && this.peakAt[n] > this.freeAt - 150 && this.peakAt[n] > this.fired[n] + o.lock && !this.wait.some((w) => w.n === n))) this.wait.push({ n, at: time, v: this.peak[n] });
+        // Bleibt es dann still, obwohl beim Griff wenigstens ein Hauch des zweiten Tons zu hören war, gilt er nach einem Moment als gespielt
+        else if (this.chord.has(m) && !this.mates.includes(m)) {
+          const since = time - this.mateAt; if (since < o.mateTime && this.peakAt[n] > this.mateAt - 120 && this.peak[n] > (this.trace.get(m) || 0)) this.trace.set(m, this.peak[n]);
+          const seen = this.trace.get(m) || 0, veiled = this.mates.some((k) => (m - k) % 12 === 0 || Math.abs(m - k) === 19);
+          if (need === aim && ((since >= o.mateWait && since < o.mateTime && seen >= (veiled ? o.mate8 : o.mate)) || (this.waits && since >= o.lateAt && since < o.lateEnd && seen >= (veiled ? o.late8 : o.late)))) this.emit(n, seen, true);
+        }
+      } else if (this.run[n] === 3 || (time - this.fired[n] > 450 && this.beside(n) && !this.wait.some((w) => w.n === n))) this.wait.push({ n, at: time, v: this.peak[n] });
     }
     // Andere Tasten erst melden, wenn sie nicht als Oberton oder Stimme erklärbar sind. Mehrere zugleich stützen sich gegenseitig:
     // Ihre Teiltöne schweben gegeneinander und stehen deshalb nicht so still wie die eines einzelnen Tons
     if (this.wait.length) this.wait = this.wait.sort((a, b) => a.at - b.at).filter((w) => {
       if (time - w.at < 48) return true;
       const m = NOTE0 + w.n; if (!this.armed[w.n] || this.masked.has(m) || this.expected.has(m)) return false;
-      w.still ??= this.still(w.n); let mate = false;
+      w.still ??= this.still(w.n); let mate = this.wait.some((q) => q !== w && Math.abs(q.at - w.at) < 80 && q.v >= o.pair) && w.v >= o.pair;
       for (let k = 0; k < NOTES; k++) if (k !== w.n && time - this.fired[k] < 300) { if (this.masked.has(NOTE0 + k) && RELATED.has(w.n - k)) return false; mate = true; }
       if (w.still >= (mate ? o.mateStill : o.still)) { this.emit(w.n, w.v, false); return false; }
       return time - w.at < 160;
@@ -288,7 +301,7 @@ const worklet = `registerProcessor('${TAP}', class extends AudioWorkletProcessor
 // Zustände: "off", "asking", "on", "denied" (Erlaubnis fehlt), "unavailable" (kein Mikrofon / keine sichere Seite), "error".
 // start() muss aus einem Klick kommen. onNote(m, conf, tMs, expected): tMs = geschätzter Anschlag auf der performance.now()-Uhr.
 export function createListener({ onNote = () => {}, onLevel = () => {}, onState = () => {} } = {}) {
-  let state = 'off', want = false, run = 0, busy = null, stream = null, ctx = null, det = null, nodes = [], expected = [], chord = [], masked = [], lastData = 0, levelAt = 0, watch = 0, tries = 0;
+  let state = 'off', want = false, run = 0, busy = null, stream = null, ctx = null, det = null, nodes = [], expected = [], chord = [], waits = true, masked = [], lastData = 0, levelAt = 0, watch = 0, tries = 0;
   const set = (s) => { if (s !== state) { state = s; onState(s); } };
   const session = (type) => { try { if (navigator.audioSession) navigator.audioSession.type = type; } catch {} };
 
@@ -323,7 +336,7 @@ export function createListener({ onNote = () => {}, onLevel = () => {}, onState 
       // Beim ersten Mal wartet hier die Frage nach der Erlaubnis, beim Wiederöffnen darf es nicht ewig hängen
       const s = again ? await Promise.race([ask, new Promise((_, no) => setTimeout(() => { ask.then((q) => { if (stream !== q) q.getTracks().forEach((t) => t.stop()); }, () => {}); no(new Error('timeout')); }, 6000))]) : await ask;
       if (mine !== run) { for (const t of s.getTracks()) t.stop(); return; }
-      stream = s; const track = s.getAudioTracks()[0]; det = new Detector({ sampleRate: c.sampleRate }); det.setExpected(expected, chord); det.setMasked(masked);
+      stream = s; const track = s.getAudioTracks()[0]; det = new Detector({ sampleRate: c.sampleRate }); det.setExpected(expected, chord, waits); det.setMasked(masked);
       if (c.state !== 'running') await Promise.race([c.resume().catch(() => {}), new Promise((r) => setTimeout(r, 800))]);
       const src = c.createMediaStreamSource(s), t = await tap(src, c); if (mine !== run) return; nodes = [src, ...t];
       track.onended = () => { if (mine === run) recover(); }; c.onstatechange = () => { if (mine === run && c.state !== 'running' && c.state !== 'closed' && !hidden()) c.resume().catch(() => {}); };
@@ -347,7 +360,7 @@ export function createListener({ onNote = () => {}, onLevel = () => {}, onState 
     get cents() { return det ? det.cents : 0; },   // geschätzte Verstimmung des Klaviers
     async start() { want = true; if (busy) await busy; if (state === 'on') { want = true; return state; } want = true; tries = 0; await go(false); return state; },
     stop() { want = false; run++; free(); session('playback'); onLevel(0); set('off'); },
-    setExpected(list, now = list) { expected = [...list]; chord = [...now]; det?.setExpected(expected, chord); },
+    setExpected(list, now = list, wait = true) { expected = [...list]; chord = [...now]; waits = wait; det?.setExpected(expected, chord, wait); },
     setMasked(list) { masked = [...list]; det?.setMasked(masked); },
   };
 }

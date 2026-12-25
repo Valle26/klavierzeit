@@ -47,6 +47,13 @@ test('zwei Tasten zugleich: beide zählen, auch Oktaven', () => {
 test('zwei Tasten, die nicht dran sind, werden beide gezeigt', () => {
   for (const two of [[60, 64], [60, 67], [57, 62]]) { const { wrong } = follow(render(play([[0.6, two]], 0.8), 1.8), [[0.6, [40]]]); assert.deepEqual([...new Set(wrong)].sort(), two, two.join('+')); }
 });
+test('zwei Nachbartasten, die nicht dran sind, werden beide gezeigt', () => {
+  for (const [a, b] of [[60, 61], [52, 54], [64, 67]]) { const r = follow(render([{ t: 0.6, m: a }, { t: 0.61, m: b }], 1.6), []); assert.deepEqual(r.wrong.sort(), [a, b]); }
+});
+test('Dreiklang: zwei Töne im selben Moment, der Griff bleibt trotzdem gemerkt', () => {
+  const det = new Detector({ sampleRate: SR }); det.setExpected([49, 61, 65]); det.time = 1000; det.emit(49 - 21, 1, true); det.emit(65 - 21, 1, true); const at = det.mateAt;
+  det.setExpected([61, 65]); det.setExpected([61]); assert.equal(det.mateAt, at); assert.deepEqual([...det.chord], [61]); det.time += 500; det.setExpected([49, 61, 65]); assert.ok(det.mateAt < 0);
+});
 test('nur eine von zwei Tasten gespielt: die andere bleibt offen', () => {
   for (const [two, one] of [[[60, 64], 60], [[60, 64], 64], [[60, 67], 60], [[55, 67], 55]]) { const { hits } = follow(render([{ t: 0.6, m: one, d: 0.9 }], 2), [[0.6, two]]); assert.deepEqual(hits.map((h) => h.m), [one], two.join('+')); }
 });
